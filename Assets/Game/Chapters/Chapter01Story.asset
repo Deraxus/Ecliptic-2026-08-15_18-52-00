@@ -1,0 +1,2621 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be9208e089a056a4cbd59799af1d6f49, type: 3}
+  m_Name: Chapter01Story
+  m_EditorClassIdentifier: Assembly-CSharp::Ecliptic.Story.ChapterStory
+  mainFrames: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e0000000f000000100000001100000012000000130000001400000015000000160000001700000018000000190000001a0000001b0000001c0000001d0000001e0000001f000000200000002100000022000000230000002400000025000000260000002700000028000000290000002a00000032000000330000003400000035000000360000003700000038000000390000003a0000003b0000003c0000003d0000003e0000003f000000400000004100000042000000430000004400000045000000460000004700000048000000490000004a0000004b0000004c0000004d0000004e0000004f000000500000005100000052000000530000005400000055000000560000005700000058000000590000005a0000005b0000005c0000005d0000005e0000005f000000600000006100000062000000630000006400000065000000660000006700000068000000690000006a0000006b0000006c0000006d0000007200000073000000740000007500000076000000770000007a0000007b0000007c0000007d0000007e0000007f000000800000008100000082000000830000008400000085000000860000008700000088000000890000008a0000008b0000008c0000008d0000008e0000008f000000900000009100000092000000930000009400000095000000960000009700000098000000990000009a0000009b0000009c0000009d0000009e0000009f000000a0000000a1000000a2000000a3000000a4000000a5000000a6000000a7000000a8000000a9000000aa000000
+  frames:
+  - type: 0
+    text: "\u201C\u0421\u0435\u0440\u0432\u0438\u0441 Right in Time \u2014 \u044D\u0442\u043E
+      \u043D\u0435 \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u0435.
+      \u042D\u0442\u043E \u0441\u0432\u043E\u0431\u043E\u0434\u0430. \u0421\u0432\u043E\u0431\u043E\u0434\u0430
+      \u0440\u0430\u0441\u043F\u043E\u0440\u044F\u0436\u0430\u0442\u044C\u0441\u044F
+      \u043A\u0430\u0436\u0434\u044B\u043C \u0434\u043D\u0451\u043C \u0441 \u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C\u044E,
+      \u043A\u043E\u0442\u043E\u0440\u043E\u0439 \u0443 \u0447\u0435\u043B\u043E\u0432\u0435\u0447\u0435\u0441\u0442\u0432\u0430
+      \u043D\u0435 \u0431\u044B\u043B\u043E \u043D\u0438\u043A\u043E\u0433\u0434\u0430.
+      \u041D\u0430\u0448\u0438 \u0422\u0430\u0439\u043C\u0435\u0440\u044B \u043D\u0435
+      \u043E\u0442\u043D\u0438\u043C\u0430\u044E\u0442 \u0443 \u0432\u0430\u0441
+      \u0436\u0438\u0437\u043D\u044C. \u041E\u043D\u0438 \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u044E\u0442
+      \u0432\u0430\u043C \u043A\u043E\u043D\u0442\u0440\u043E\u043B\u044C \u043D\u0430\u0434
+      \u043D\u0435\u0439. \u0411\u043E\u044F\u0442\u044C\u0441\u044F \u043D\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043D\u043E\u0441\u0442\u0438
+      \u2014 \u0443\u0434\u0435\u043B \u043F\u0440\u043E\u0448\u043B\u043E\u0433\u043E.
+      \u041F\u0440\u0438\u0432\u044B\u043A\u0430\u0439\u0442\u0435 \u043A \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0451\u043D\u043D\u043E\u0441\u0442\u0438.
+      Eon Industries. RiT. \u0422\u043E\u0447\u043D\u043E\u0441\u0442\u044C, \u0432
+      \u043A\u043E\u0442\u043E\u0440\u043E\u0439 \u0442\u044B \u0443\u0432\u0435\u0440\u0435\u043D\u201D
+      \u041E\u0442\u0440\u044B\u0432\u043E\u043A \u0438\u0437 \u0440\u0435\u043A\u043B\u0430\u043C\u044B
+      RiT "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 0
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0426\u0432\u0435\u0442\u043D\u043E\u0435 \u043F\u043E\u043B\u043E\u0442\u043D\u043E
+      \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432 \u0440\u044F\u0431\u0438\u043B\u043E
+      \u043D\u0430 \u0448\u0438\u0440\u043E\u043A\u043E\u043C \u044D\u043A\u0440\u0430\u043D\u0435,
+      \u0434\u043E\u0440\u043E\u0433\u043E\u043C \u0438 \u043A\u0430\u0447\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u043C,
+      \u0442\u0435\u0445\u043D\u043E\u043B\u043E\u0433\u0438\u044F \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F
+      \u0438\u0441\u043A\u043B\u044E\u0447\u0430\u043B\u0430 \u043B\u044E\u0431\u043E\u0439
+      \u0434\u0438\u0441\u043A\u043E\u043C\u0444\u043E\u0440\u0442 \u0434\u043B\u044F
+      \u0433\u043B\u0430\u0437. \u041C\u043E\u043D\u0438\u0442\u043E\u0440 \u0441\u0442\u043E\u044F\u043B
+      \u043D\u0430 \u043F\u0440\u0435\u0434\u0443\u0441\u043C\u043E\u0442\u0440\u0435\u043D\u043D\u043E\u043C
+      \u0442\u0435\u0445\u043D\u0438\u043A\u043E\u0439 \u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u043E\u0441\u0442\u0438
+      \u0440\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u0438 \u0441 \u0437\u0430\u0431\u043E\u0442\u043E\u0439
+      \u043E \u0441\u043E\u0442\u0440\u0443\u0434\u043D\u0438\u043A\u0430\u0445. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: a2d7e4e7db2b78148a2c5d3fff08ae28, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u0441\u043F\u0443\u0441\u0442\u044F
+      \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u043B\u0435\u0442 \u0443\u0441\u0435\u0440\u0434\u043D\u043E\u0439
+      \u0440\u0430\u0431\u043E\u0442\u044B \u0437\u0430 \u044D\u0442\u0438\u043C
+      \u0438\u0434\u0435\u0430\u043B\u044C\u043D\u044B\u043C \u0430\u0433\u0440\u0435\u0433\u0430\u0442\u043E\u043C
+      \u043D\u0435 \u0438\u043C\u0435\u043B\u0430 \u0432\u0440\u0435\u043C\u0435\u043D\u0438
+      \u0437\u0430\u0431\u043E\u0442\u0438\u0442\u044C\u0441\u044F \u043E \u043C\u043D\u0438\u043C\u043E\u043C
+      \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u0435: \u043E\u043D\u0430 \u043B\u0435\u0436\u0430\u043B\u0430
+      \u043D\u0430 \u0441\u043E\u0433\u043D\u0443\u0442\u043E\u0439 \u0432 \u043B\u043E\u043A\u0442\u0435
+      \u0440\u0443\u043A\u0435 \u0432 \u0441\u0430\u043D\u0442\u0438\u043C\u0435\u0442\u0440\u0430\u0445
+      \u0434\u0432\u0430\u0434\u0446\u0430\u0442\u0438 \u043E\u0442 \u0432\u044B\u043A\u0440\u0443\u0447\u0435\u043D\u043D\u043E\u0433\u043E
+      \u043D\u0430 \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+      \u044F\u0440\u043A\u043E\u0441\u0442\u044C \u044D\u043A\u0440\u0430\u043D\u0430
+      \u0438 \u043F\u0430\u043B\u044C\u0446\u0430\u043C\u0438 \u0434\u0440\u0443\u0433\u043E\u0439
+      \u0440\u0443\u043A\u0438 \u0442\u0430\u0440\u0430\u0445\u0442\u0435\u043B\u0430
+      \u043F\u043E \u043A\u043B\u0430\u0432\u0438\u0430\u0442\u0443\u0440\u0435,
+      \u0441\u0432\u0438\u0441\u0430\u044E\u0449\u0435\u0439 \u043D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0443
+      \u0441\u043E \u0441\u0442\u043E\u043B\u0430. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0423\u0448\u0438 \u0431\u044B\u043B\u0438 \u043F\u043B\u043E\u0442\u043D\u043E
+      \u0437\u0430\u0431\u0438\u0442\u044B \u0441\u0438\u043B\u0438\u043A\u043E\u043D\u043E\u0432\u044B\u043C\u0438
+      \u0432\u0441\u0442\u0430\u0432\u043A\u0430\u043C\u0438 \u043D\u0430\u0443\u0448\u043D\u0438\u043A\u043E\u0432,
+      \u0438\u0437 \u043A\u043E\u0442\u043E\u0440\u044B\u0445 \u0440\u043E\u0432\u043D\u044B\u043C
+      \u0440\u0438\u0442\u043C\u043E\u043C \u0441\u0442\u0435\u043B\u0438\u043B\u0430\u0441\u044C
+      \u043D\u0435\u043D\u0430\u0432\u044F\u0437\u0447\u0438\u0432\u0430\u044F \u043C\u0435\u043B\u043E\u0434\u0438\u044F,
+      \u0437\u0430\u0433\u043B\u0443\u0448\u0430\u044F \u043C\u043E\u043D\u043E\u0442\u043E\u043D\u043D\u044B\u0435
+      \u0437\u0432\u0443\u043A\u0438 \u043E\u0444\u0438\u0441\u043D\u043E\u0439 \u0443\u0442\u0440\u043E\u0431\u044B. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041F\u043E \u0441\u0442\u043E\u043B\u0443 \u043F\u0440\u043E\u0448\u043B\u0430\u0441\u044C
+      \u0432\u0438\u0431\u0440\u0430\u0446\u0438\u044F, \u0432\u0437\u0433\u043B\u044F\u0434
+      \u0434\u0435\u0432\u0443\u0448\u043A\u0438 \u0443\u043F\u0430\u043B \u043D\u0430
+      \u0437\u0430\u0441\u0432\u0435\u0442\u0438\u0432\u0448\u0438\u0439\u0441\u044F
+      \u044D\u043A\u0440\u0430\u043D \u0441\u043C\u0430\u0440\u0442\u0444\u043E\u043D\u0430.
+      \u041E\u043D\u0430 \u0432\u044B\u0436\u0434\u0430\u043B\u0430 \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E
+      \u0441\u0435\u043A\u0443\u043D\u0434, \u043F\u043E\u043A\u0430 \u044D\u043A\u0440\u0430\u043D
+      \u043D\u0435 \u043F\u043E\u0433\u0430\u0441, \u0437\u0430\u0442\u0435\u043C
+      \u043E\u0442\u043E\u0440\u0432\u0430\u043B\u0430 \u0440\u0443\u043A\u0443 \u043E\u0442
+      \u043A\u043B\u0430\u0432\u0438\u0430\u0442\u0443\u0440\u044B \u0438 \u0432\u0437\u044F\u043B\u0430\u0441\u044C
+      \u0437\u0430 \u0442\u0435\u043B\u0435\u0444\u043E\u043D. \u041D\u043E\u0432\u043E\u0435
+      \u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u0435. \u0421\u0438\u043B\u044C\u0432\u0438
+      \u0434\u0435\u0440\u043D\u0443\u043B\u0430 \u043F\u043E \u044D\u043A\u0440\u0430\u043D\u0443
+      \u043F\u0430\u043B\u044C\u0446\u0435\u043C, \u0440\u0430\u0441\u043A\u0440\u044B\u043B\u0430
+      \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435, \u0437\u0430\u043F\u043E\u043B\u043E\u043D\u0438\u0432\u0448\u0435\u0435
+      \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0443 \u0446\u0438\u0444\u0440\u043E\u0432\u043E\u0433\u043E
+      \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0430. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\xAB\u0423\u0432\u0430\u0436\u0430\u0435\u043C\u0430\u044F \u0421\u0438\u043B\u044C\u0432\u0438\u044F
+      \u041A\u0438\u043B\u0431\u0440\u0430\u0439\u0434! \u0412 \u0441\u0432\u044F\u0437\u0438
+      \u0441 \u043F\u0440\u0438\u0431\u043B\u0438\u0436\u0435\u043D\u0438\u0435\u043C
+      \u0420\u0435\u0437\u0435\u0440\u0432\u0430\u0446\u0438\u043E\u043D\u043D\u043E\u0433\u043E
+      \u043F\u043E\u0440\u043E\u0433\u0430 \u043E\u0431\u044F\u0437\u0430\u043D\u044B
+      \u0443\u0432\u0435\u0434\u043E\u043C\u0438\u0442\u044C \u0412\u0430\u0441,
+      \u0447\u0442\u043E \u0412\u0430\u0448 \u043F\u0440\u043E\u0444\u0438\u043B\u044C
+      \u043F\u0435\u0440\u0435\u0439\u0434\u0435\u0442 \u0432 \u043F\u0440\u0435\u0434\u0440\u0435\u0437\u0435\u0440\u0432\u0430\u0446\u0438\u043E\u043D\u043D\u044B\u0439
+      \u0440\u0435\u0436\u0438\u043C \u0447\u0435\u0440\u0435\u0437: 11 \u0434\u043D\u0435\u0439.
+      \u0427\u0442\u043E\u0431\u044B \u0443\u0437\u043D\u0430\u0442\u044C \u043E\u0431
+      \u044D\u0442\u043E\u043C \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u0435\u0435,
+      \u043E\u0437\u043D\u0430\u043A\u043E\u043C\u044C\u0442\u0435\u0441\u044C \u0441\u043E
+      \u0441\u0442\u0430\u0442\u044C\u0435\u0439 \xAB\u0420\u0435\u0437\u0435\u0440\u0432\u0430\u0446\u0438\u044F.
+      \u0421\u0447\u0430\u0441\u0442\u043B\u0438\u0432\u044B\u0439 \u043A\u043E\u043D\u0435\u0446
+      \u0434\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E\xBB \u043D\u0430
+      \u043E\u0444\u0438\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u043C \u0441\u0430\u0439\u0442\u0435
+      \u043A\u043E\u043C\u043F\u0430\u043D\u0438\u0438 \xABEon Industries\xBB \u0438\u043B\u0438
+      \u043E\u0431\u0440\u0430\u0442\u0438\u0442\u0435\u0441\u044C \u0437\u0430 \u043F\u043E\u043C\u043E\u0449\u044C\u044E
+      \u0432 \u043B\u044E\u0431\u043E\u0439 \u043E\u0444\u0438\u0441 \xABRight in
+      Time\xBB.  "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0410 \u0442\u0430\u043A\u0436\u0435 \u0412\u044B \u043C\u043E\u0436\u0435\u0442\u0435
+      \u0432\u043E\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C\u0441\u044F
+      \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u043D\u044B\u043C \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435\u043C:
+      \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u044C\u043D\u043E \u0434\u043B\u044F
+      \u0412\u0430\u0441 \u0441\u043A\u0438\u0434\u043A\u0430 \u0434\u043E 18% \u043F\u0440\u0438
+      \u043F\u043E\u043A\u0443\u043F\u043A\u0435 \u0442\u0440\u0435\u0445 \u043B\u0435\u0442
+      \u0438 \u0431\u043E\u043B\u0435\u0435. \u041F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0441\u0442\u0438
+      \u0443\u0442\u043E\u0447\u043D\u044F\u0439\u0442\u0435 \u0443 \u0441\u043E\u0442\u0440\u0443\u0434\u043D\u0438\u043A\u043E\u0432
+      RiT.  Eon Industries \u041C\u044B \u043F\u043E\u043A\u043E\u0440\u044F\u0435\u043C
+      \u0432\u0440\u0435\u043C\u044F \u0434\u043B\u044F \u0432\u0430\u0441\xBB "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0414\u0435\u0432\u0443\u0448\u043A\u0430 \u0442\u044F\u0436\u0435\u043B\u043E
+      \u0432\u0437\u0434\u043E\u0445\u043D\u0443\u043B\u0430 \u0438 \u0437\u0430\u0436\u0430\u043B\u0430
+      \u0431\u043E\u043A\u043E\u0432\u0443\u044E \u043A\u043D\u043E\u043F\u043A\u0443
+      \u0433\u0430\u0434\u0436\u0435\u0442\u0430 \u2014 \u044D\u043A\u0440\u0430\u043D
+      \u043F\u043E\u0441\u043B\u0443\u0448\u043D\u043E \u043F\u043E\u0433\u0430\u0441,
+      \u043D\u043E \u0440\u0443\u043A\u0430 \u043D\u0435 \u0441\u043F\u0435\u0448\u0438\u043B\u0430
+      \u0432\u0435\u0440\u043D\u0443\u0442\u044C \u0442\u0435\u043B\u0435\u0444\u043E\u043D
+      \u043D\u0430 \u043C\u0435\u0441\u0442\u043E. \u0417\u0435\u043B\u0435\u043D\u0430\u044F
+      \u0440\u0430\u0434\u0443\u0436\u043A\u0430, \u0437\u0430\u043F\u0443\u0442\u0430\u043D\u043D\u0430\u044F
+      \u0432 \u0441\u0435\u0442\u043A\u0435 \u0432\u0441\u043F\u0443\u0445\u0448\u0438\u0445
+      \u043A\u0430\u043F\u0438\u043B\u043B\u044F\u0440\u043E\u0432, \u0437\u0430\u0441\u0442\u044B\u043B\u0430
+      \u0432 \u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0438 \u0437\u0430\u043F\u044F\u0441\u0442\u044C\u044F,
+      \u043D\u0430 \u043A\u043E\u0442\u043E\u0440\u043E\u043C \u0445\u043E\u043B\u043E\u0434\u043D\u043E\u0439
+      \u043D\u0438\u0442\u044C\u044E \u043E\u0442\u0441\u0432\u0435\u0447\u0438\u0432\u0430\u043B\u0430
+      \u0434\u043B\u0438\u043D\u043D\u0430\u044F \u043F\u043E\u043B\u043E\u0441\u043A\u0430
+      \u0446\u0438\u0444\u0440, \u0438 \u043B\u0438\u0448\u044C \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0435
+      \u0434\u0432\u0435 \u043C\u0435\u0440\u043D\u043E \u043E\u0442\u0441\u0447\u0438\u0442\u044B\u0432\u0430\u043B\u0438
+      \u0441\u0435\u043A\u0443\u043D\u0434\u044B. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: '3:00:11:07:14:49 '
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u0441\u043D\u043E\u0432\u0430 \u0432\u043A\u043B\u044E\u0447\u0438\u043B\u0430
+      \u0442\u0435\u043B\u0435\u0444\u043E\u043D, \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E
+      \u0440\u0430\u0437 \u043F\u043E\u0433\u043B\u0430\u0434\u0438\u043B\u0430 \u044D\u043A\u0440\u0430\u043D
+      \u0431\u043E\u043B\u044C\u0448\u0438\u043C \u043F\u0430\u043B\u044C\u0446\u0435\u043C,
+      \u0438 \u043D\u0430 \u043D\u0435\u043C \u043A\u0440\u0443\u043F\u043D\u044B\u043C
+      \u0448\u0440\u0438\u0444\u0442\u043E\u043C \u0432\u044B\u0441\u0432\u0435\u0442\u0438\u043B\u043E\u0441\u044C
+      \u0434\u0432\u0443\u0437\u043D\u0430\u0447\u043D\u043E\u0435 \u0447\u0438\u0441\u043B\u043E
+      \u0438 \u043F\u0435\u0440\u0435\u0447\u0435\u0440\u043A\u043D\u0443\u0442\u0430\u044F
+      \u0431\u0443\u043A\u0432\u0430 L, \u044D\u0442\u0438\u0445 \u0434\u0435\u043D\u0435\u0433
+      \u0435\u0434\u0432\u0430 \u043C\u043E\u0433\u043B\u043E \u0445\u0432\u0430\u0442\u0438\u0442\u044C
+      \u043D\u0430 \u0435\u0434\u0443 \u043D\u0430 \u0434\u0435\u043D\u044C. \u0414\u0435\u0432\u0443\u0448\u043A\u0430
+      \u0432\u044B\u043A\u043B\u044E\u0447\u0438\u043B\u0430 \u0442\u0435\u043B\u0435\u0444\u043E\u043D
+      \u0438 \u0432\u044B\u043F\u0440\u044F\u043C\u0438\u043B\u0430\u0441\u044C,
+      \u0441\u0436\u0430\u043B\u0430 \u0432\u0437\u043E\u043F\u0440\u0435\u0432\u0448\u0443\u044E
+      \u043B\u0430\u0434\u043E\u043D\u044C \u0432 \u043A\u0443\u043B\u0430\u043A. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041E\u043D\u0430 \u0441\u0443\u043D\u0443\u043B\u0430 \u0442\u0435\u043B\u0435\u0444\u043E\u043D
+      \u0432 \u043A\u0430\u0440\u043C\u0430\u043D, \u0432\u0441\u0442\u0430\u043B\u0430
+      \u0441 \u043C\u0435\u0441\u0442\u0430 \u0438 \u043F\u0440\u043E\u0432\u0435\u043B\u0430
+      \u043F\u0430\u043B\u044C\u0446\u0435\u043C \u043F\u043E \u044D\u043A\u0440\u0430\u043D\u0443
+      \u043C\u043E\u043D\u0438\u0442\u043E\u0440\u0430 \u2014 \u0442\u043E\u0442
+      \u043F\u043E\u0433\u0430\u0441, \u0441\u043A\u0440\u044B\u0432\u0430\u044F
+      \u0437\u0430 \u043F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u044B\u043C \u0441\u0442\u0435\u043A\u043B\u043E\u043C
+      \u0430\u043B\u0433\u043E\u0440\u0438\u0442\u043C \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438
+      \u043F\u0440\u0438\u043D\u0438\u043C\u0430\u044E\u0449\u0438\u0445 \u0432\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0445
+      \u043F\u0440\u043E\u0442\u043E\u043A\u043E\u043B\u043E\u0432. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0414\u0435\u0432\u044F\u043D\u043E\u0441\u0442\u043E \u0447\u0435\u0442\u0432\u0435\u0440\u0442\u044B\u0439
+      \u044D\u0442\u0430\u0436 \u043E\u0444\u0438\u0441\u043D\u043E\u0439 \u0431\u0430\u0448\u043D\u0438
+      \u0437\u0430\u043D\u0438\u043C\u0430\u043B\u0438 \u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u0438\u043A\u0438
+      RiT. \u041F\u0430\u043D\u043E\u0440\u0430\u043C\u043D\u044B\u0435 \u043E\u043A\u043D\u0430
+      \u043F\u043E \u0432\u0441\u0435\u043C\u0443 \u044D\u0442\u0430\u0436\u0443
+      \u0432\u043C\u0435\u0441\u0442\u043E \u0441\u0442\u0435\u043D \u0441\u043E\u0437\u0434\u0430\u0432\u0430\u043B\u0438
+      \u043E\u0449\u0443\u0449\u0435\u043D\u0438\u0435 \u043F\u043E\u043B\u0435\u0442\u0430,
+      \u043D\u043E \u0441\u043E\u0441\u0435\u0434\u043D\u0438\u0435 \u043D\u0435\u0431\u043E\u0441\u043A\u0440\u0435\u0431\u044B
+      \u044F\u0432\u043D\u043E \u043F\u043E\u043C\u0435\u0448\u0430\u043B\u0438 \u0437\u0430\u0434\u0443\u043C\u043A\u0435
+      \u0430\u0440\u0445\u0438\u0442\u0435\u043A\u0442\u043E\u0440\u0430 \u0434\u0430\u0442\u044C
+      \u0441\u043E\u0442\u0440\u0443\u0434\u043D\u0438\u043A\u0430\u043C \u043A\u043E\u043C\u0444\u043E\u0440\u0442
+      \u0432 \u0438\u043B\u043B\u044E\u0437\u0438\u0438 \u0441\u0432\u043E\u0431\u043E\u0434\u044B.
+      \u0421\u0438\u043B\u044C\u0432\u0438 \u043F\u0435\u0440\u0435\u0441\u0442\u0443\u043F\u0438\u043B\u0430
+      \u0447\u0435\u0440\u0435\u0437 \u0440\u0430\u0437\u0432\u0430\u043B\u0438\u0432\u0448\u0435\u0433\u043E\u0441\u044F
+      \u043D\u0430 \u043F\u0443\u0444\u0438\u043A\u0435 \u043A\u043E\u043B\u043B\u0435\u0433\u0443,
+      \u0447\u0442\u043E-\u0442\u043E \u043B\u0435\u043D\u0438\u0432\u043E \u043F\u0435\u0447\u0430\u0442\u0430\u044E\u0449\u0435\u043C
+      \u043D\u0430 \u043D\u043E\u0443\u0442\u0431\u0443\u043A\u0435. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: 121569228f65377479ad45308b25e38f, type: 2}
+    character: {fileID: 0}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0412 \u0441\u0430\u043C\u043E\u043C \u0446\u0435\u043D\u0442\u0440\u0435
+      \u0431\u0435\u0441\u043A\u043E\u043D\u0435\u0447\u043D\u043E\u0433\u043E \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0430,
+      \u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u043D\u043E\u0433\u043E \u0440\u0430\u0431\u043E\u0447\u0438\u043C\u0438
+      \u0441\u0442\u043E\u043B\u0430\u043C\u0438, \u0434\u0438\u0432\u0430\u043D\u0430\u043C\u0438,
+      \u0436\u0438\u0432\u044B\u043C\u0438 \u0446\u0432\u0435\u0442\u0430\u043C\u0438
+      \u0438 \u0443\u0441\u0442\u0430\u043B\u044B\u043C\u0438 \u0440\u0430\u0431\u043E\u0442\u043D\u0438\u043A\u0430\u043C\u0438
+      \u0441\u0442\u043E\u044F\u043B \u0448\u0438\u0440\u043E\u043A\u0438\u0439 \u043C\u0435\u0442\u0430\u043B\u043B\u0438\u0447\u0435\u0441\u043A\u0438\u0439
+      \u0446\u0438\u043B\u0438\u043D\u0434\u0440, \u0433\u043B\u0430\u0432\u043D\u0430\u044F
+      \u0430\u0440\u0442\u0435\u0440\u0438\u044F \u0422\u0440\u0435\u0442\u044C\u0435\u0439
+      \u0431\u0430\u0448\u043D\u0438. \u0421\u0438\u043B\u044C\u0432\u0438 \u0442\u043A\u043D\u0443\u043B\u0430
+      \u043A\u0440\u0443\u0433\u043B\u0443\u044E \u043A\u043D\u043E\u043F\u043A\u0443
+      \u2014 \u043F\u0435\u0440\u0435\u0434 \u043D\u0435\u0439 \u043F\u043B\u0430\u0432\u043D\u043E
+      \u0440\u0430\u0437\u043E\u0448\u043B\u0438\u0441\u044C \u0441\u0442\u0432\u043E\u0440\u043A\u0438
+      \u043B\u0438\u0444\u0442\u0430. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041E\u043D\u0430 \u043F\u043E\u0434\u043D\u044F\u043B\u0430\u0441\u044C
+      \u043D\u0430 \u0441\u0442\u043E \u043F\u044F\u0442\u043D\u0430\u0434\u0446\u0430\u0442\u044B\u0439
+      \u044D\u0442\u0430\u0436 \u2014 \u0441\u0430\u043C\u043E\u0435 \u0434\u043D\u043E
+      \u0432\u044B\u0441\u0448\u0435\u0439 \u043B\u0438\u0433\u0438. \u041E\u0444\u0438\u0441
+      \u043D\u0435\u043F\u0440\u0438\u0432\u044B\u0447\u043D\u043E \u0441\u0434\u0430\u0432\u0438\u043B
+      \u0432 \u043F\u043B\u0435\u0447\u0430\u0445, \u0421\u0438\u043B\u044C\u0432\u0438
+      \u0440\u0430\u0431\u043E\u0442\u0430\u043B\u0430 \u043F\u0440\u0430\u043A\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+      \u043D\u0430 \u0444\u0443\u0442\u0431\u043E\u043B\u044C\u043D\u043E\u043C \u043F\u043E\u043B\u0435,
+      \u043F\u043E\u044D\u0442\u043E\u043C\u0443 \u0441\u0442\u0430\u043B\u043E \u0442\u044F\u0436\u0435\u043B\u043E
+      \u0434\u044B\u0448\u0430\u0442\u044C \u0441\u0440\u0435\u0434\u0438 \u0432\u044B\u0441\u043E\u043A\u0438\u0445
+      \u043A\u0430\u0440\u0442\u043E\u043D\u043D\u044B\u0445 \u0441\u0442\u0435\u043D
+      \u043D\u0435\u0439\u0442\u0440\u0430\u043B\u044C\u043D\u043E\u0433\u043E \u0446\u0432\u0435\u0442\u0430.
+      \u041E\u043D\u0430 \u043F\u043E\u0441\u0442\u0443\u0447\u0430\u043B\u0430\u0441\u044C
+      \u0432 \u0433\u043B\u0430\u0434\u043A\u0443\u044E \u0442\u0435\u043C\u043D\u0443\u044E
+      \u0434\u0432\u0435\u0440\u044C \u0438 \u0441\u0440\u0430\u0437\u0443 \u0436\u0435
+      \u043E\u0442\u043A\u0440\u044B\u043B\u0430 \u0435\u0435, \u043D\u0435 \u0434\u043E\u0436\u0438\u0434\u0430\u044F\u0441\u044C
+      \u043E\u0442\u043A\u043B\u0438\u043A\u0430. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 0}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0417\u0430 \u0448\u0438\u0440\u043E\u043A\u0438\u043C \u0441\u0435\u0440\u044B\u043C
+      \u043E\u0444\u0438\u0441\u043D\u044B\u043C \u0441\u0442\u043E\u043B\u043E\u043C,
+      \u0437\u0430\u043A\u0440\u044B\u0432\u0430\u044F\u0441\u044C \u043F\u043E\u043B\u0443\u043F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u044B\u043C
+      \u043C\u043E\u043D\u0438\u0442\u043E\u0440\u043E\u043C, \u0441\u0438\u0434\u0435\u043B
+      \u043C\u0443\u0436\u0447\u0438\u043D\u0430 \u043B\u0435\u0442 \u0442\u0440\u0438\u0434\u0446\u0430\u0442\u0438
+      \u043F\u044F\u0442\u0438 \u0441 \u0443\u0445\u043E\u0436\u0435\u043D\u043D\u043E\u0439
+      \u0437\u043E\u043B\u043E\u0442\u043E\u0439 \u0449\u0435\u0442\u0438\u043D\u043E\u0439,
+      \u0442\u0430\u043A \u0438 \u043D\u0435 \u0434\u043E\u0440\u043E\u0441\u0448\u0435\u0439
+      \u0434\u043E \u043F\u043E\u043B\u043D\u043E\u0446\u0435\u043D\u043D\u043E\u0439
+      \u0431\u043E\u0440\u043E\u0434\u044B. \u041D\u0430 \u0432\u043E\u0448\u0435\u0434\u0448\u0443\u044E
+      \u043A\u043E\u043B\u043B\u0435\u0433\u0443 \u043E\u043D \u043D\u0435 \u043E\u0431\u0440\u0430\u0442\u0438\u043B
+      \u043D\u0438\u043A\u0430\u043A\u043E\u0433\u043E \u0432\u043D\u0438\u043C\u0430\u043D\u0438\u044F,
+      \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u043B \u0447\u0442\u043E-\u0442\u043E
+      \u0443\u0441\u0435\u0440\u0434\u043D\u043E \u043F\u0435\u0447\u0430\u0442\u0430\u0442\u044C.  "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: ab33fc005acbed34ebf5db18ec054b79, type: 2}
+    character: {fileID: 0}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0413\u043E\u0441\u043F\u043E\u0434\u0438\u043D \u0424\u0435\u0440\u0440. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0422\u043E\u043B\u044C\u043A\u043E \u0441\u0435\u0439\u0447\u0430\u0441
+      \u043C\u0443\u0436\u0447\u0438\u043D\u0430 \u0432\u044B\u0433\u043B\u044F\u043D\u0443\u043B
+      \u0438\u0437-\u0437\u0430 \u043C\u043E\u043D\u0438\u0442\u043E\u0440\u0430,
+      \u0434\u0435\u0440\u043D\u0443\u043B \u043F\u043E\u0434\u043E\u0431\u0438\u0435\u043C
+      \u0434\u0440\u0443\u0436\u0435\u043B\u044E\u0431\u043D\u043E\u0439 \u0443\u043B\u044B\u0431\u043A\u0438
+      \u0438 \u043F\u0440\u0438\u0449\u0443\u0440\u0438\u043B\u0441\u044F. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u0410\u2026 \u041C-\u043C\u2026 "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u041A\u0438\u043B\u0431\u0440\u0430\u0439\u0434.  "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0414\u0430, \u041A\u0438\u043B\u0431\u0440\u0430\u0439\u0434. \u0427\u0442\u043E
+      \u0442\u0430\u043A\u043E\u0435? "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0414\u0435\u0432\u0443\u0448\u043A\u0430 \u0441\u043B\u043E\u0436\u0438\u043B\u0430
+      \u0440\u0443\u043A\u0438 \u0437\u0430 \u0441\u043F\u0438\u043D\u043E\u0439,
+      \u0442\u0430\u0439\u043A\u043E\u043C \u043D\u0430\u0442\u044F\u043D\u0443\u043B\u0430
+      \u0440\u0443\u043A\u0430\u0432 \u043A\u0443\u0440\u0442\u043A\u0438, \u0441\u043A\u0440\u044B\u0432\u0430\u044F
+      \u0441\u0432\u0435\u0447\u0435\u043D\u0438\u0435 \u0438\u043C\u043F\u043B\u0430\u043D\u0442\u0430. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u0425\u043E\u0442\u0435\u043B\u0430 \u0441\u043F\u0440\u043E\u0441\u0438\u0442\u044C,
+      \u0430 \u043C\u043E\u0436\u043D\u043E \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u0443
+      \u043F\u0440\u0438\u0441\u043B\u0430\u0442\u044C \u043F\u043E\u0440\u0430\u043D\u044C\u0448\u0435?
+      \u0421\u0435\u0433\u043E\u0434\u043D\u044F-\u0437\u0430\u0432\u0442\u0440\u0430? "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041D\u0430\u0447\u0430\u043B\u044C\u043D\u0438\u043A \u0431\u044B\u0441\u0442\u0440\u043E
+      \u0437\u0430\u0442\u0430\u0440\u0430\u0445\u0442\u0435\u043B \u043F\u0430\u043B\u044C\u0446\u0430\u043C\u0438
+      \u043F\u043E \u043A\u043B\u0430\u0432\u0438\u0430\u0442\u0443\u0440\u0435. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u0412 \u0446\u0435\u043B\u043E\u043C, \u043C\u043E\u0436\u043D\u043E.
+      \u0422\u043E\u043B\u044C\u043A\u043E \u0441\u0440\u043E\u043A \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u0439
+      \u0432\u044B\u043F\u043B\u0430\u0442\u044B \u043D\u0435 \u0441\u0434\u0432\u0438\u043D\u0435\u0442\u0441\u044F. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0417\u043D\u0430\u044E, \u043D\u0438\u0447\u0435\u0433\u043E \u0441\u0442\u0440\u0430\u0448\u043D\u043E\u0433\u043E. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0422\u043E\u0433\u0434\u0430 \u0441\u0435\u0439\u0447\u0430\u0441 \u0433\u043B\u044F\u043D\u0443
+      \u0441\u0442\u0430\u0442\u0443\u0441, \u043E\u0444\u043E\u0440\u043C\u043B\u044E
+      \u043F\u0435\u0440\u0435\u043D\u043E\u0441, \u0430 \u0442\u044B \u0443\u0436\u0435
+      \u0437\u0430\u0434\u043D\u0438\u043C \u0447\u0438\u0441\u043B\u043E\u043C \u0441\u043A\u0438\u043D\u044C
+      \u043C\u043D\u0435 \u0437\u0430\u044F\u0432\u043B\u0435\u043D\u0438\u0435 \u043D\u0430
+      \u0440\u0430\u043D\u043D\u0438\u0439 \u043F\u0435\u0440\u0435\u0432\u043E\u0434,
+      \u043A\u0430\u043A \u0431\u0443\u0434\u0435\u0442 \u0432\u043E\u0437\u043C\u043E\u0436\u043D\u043E\u0441\u0442\u044C. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u043A\u0438\u0432\u043D\u0443\u043B\u0430
+      \u0438 \u0440\u0430\u0437\u0432\u0435\u0440\u043D\u0443\u043B\u0430\u0441\u044C,
+      \u0441\u043E\u0431\u0438\u0440\u0430\u044F\u0441\u044C \u0443\u0439\u0442\u0438,
+      \u043D\u043E \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u043B\u0430\u0441\u044C. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u041F\u043E\u0434\u043E\u0436\u0434\u0438. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041E\u043D\u0430 \u043E\u0431\u0435\u0440\u043D\u0443\u043B\u0430\u0441\u044C,
+      \u043D\u0435\u0440\u0432\u043D\u043E \u043D\u0430\u0445\u043C\u0443\u0440\u0438\u043B\u0430\u0441\u044C. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u0422\u0435\u0431\u0435 \u0434\u043E \u041F\u043E\u0440\u043E\u0433\u0430
+      \u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C \u043E\u0434\u0438\u043D\u043D\u0430\u0434\u0446\u0430\u0442\u044C
+      \u0434\u043D\u0435\u0439. \u042D\u0442\u043E \u043C\u0435\u043D\u044C\u0448\u0435
+      \u0434\u0432\u0443\u0445 \u043D\u0435\u0434\u0435\u043B\u044C. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u041D\u0443\u2026 \u0434\u0430. \u042D\u0442\u043E \u0436\u0435 \u043D\u0435
+      \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u0430? "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0424\u0435\u0440\u0440 \u0437\u0430\u0434\u0443\u043C\u0447\u0438\u0432\u043E
+      \u043F\u043E\u0432\u0435\u043B \u0447\u0435\u043B\u044E\u0441\u0442\u044C\u044E,
+      \u0443\u0441\u0442\u0430\u0432\u0438\u043B\u0441\u044F \u0432 \u044D\u043A\u0440\u0430\u043D.
+      \u0421\u0438\u043B\u044C\u0432\u0438 \u0437\u0430\u0435\u0440\u0437\u0430\u043B\u0430
+      \u043D\u0430 \u043C\u0435\u0441\u0442\u0435, \u043F\u043E\u0434\u043E\u0448\u043B\u0430
+      \u043F\u043E\u0431\u043B\u0438\u0436\u0435. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u041C\u043D\u0435 \u0432 \u044D\u0442\u043E\u043C \u043C\u0435\u0441\u044F\u0446\u0435
+      \u0435\u0449\u0451 \u0434\u043E\u043B\u0436\u043D\u044B \u0431\u044B\u043B\u0438
+      \u0434\u0432\u0435 \u043D\u0435\u0434\u0435\u043B\u0438 \u043F\u0440\u0435\u043C\u0438\u0430\u043B\u044C\u043D\u044B\u0445
+      \u043F\u0435\u0440\u0435\u0447\u0438\u0441\u043B\u0438\u0442\u044C \u0432\u043C\u0435\u0441\u0442\u0435
+      \u0441 \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u043E\u0439.  "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0412\u0438\u0436\u0443. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041E\u043D \u043F\u043E\u0442\u0435\u0440 \u0431\u043B\u0435\u0441\u0442\u044F\u0449\u0443\u044E
+      \u0449\u0435\u0442\u0438\u043D\u0443, \u043F\u043E\u043F\u0440\u0430\u0432\u0438\u043B
+      \u0441\u0432\u0438\u0441\u0430\u044E\u0449\u0443\u044E \u0447\u0435\u043B\u043A\u0443.  "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u0421\u043B\u0443\u0448\u0430\u0439\u2026 "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u041D\u0435\u0434\u0435\u043B\u044E \u043D\u0430\u0437\u0430\u0434 \u043D\u0430\u043C
+      \u0432\u0432\u0435\u043B\u0438 \u043F\u0440\u0430\u0432\u0438\u043B\u043E:
+      \u0434\u0432\u0435 \u043D\u0435\u0434\u0435\u043B\u0438 \u0434\u043E \u043F\u043E\u0440\u043E\u0433\u0430
+      \u2014 \u043F\u0440\u0435\u043A\u0440\u0430\u0442\u0438\u0442\u044C \u0432\u044B\u043F\u043B\u0430\u0442\u044B.  "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u0437\u0430\u0441\u0442\u044B\u043B\u0430
+      \u043D\u0430 \u043C\u0435\u0441\u0442\u0435, \u0437\u0430\u0441\u043E\u0441\u0430\u043B\u043E
+      \u043F\u043E\u0434 \u043B\u043E\u0436\u0435\u0447\u043A\u043E\u0439.  "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u0412 \u0441\u043C\u044B\u0441\u043B\u0435? "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 4
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041D\u0430\u0447\u0430\u043B\u044C\u043D\u0438\u043A \u0437\u0430\u0431\u0435\u0433\u0430\u043B
+      \u043F\u0430\u043B\u044C\u0446\u0430\u043C\u0438 \u043F\u043E \u043A\u043B\u0430\u0432\u0438\u0430\u0442\u0443\u0440\u0435. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 4
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u042F \u0441\u043F\u0440\u043E\u0441\u0438\u043B, \u043A\u043E\u043D\u0435\u0447\u043D\u043E,
+      \u0443 \u0431\u0443\u0445\u0433\u0430\u043B\u0442\u0435\u0440\u0438\u0438,
+      \u043C\u043E\u0436\u043D\u043E \u043B\u0438 \u043E\u0431\u043E\u0439\u0442\u0438.
+      \u0417\u0430\u0440\u043F\u043B\u0430\u0442\u0430 \u043F\u043E\u0437\u0436\u0435,
+      \u0447\u0435\u043C \u043F\u043E\u0440\u043E\u0433, \u0431\u043E\u044E\u0441\u044C\u2026 "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0418 \u043E\u043D \u043E\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043B\u044C\u043D\u043E
+      \u0437\u0430\u043C\u043E\u0442\u0430\u043B \u0433\u043E\u043B\u043E\u0432\u043E\u0439.  "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 2
+    text: ...
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers:
+    - text: "\u0427\u0442\u043E \u044D\u0442\u043E \u0437\u0430 \u0431\u0440\u0435\u0434?!"
+      requirements: []
+      changes:
+      - stat: {fileID: 11400000, guid: 13436ae50f7dcfc43a7e99cddd30de94, type: 2}
+        amount: 10
+      frames: 2b0000002c0000002d0000002e000000
+    - text: "\u041F\u043E\u0434\u043E\u0436\u0434\u0438\u0442\u0435..."
+      requirements: []
+      changes:
+      - stat: {fileID: 11400000, guid: 8f4ca1270b88d4d46bc3f422ec47010d, type: 2}
+        amount: 10
+      frames: 2f0000003000000031000000
+  - type: 1
+    text: "\u0427\u0442\u043E \u044D\u0442\u043E \u0437\u0430 \u0431\u0440\u0435\u0434?! "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 4
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0414\u0435\u0432\u0443\u0448\u043A\u0430 \u043D\u0430\u0441\u0435\u043B\u0430
+      \u043D\u0430 \u0441\u0442\u043E\u043B \u043D\u0430\u0447\u0430\u043B\u044C\u043D\u0438\u043A\u0430,
+      \u0445\u043B\u043E\u043F\u043D\u0443\u0432 \u043F\u043E \u043D\u0435\u043C\u0443
+      \u0440\u0443\u043A\u0430\u043C\u0438, \u0442\u043E\u0442 \u043E\u0442 \u043D\u0435\u043E\u0436\u0438\u0434\u0430\u043D\u043D\u043E\u0441\u0442\u0438
+      \u043E\u0442\u043F\u0440\u044F\u043D\u0443\u043B. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 4
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u041D\u0435 \u0431\u044B\u043B\u043E \u0440\u0430\u043D\u044C\u0448\u0435
+      \u0442\u0430\u043A\u043E\u0433\u043E!  "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 4
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0412\u043E\u0437\u044C\u043C\u0438 \u0441\u0435\u0431\u044F \u0432 \u0440\u0443\u043A\u0438.  "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u041F\u043E\u0434\u043E\u0436\u0434\u0438\u0442\u0435\u2026 \u042F \u0440\u0430\u0431\u043E\u0442\u0430\u043B\u0430
+      \u0441\u0432\u0435\u0440\u0445\u0443\u0440\u043E\u0447\u043D\u043E, \u0431\u0440\u0430\u043B\u0430
+      \u0434\u0435\u0441\u044F\u0442\u043A\u0438 \u0437\u0430\u0434\u0430\u0447 \u0441\u0432\u043E\u0438\u0445
+      \u043A\u043E\u043B\u043B\u0435\u0433. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 4
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0418 \u0442\u0435\u043F\u0435\u0440\u044C \u043C\u0435\u043D\u044F \u043F\u0440\u043E\u0441\u0442\u043E\u2026
+      \u0441\u043F\u0438\u0448\u0443\u0442 \u0432 \u0443\u0442\u0438\u043B\u044C? "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 4
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0412\u044B \u0436\u0435 \u043C\u043E\u0436\u0435\u0442\u0435 \u0447\u0442\u043E-\u0442\u043E
+      \u0441\u0434\u0435\u043B\u0430\u0442\u044C! \u041C\u043D\u0435 \u0447\u0443\u0442\u044C-\u0447\u0443\u0442\u044C
+      \u043F\u043E\u0434\u043E\u0436\u0434\u0430\u0442\u044C \u043D\u0430\u0434\u043E! "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 4
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041D\u0430\u043F\u0443\u0441\u043A\u043D\u043E\u0435 \u0434\u0440\u0443\u0436\u0435\u043B\u044E\u0431\u0438\u0435
+      \u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0438\u0441\u0442\u0430 \u043F\u0440\u043E\u043F\u0430\u043B\u043E,
+      \u043E\u043D \u043B\u0435\u043D\u0438\u0432\u043E \u0443\u0441\u0442\u0430\u0432\u0438\u043B\u0441\u044F
+      \u0432 \u043C\u043E\u043D\u0438\u0442\u043E\u0440, \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u043B
+      \u0447\u0442\u043E-\u0442\u043E \u043F\u0438\u0441\u0430\u0442\u044C.  "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u0421\u0445\u043E\u0434\u0438 \u043A\u0443\u043F\u0438 \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E
+      \u0434\u043D\u0435\u0439 \u0438 \u0434\u043E\u0436\u0434\u0438\u0441\u044C
+      \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u044B. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u041B\u0438\u0431\u043E \u0438\u0437\u0432\u0438\u043D\u0438. \u041F\u043E\u043C\u043E\u0433,
+      \u0447\u0435\u043C \u0441\u043C\u043E\u0433.  "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0412\u0441\u0435, \u043C\u043D\u0435 \u043D\u0430\u0434\u043E \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u043E\u0442\u043F\u0440\u044F\u043D\u0443\u043B\u0430,
+      \u0437\u0430\u043F\u0438\u0445\u043D\u0443\u043B\u0430 \u043F\u043E\u0434\u0440\u0430\u0433\u0438\u0432\u0430\u044E\u0449\u0438\u0435
+      \u043B\u0430\u0434\u043E\u043D\u0438 \u0432 \u043A\u0430\u0440\u043C\u0430\u043D\u044B
+      \u0438 \u0432\u044B\u0448\u043B\u0430 \u0438\u0437 \u043A\u0430\u0431\u0438\u043D\u0435\u0442\u0430.  "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041E\u043D\u0430 \u0434\u043E\u0441\u0442\u0430\u043B\u0430 \u0442\u0435\u043B\u0435\u0444\u043E\u043D,
+      \u043E\u0442\u043A\u0440\u044B\u043B\u0430 \u043D\u0435\u043C\u043D\u043E\u0433\u043E\u0447\u0438\u0441\u043B\u0435\u043D\u043D\u044B\u0439
+      \u0441\u043F\u0438\u0441\u043E\u043A \u043A\u043E\u043D\u0442\u0430\u043A\u0442\u043E\u0432
+      \u0438 \u0442\u043A\u043D\u0443\u043B\u0430 \u0432 \u0438\u043C\u044F, \u043D\u0430\u0431\u0440\u0430\u043B\u0430
+      \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0441\u043B\u043E\u0432.
+      \u041F\u043E\u043C\u0435\u0434\u043B\u0438\u043B\u0430 \u0438 \u043F\u0440\u043E\u0442\u044F\u0436\u043D\u043E
+      \u0432\u0437\u0434\u043E\u0445\u043D\u0443\u043B\u0430, \u0437\u0430\u0442\u0435\u043C
+      \u0441\u0442\u0451\u0440\u043B\u0430 \u0438\u0445 \u0438 \u043D\u0430\u0436\u0430\u043B\u0430
+      \u043D\u0430 \u0437\u043D\u0430\u0447\u043E\u043A \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u043D\u043E\u0439
+      \u0442\u0440\u0443\u0431\u043A\u0438. \u0427\u0435\u0440\u0435\u0437 \u0447\u0435\u0442\u044B\u0440\u0435
+      \u0433\u0443\u0434\u043A\u0430 \u0440\u0430\u0437\u0434\u0430\u043B\u0441\u044F
+      \u043C\u0443\u0436\u0441\u043A\u043E\u0439 \u0433\u043E\u043B\u043E\u0441.  "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u0410\u043B\u043E."
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: e83a1436f8bc63b4ba7569c0307559b2, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0414\u0436\u043E, \u043F\u0440\u0438\u0432\u0435\u0442, \u044D\u0442\u043E
+      \u0421\u0438\u043B\u044C\u0432\u0438\u2026 "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u2026"
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: e83a1436f8bc63b4ba7569c0307559b2, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0414\u0435\u043D\u0435\u0433 \u043D\u0435 \u0434\u0430\u043C. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: e83a1436f8bc63b4ba7569c0307559b2, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u2026"
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0414\u0430 \u044F \u043D\u0435 \u043F\u043E \u044D\u0442\u043E\u043C\u0443
+      \u043F\u043E\u0432\u043E\u0434\u0443 \u0437\u0432\u043E\u043D\u044E. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0410 \u043F\u043E \u043A\u0430\u043A\u043E\u043C\u0443? "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: e83a1436f8bc63b4ba7569c0307559b2, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u2026"
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u0432\u0434\u043E\u0445\u043D\u0443\u043B\u0430,
+      \u043D\u043E \u0441\u0438\u043B \u0432\u044B\u0434\u043E\u0445\u043D\u0443\u0442\u044C
+      \u043D\u0435 \u043D\u0430\u0448\u043B\u0430. \u041E\u043D\u0430 \u0442\u044F\u0436\u0435\u043B\u043E
+      \u043F\u0440\u0438\u0441\u043B\u043E\u043D\u0438\u043B\u0430\u0441\u044C \u0441\u043F\u0438\u043D\u043E\u0439
+      \u043A \u0442\u043E\u043D\u043A\u043E\u0439 \u0441\u0435\u0440\u043E\u0439
+      \u0441\u0442\u0435\u043D\u0435, \u043A\u0430\u0437\u0430\u043B\u043E\u0441\u044C,
+      \u0435\u0441\u043B\u0438 \u043D\u0430\u0434\u0430\u0432\u0438\u0442\u044C \u043D\u0430
+      \u043D\u0435\u0435 \u0441\u0438\u043B\u044C\u043D\u0435\u0435 \u2014 \u043E\u043D\u0430
+      \u043F\u043E\u0440\u0432\u0435\u0442\u0441\u044F \u0431\u0443\u043C\u0430\u0433\u043E\u0439. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u0414\u0436\u043E, \u043E\u043D\u0438 \u043C\u043D\u0435 \u043E\u0447\u0435\u043D\u044C
+      \u043D\u0443\u0436\u043D\u044B\u2026 \u0421\u0435\u0439\u0447\u0430\u0441 \u0442\u043E\u0447\u043D\u043E
+      \u043E\u0447\u0435\u043D\u044C\u2026 "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u041F\u043E\u043F\u0440\u043E\u0441\u0438 \u0443 \u0441\u0432\u043E\u0435\u0439
+      \u0434\u0440\u0430\u0436\u0430\u0439\u0448\u0435\u0439 \u043A\u043E\u0440\u043F\u043E\u0440\u0430\u0446\u0438\u0438.
+      \u042F \u043D\u0430 \u043C\u0435\u043B\u0438. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: e83a1436f8bc63b4ba7569c0307559b2, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u041D\u0435 \u0434\u0430\u044E\u0442. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u2026"
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: e83a1436f8bc63b4ba7569c0307559b2, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u041D\u0443, \u043A\u0440\u0443\u0442\u043E. \u041E\u0442\u043B\u0438\u0447\u043D\u0430\u044F
+      \u0440\u0430\u0431\u043E\u0442\u0430. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: e83a1436f8bc63b4ba7569c0307559b2, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u041D\u0435 \u0446\u0435\u043F\u043B\u044F\u0439\u0441\u044F. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0410\u0433\u0430."
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: e83a1436f8bc63b4ba7569c0307559b2, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0420\u0430\u0437\u0434\u0430\u043B\u0438\u0441\u044C \u0442\u0440\u0438
+      \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0445 \u0433\u0443\u0434\u043A\u0430
+      \u0438 \u044D\u043A\u0440\u0430\u043D \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0430
+      \u043F\u043E\u0433\u0430\u0441. \u0414\u0435\u0432\u0443\u0448\u043A\u0430
+      \u0443\u0441\u0442\u0430\u043B\u043E \u043F\u0440\u043E\u0432\u0435\u043B\u0430
+      \u0440\u0443\u043A\u043E\u0439 \u043F\u043E \u043B\u0438\u0446\u0443, \u043F\u043E\u0442\u0435\u0440\u043B\u0430
+      \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0446\u0443 \u0438 \u0442\u044F\u0436\u0435\u043B\u043E
+      \u0432\u0437\u0434\u043E\u0445\u043D\u0443\u043B\u0430. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: e83a1436f8bc63b4ba7569c0307559b2, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u041A\u0438\u043B\u0431\u0440\u0430\u0439\u0434! "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0418\u0437-\u0437\u0430 \u0431\u0435\u0441\u0448\u0443\u043C\u043D\u043E
+      \u043E\u0442\u043A\u0440\u044B\u0432\u0448\u0435\u0439\u0441\u044F \u0434\u0432\u0435\u0440\u0438
+      \u043E\u0444\u0438\u0441\u0430 \u0432\u044B\u0433\u043B\u044F\u043D\u0443\u043B
+      \u0424\u0435\u0440\u0440. \u0421\u0438\u043B\u044C\u0432\u0438 \u043C\u0430\u0448\u0438\u043D\u0430\u043B\u044C\u043D\u043E
+      \u0432\u044B\u043F\u0440\u044F\u043C\u0438\u043B\u0430\u0441\u044C, \u0441\u043F\u0440\u044F\u0442\u0430\u043B\u0430
+      \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u0432 \u043A\u0430\u0440\u043C\u0430\u043D. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u0415\u0441\u0442\u044C \u0442\u0443\u0442 \u043E\u0434\u0438\u043D \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u2026 "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041E\u043D \u043F\u043E\u0434\u043E\u0448\u0435\u043B \u043A \u043A\u043E\u043B\u043B\u0435\u0433\u0435
+      \u0438 \u043B\u0435\u043D\u0438\u0432\u043E \u043F\u043E\u0442\u0435\u0440
+      \u0448\u0435\u044E. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u041D\u0430 \u043C\u0435\u043D\u044F \u0441\u0432\u0430\u043B\u0438\u043B\u0438
+      \u043F\u0440\u043E\u0433\u043E\u043D \u043F\u0440\u043E\u0442\u043E\u043A\u043E\u043B\u043E\u0432
+      \u0448\u0438\u0444\u0440\u043E\u0432\u0430\u043D\u0438\u044F \u043A\u0430\u043D\u0430\u043B\u043E\u0432
+      \u0440\u0435\u0437\u0435\u0440\u0432\u0430\u0446\u0438\u0438, \u043F\u043E\u0442\u043E\u043C\u0443
+      \u0447\u0442\u043E \u043D\u0438\u043A\u0442\u043E \u0437\u0430 \u043D\u0435\u0435
+      \u043D\u0435 \u0431\u0435\u0440\u0435\u0442\u0441\u044F, \u0430 \u044F \u0432
+      \u0433\u043B\u0430\u0437\u0430 \u044D\u0442\u043E \u0433\u043E\u0432\u043D\u043E
+      \u0432\u0438\u0434\u0435\u0442\u044C \u043D\u0435 \u043C\u043E\u0433\u0443. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u041C\u043D\u0435 \u0435\u0449\u0435 \u043A \u0437\u0430\u0432\u0442\u0440\u0430\u0448\u043D\u0435\u043C\u0443
+      \u0443\u0442\u0440\u0443 \u043D\u0430\u0434\u043E \u0442\u0430\u0441\u043A\u0438
+      \u043D\u0430\u0440\u0435\u0437\u0430\u0442\u044C \u043F\u043E \u043D\u043E\u0432\u043E\u0439
+      \u0430\u0440\u0445\u0438\u0442\u0435\u043A\u0442\u0443\u0440\u0435. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u042F \u0442\u0430\u043A\u043E\u0439 \u0437\u0430\u0434\u0430\u0447\u0438
+      \u043D\u0435 \u0432\u0438\u0434\u0435\u043B\u0430 \u0443 \u043D\u0430\u0441. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u041E\u043D\u0430 \u0438\u0437 \u0431\u043E\u043B\u0435\u0435 \u043F\u0440\u043E\u0434\u0432\u0438\u043D\u0443\u0442\u043E\u0433\u043E
+      \u043E\u0442\u0434\u0435\u043B\u0430 \u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u043E\u0441\u0442\u0438. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0421\u0434\u0435\u043B\u0430\u0435\u0448\u044C \u2014 \u044F \u0442\u0435\u0431\u0435
+      \u0441\u043A\u0438\u043D\u0443 \u043B\u0438\u0447\u043D\u043E \u0434\u0435\u043D\u044E\u0436\u043A\u0443
+      \u043D\u0430 \u0442\u0440\u0438 \u0434\u043D\u044F. \u0421 \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u044B
+      \u0432\u0435\u0440\u043D\u0435\u0448\u044C \u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0443. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u043F\u043E\u0434\u0436\u0430\u043B\u0430
+      \u0433\u0443\u0431\u044B \u0438 \u043B\u0435\u0433\u043E\u043D\u044C\u043A\u043E
+      \u0437\u0430\u043A\u0438\u0432\u0430\u043B\u0430, \u0435\u0435 \u0433\u043E\u043B\u043E\u0441,
+      \u0438 \u0431\u0435\u0437 \u0442\u043E\u0433\u043E \u0442\u0438\u0445\u0438\u0439
+      \u0438 \u043D\u0435\u043F\u0440\u0438\u043C\u0435\u0447\u0430\u0442\u0435\u043B\u044C\u043D\u044B\u0439,
+      \u0441\u0442\u0435\u043B\u0438\u043B\u0441\u044F \u0431\u0435\u0437\u043E\u0431\u0438\u0434\u043D\u044B\u043C
+      \u0431\u0440\u0438\u0437\u043E\u043C. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u0425\u043E\u0440\u043E\u0448\u043E. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0414\u0435\u0434\u043B\u0430\u0439\u043D \u0437\u0430\u0432\u0442\u0440\u0430.
+      \u041C\u043E\u0436\u043D\u043E \u043A \u0432\u0435\u0447\u0435\u0440\u0443.
+      \u0414\u043E\u0441\u0442\u0443\u043F \u0442\u0435\u0431\u0435 \u0434\u0430\u043C
+      \u043F\u043E \u0430\u0439\u0434\u0438\u0448\u043D\u0438\u043A\u0443. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u0425\u043E\u0440\u043E\u0448\u043E\u2026 "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041D\u0430\u0447\u0430\u043B\u044C\u043D\u0438\u043A \u0434\u0435\u0440\u043D\u0443\u043B
+      \u0443\u043B\u044B\u0431\u043A\u043E\u0439 \u0438 \u043B\u0435\u0433\u043E\u043D\u044C\u043A\u043E
+      \u0445\u043B\u043E\u043F\u043D\u0443\u043B \u043A\u043E\u043B\u043B\u0435\u0433\u0443
+      \u043F\u043E \u043F\u043B\u0435\u0447\u0443. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u0412\u043E\u0442 \u0438 \u043E\u0442\u043B\u0438\u0447\u043D\u043E. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0418 \u043E\u043D \u0441\u043A\u0440\u044B\u043B\u0441\u044F \u0437\u0430
+      \u043A\u0430\u043A\u043E\u0439-\u0442\u043E \u0438\u0437 \u0434\u0435\u0441\u044F\u0442\u043A\u0430
+      \u043E\u0434\u0438\u043D\u0430\u043A\u043E\u0432\u044B\u0445 \u0442\u0435\u043C\u043D\u043E-\u0441\u0435\u0440\u044B\u0445
+      \u0434\u0432\u0435\u0440\u0435\u0439. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: ce98428383c1fbb409440eb470534f66, type: 2}
+    side: 3
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\"\u041B\u0430\u0434\u043D\u043E... \u0421\u0434\u0435\u043B\u0430\u044E,
+      \u0445\u0432\u0430\u0442\u0438\u0442 \u0437\u0430\u0440\u043F\u043B\u0430\u0442\u0443
+      \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u201C\u041F\u043E\u0442\u043E\u043C \u043A\u0443\u043F\u043B\u044E \u0441\u0435\u0431\u0435
+      \u043F\u0430\u0440\u0443 \u043C\u0435\u0441\u044F\u0446\u0435\u0432, \u043F\u043E\u0436\u0438\u0432\u0443
+      \u043D\u0430 \u0441\u0438\u043D\u0442\u0435\u0442\u0438\u043A\u0435, \u043D\u0435
+      \u043F\u0440\u0438\u0432\u044B\u043A\u0430\u0442\u044C. \u0417\u0430\u0442\u043E
+      \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u043C\u0435\u0441\u044F\u0446
+      \u0448\u0438\u043A\u0430\u043D\u0443.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u201C\u041D\u0430\u0432\u0435\u0440\u043D\u043E.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u201C\u0415\u0441\u043B\u0438 \u043E\u043F\u044F\u0442\u044C \u043A\u0430\u043A\u043E\u0439-\u0442\u043E
+      \u0431\u0440\u0435\u0434 \u043D\u0435 \u0432\u0432\u0435\u0434\u0443\u0442
+      \u0432 \u043E\u0431\u043E\u0440\u043E\u0442.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u043A\u0438\u0432\u043D\u0443\u043B\u0430
+      \u0441\u0430\u043C\u043E\u0439 \u0441\u0435\u0431\u0435, \u043F\u043E\u043F\u0440\u0430\u0432\u0438\u043B\u0430
+      \u0432\u043E\u0440\u043E\u0442 \u043A\u0443\u0440\u0442\u043A\u0438, \u043D\u0435\u043F\u0440\u0438\u044F\u0442\u043D\u043E
+      \u043F\u0440\u0438\u043B\u0438\u043F\u0448\u0438\u0439 \u043A \u0432\u0437\u043E\u043F\u0440\u0435\u0432\u0448\u0435\u0439
+      \u0448\u0435\u0435, \u0438 \u043F\u043E\u0448\u043B\u0430 \u043A \u043B\u0438\u0444\u0442\u0443. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: eef6ce6568309004aa2e728a1ccf599d, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041E\u0441\u0442\u0430\u0442\u043A\u0438 \u0440\u0430\u0431\u043E\u0447\u0435\u0433\u043E
+      \u0434\u043D\u044F \u0442\u044F\u043D\u0443\u043B\u0438\u0441\u044C \u043C\u0443\u0447\u0438\u0442\u0435\u043B\u044C\u043D\u043E
+      \u0434\u043E\u043B\u0433\u043E, \u0443\u0437\u0435\u043B \u043F\u043E\u0434
+      \u0440\u0435\u0431\u0440\u0430\u043C\u0438 \u043D\u0435 \u0434\u0430\u0432\u0430\u043B
+      \u043D\u043E\u0440\u043C\u0430\u043B\u044C\u043D\u043E \u0441\u043E\u0441\u0440\u0435\u0434\u043E\u0442\u043E\u0447\u0438\u0442\u044C\u0441\u044F.
+      \u0421\u0438\u043B\u044C\u0432\u0438 \u043F\u0440\u043E\u0432\u0435\u0440\u044F\u043B\u0430
+      \u0441\u0432\u043E\u044E \u044D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u043D\u0443\u044E
+      \u043F\u043E\u0447\u0442\u0443 \u043A\u0430\u0436\u0434\u044B\u0435 \u0434\u0435\u0441\u044F\u0442\u044C
+      \u043C\u0438\u043D\u0443\u0442, \u043D\u0430\u043F\u0430\u0440\u044B\u0432\u0430\u043B\u0430\u0441\u044C
+      \u043D\u0430 \u043E\u0431\u0438\u043B\u0438\u0435 \u0431\u0435\u0441\u043F\u043E\u043B\u0435\u0437\u043D\u044B\u0445
+      \u0430\u043A\u0446\u0438\u0439 \u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439
+      \u0438 \u0440\u0430\u0437\u0434\u0440\u0430\u0436\u0435\u043D\u043D\u043E \u0443\u0434\u0430\u043B\u044F\u043B\u0430
+      \u0438\u0445. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041C\u0435\u0436\u0434\u0443 \u0434\u0435\u043B\u043E\u043C \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u043B\u043E\u0441\u044C
+      \u043C\u0430\u044F\u0442\u044C\u0441\u044F \u0441 \u0430\u043B\u0433\u043E\u0440\u0438\u0442\u043C\u0430\u043C\u0438,
+      \u0440\u0430\u0431\u043E\u0442\u0443 \u0441 \u043A\u043E\u0442\u043E\u0440\u044B\u043C\u0438
+      \u043E\u043D\u0430 \u043E\u0442\u0442\u043E\u0447\u0438\u043B\u0430 \u0434\u043E
+      \u0441\u043E\u0432\u0435\u0440\u0448\u0435\u043D\u0441\u0442\u0432\u0430, \u0438
+      \u0442\u0435\u043F\u0435\u0440\u044C \u043A\u043E\u0433\u0434\u0430-\u0442\u043E
+      \u0438\u043D\u0442\u0435\u0440\u0435\u0441\u043D\u0430\u044F, \u0431\u0435\u0441\u043A\u043E\u043D\u0435\u0447\u043D\u043E
+      \u0437\u0430\u043D\u0438\u043C\u0430\u0442\u0435\u043B\u044C\u043D\u0430\u044F
+      \u0434\u0435\u044F\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043F\u043E\u0433\u0440\u044F\u0437\u043B\u0430
+      \u0432 \u0437\u044B\u0431\u043A\u043E\u043C \u0431\u043E\u043B\u043E\u0442\u0435
+      \u043E\u0434\u043D\u0438\u0445 \u0438 \u0442\u0435\u0445 \u0436\u0435 \u0441\u0442\u0440\u043E\u0447\u0435\u043A. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0434\u0435\u043D\u044C \u043F\u043E\u0434\u043E\u0448\u0435\u043B
+      \u043A \u043A\u043E\u043D\u0446\u0443. \u0421\u0438\u043B\u044C\u0432\u0438\u044F
+      \u0432 \u0447\u0435\u0442\u043A\u043E \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u043D\u044B\u0439
+      \u0447\u0430\u0441 \u0432\u044B\u043A\u043B\u044E\u0447\u0438\u043B\u0430 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440,
+      \u0441\u0445\u0432\u0430\u0442\u0438\u043B\u0430 \u0441\u0443\u043C\u043A\u0443
+      \u0441 \u0440\u0430\u0431\u043E\u0447\u0438\u043C \u043D\u043E\u0443\u0442\u0431\u0443\u043A\u043E\u043C,
+      \u0437\u0430\u0434\u0432\u0438\u043D\u0443\u043B\u0430 \u043E\u0444\u0438\u0441\u043D\u043E\u0435
+      \u043A\u0440\u0435\u0441\u043B\u043E \u0438 \u0437\u0430\u0441\u0435\u043C\u0435\u043D\u0438\u043B\u0430
+      \u043A \u0432\u044B\u0445\u043E\u0434\u0443. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041F\u043E\u0433\u043E\u0434\u0430 \u0432 \u0434\u0435\u043B\u043E\u0432\u043E\u043C
+      \u0440\u0430\u0439\u043E\u043D\u0435 \u0432\u0441\u0435\u0433\u0434\u0430 \u0431\u044B\u043B\u0430
+      \u043F\u0440\u0435\u0432\u043E\u0441\u0445\u043E\u0434\u043D\u043E\u0439, \u043D\u043E
+      \u043D\u0430 \u0435\u0433\u043E \u043E\u043A\u0440\u0430\u0438\u043D\u0435
+      \u0443\u0436\u0435 \u0432\u0441\u0442\u0440\u0435\u0447\u0430\u043B\u0438\u0441\u044C
+      \u0437\u0430\u0431\u0440\u0435\u0434\u0448\u0438\u0435 \u0442\u0443\u0447\u0438.
+      \u0421\u0435\u0433\u043E\u0434\u043D\u044F \u044D\u0442\u0438 \u0441\u043A\u0438\u0442\u0430\u043B\u044C\u0446\u044B
+      \u0440\u0435\u0448\u0438\u043B\u0438 \u0441\u043E\u0431\u0440\u0430\u0442\u044C\u0441\u044F
+      \u0432 \u043F\u043B\u043E\u0442\u043D\u043E\u0435 \u043A\u043E\u043B\u044C\u0446\u043E,
+      \u043A\u043E\u0442\u043E\u0440\u043E\u0435 \u0442\u043E\u043B\u044C\u043A\u043E
+      \u0438 \u043D\u043E\u0440\u043E\u0432\u0438\u043B\u043E \u043F\u0440\u043E\u043C\u043E\u0447\u0438\u0442\u044C
+      \u043E\u0436\u0438\u0432\u043B\u0435\u043D\u043D\u044B\u0439 \u0421\u0430\u043D-\u041C\u043E\u043D\u0434.
+      \u0421\u0438\u043B\u044C\u0432\u0438 \u0432\u0441\u043A\u0438\u043D\u0443\u043B\u0430
+      \u0433\u043E\u043B\u043E\u0432\u0443 \u043A \u043D\u0435\u0431\u0443 \u2014
+      \u0431\u0435\u0437\u043C\u044F\u0442\u0435\u0436\u043D\u044B\u0439 \u0433\u043E\u043B\u0443\u0431\u043E\u0439
+      \u043F\u0435\u0440\u043B\u0430\u043C\u0443\u0442\u0440 \u041A\u0443\u043F\u043E\u043B\u0430
+      \u043F\u0435\u0440\u0435\u043B\u0438\u0432\u0430\u043B\u0441\u044F \u0441\u0435\u0433\u043E\u0434\u043D\u044F
+      \u043F\u043B\u0430\u0432\u043D\u043E \u0438 \u0441\u043F\u043E\u043A\u043E\u0439\u043D\u043E. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: 762c35b2a6a36aa4793749843482c2b2, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\"\u0414\u0432\u0435 \u043D\u0435\u0434\u0435\u043B\u0438 \u0434\u043E
+      \u041F\u043E\u0440\u043E\u0433\u0430 \u2014 \u043F\u0440\u0435\u043A\u0440\u0430\u0442\u0438\u0442\u044C
+      \u0432\u044B\u043F\u043B\u0430\u0442\u044B. \u042D\u043A\u043E\u043D\u043E\u043C\u044F\u0442,
+      \u043D\u0430 \u0447\u0435\u043C \u0432\u0438\u0434\u044F\u0442.\" "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: 762c35b2a6a36aa4793749843482c2b2, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0414\u0435\u0432\u0443\u0448\u043A\u0430 \u0442\u044F\u0436\u0435\u043B\u043E
+      \u0432\u0437\u0434\u043E\u0445\u043D\u0443\u043B\u0430, \u043F\u043E\u043F\u0440\u0430\u0432\u0438\u043B\u0430
+      \u043B\u044F\u043C\u043A\u0443 \u0442\u044F\u0436\u0435\u043B\u043E\u0439 \u043F\u0440\u044F\u043C\u043E\u0443\u0433\u043E\u043B\u044C\u043D\u043E\u0439
+      \u0441\u0443\u043C\u043A\u0438 \u0438 \u043D\u0430\u043F\u0440\u0430\u0432\u0438\u043B\u0430\u0441\u044C
+      \u043A \u0432\u043B\u0430\u0436\u043D\u043E\u0439 \u043F\u043E\u043B\u043E\u0441\u0435
+      \u0441\u043E\u0441\u0435\u0434\u043D\u0435\u0439 \u0443\u043B\u0438\u0446\u044B,
+      \u0433\u0434\u0435 \u0432\u043E\u0437\u0432\u044B\u0448\u0430\u043B\u043E\u0441\u044C
+      \u0441\u0432\u0435\u0442\u044F\u0449\u0435\u0435\u0441\u044F \u0437\u0434\u0430\u043D\u0438\u0435
+      \u0432 \u0444\u043E\u0440\u043C\u0435 \u0438\u0437\u043E\u0449\u0440\u0435\u043D\u043D\u043E\u0439
+      \u043F\u0438\u0440\u0430\u043C\u0438\u0434\u044B, \u0438\u0437 \u043A\u043E\u0442\u043E\u0440\u043E\u0439
+      \u0448\u0442\u043E\u0440\u043C\u043E\u0432\u044B\u043C\u0438 \u0432\u043E\u043B\u043D\u0430\u043C\u0438
+      \u0431\u0438\u043B \u043D\u0430\u0440\u043E\u0434. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: 762c35b2a6a36aa4793749843482c2b2, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u0437\u0430\u0442\u043A\u043D\u0443\u043B\u0430
+      \u0443\u0448\u0438 \u043C\u0443\u0437\u044B\u043A\u043E\u0439, \u043D\u0430\u0442\u044F\u043D\u0443\u043B\u0430
+      \u043A\u0443\u0440\u0442\u043A\u0443 \u043D\u0430 \u043C\u0430\u043A\u0443\u0448\u043A\u0443
+      \u0438 \u043F\u0435\u0440\u0435\u0431\u0435\u0436\u0430\u043B\u0430 \u043D\u0430
+      \u0434\u0440\u0443\u0433\u0443\u044E \u0441\u0442\u043E\u0440\u043E\u043D\u0443,
+      \u043E\u0431\u044B\u0434\u0435\u043D\u043D\u043E \u043F\u0440\u043E\u0438\u0433\u043D\u043E\u0440\u0438\u0440\u043E\u0432\u0430\u0432
+      \u043F\u0440\u043E\u0442\u044F\u0436\u043D\u044B\u0439 \u0433\u0443\u0434\u043E\u043A
+      \u043C\u0430\u0448\u0438\u043D. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: 762c35b2a6a36aa4793749843482c2b2, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041C\u0435\u0442\u0440\u043E \u043F\u043E\u0445\u043E\u0434\u0438\u043B\u043E
+      \u043D\u0430 \u0440\u0430\u0437\u0432\u043E\u0440\u043E\u0448\u0435\u043D\u043D\u044B\u0439
+      \u0443\u043B\u0435\u0439. \u0421\u0438\u043B\u044C\u0432\u0438 \u0442\u0435\u043A\u043B\u0430
+      \u0437\u0430 \u043F\u043E\u0442\u043E\u043A\u043E\u043C \u043A \u043D\u0443\u0436\u043D\u043E\u043C\u0443
+      \u043F\u043E\u0435\u0437\u0434\u0443, \u0448\u0430\u043D\u0441\u0430 \u0440\u0430\u0437\u0432\u0435\u0440\u043D\u0443\u0442\u044C\u0441\u044F
+      \u043D\u0435 \u043F\u0440\u0435\u0434\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u043B\u043E\u0441\u044C. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: 5aef8628a33dd5a4f9a6155275418c3f, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041E\u043D\u0430 \u043F\u0440\u043E\u0442\u0438\u0441\u043D\u0443\u043B\u0430\u0441\u044C
+      \u0432 \u043F\u043E\u0434\u043E\u0441\u043F\u0435\u0432\u0448\u0438\u0439 \u0432\u0430\u0433\u043E\u043D,
+      \u043A\u043E\u0435-\u043A\u0430\u043A \u0432\u044B\u0442\u0430\u0449\u0438\u043B\u0430
+      \u0440\u0443\u043A\u0443 \u0438 \u0443\u0445\u0432\u0430\u0442\u0438\u043B\u0430\u0441\u044C
+      \u0437\u0430 \u043F\u043E\u0440\u0443\u0447\u0435\u043D\u044C. \u0414\u043E\u0440\u043E\u0433\u0430
+      \u0431\u044B\u043B\u0430 \u043D\u0435\u0431\u043B\u0438\u0437\u043A\u0430\u044F,
+      \u0430 \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u0434\u043E\u0441\u0442\u0430\u0442\u044C
+      \u043D\u0435 \u043F\u043E\u043B\u0443\u0447\u0438\u043B\u043E\u0441\u044C,
+      \u0440\u0435\u043A\u043B\u0430\u043C\u043D\u044B\u0435 \u044D\u043A\u0440\u0430\u043D\u044B
+      \u043F\u043E\u043A\u0430\u0437\u0430\u043B\u0438\u0441\u044C \u043B\u0443\u0447\u0448\u0438\u043C
+      \u0440\u0430\u0437\u0432\u043B\u0435\u0447\u0435\u043D\u0438\u0435\u043C \u0434\u043B\u044F
+      \u0421\u0438\u043B\u044C\u0432\u0438, \u0443\u0447\u0438\u0442\u044B\u0432\u0430\u044F,
+      \u0447\u0442\u043E \u0435\u0435 \u0433\u043E\u043B\u043E\u0432\u0430 \u0442\u043E\u0440\u0447\u0430\u043B\u0430
+      \u0438\u0437 \u0442\u043E\u043B\u043F\u044B \u0440\u044B\u0436\u0438\u043C
+      \u0444\u043E\u043D\u0430\u0440\u0435\u043C. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: 5aef8628a33dd5a4f9a6155275418c3f, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041D\u0430 \u044D\u043A\u0440\u0430\u043D\u0435 \u0432\u044B\u0441\u0432\u0435\u0442\u0438\u043B\u0430\u0441\u044C
+      \u0444\u0438\u043E\u043B\u0435\u0442\u043E\u0432\u0430\u044F \u0431\u0430\u043D\u043A\u0430
+      \u0433\u0430\u0437\u0438\u0440\u043E\u0432\u043A\u0438, \u0441\u043A\u0430\u0447\u0443\u0449\u0430\u044F
+      \u0432 \u0441\u0430\u043C\u043E\u043C \u0440\u0430\u0437\u0434\u0440\u0430\u0436\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u043C
+      \u0438 \u043D\u0435\u043B\u0435\u043F\u043E\u043C \u0442\u0430\u043D\u0446\u0435. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: 5aef8628a33dd5a4f9a6155275418c3f, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\"Grapy-grapy! Always happy! \u0410\u041A\u0426\u0418\u042F! \u041F\u0440\u0438
+      \u043F\u043E\u043A\u0443\u043F\u043A\u0435 \u0442\u0440\u0435\u0445 \u0433\u0430\u0437\u0438\u0440\u043E\u0432\u043E\u043A
+      Grapy +15 \u043C\u0438\u043D\u0443\u0442 \u0412 \u041F\u041E\u0414\u0410\u0420\u041E\u041A!
+      \u0422\u043E\u043B\u044C\u043A\u043E \u0432 \u0441\u0435\u0442\u0438 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u043E\u0432
+      TrenteTroi\" "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: 5aef8628a33dd5a4f9a6155275418c3f, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041A\u0430\u0440\u0442\u0438\u043D\u043A\u0430 \u0441\u043C\u0435\u043D\u0438\u043B\u0430\u0441\u044C
+      \u043D\u0430 \u0435\u0449\u0435 \u0431\u043E\u043B\u0435\u0435 \u043D\u0435\u043B\u0435\u043F\u0443\u044E
+      \u0440\u0435\u043A\u043B\u0430\u043C\u0443. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: 5aef8628a33dd5a4f9a6155275418c3f, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0427\u0435\u0440\u0435\u0437 \u043F\u043E\u043B\u0447\u0430\u0441\u0430
+      \u043F\u043E\u0434\u0437\u0435\u043C\u0435\u043B\u044C\u0435 \u0432\u044B\u043F\u043B\u044E\u043D\u0443\u043B\u043E
+      \u0421\u0438\u043B\u044C\u0432\u0438\u044E \u043D\u0430 \u0443\u043B\u0438\u0446\u0443
+      \u041C\u0443\u0431\u0442\u0430\u043B, \u043E\u0436\u0438\u0432\u043B\u0435\u043D\u043D\u044B\u0439
+      \u0438 \u0438\u0437\u0432\u0438\u043B\u0438\u0441\u0442\u044B\u0439 \u0441\u043F\u0430\u043B\u044C\u043D\u044B\u0439
+      \u0440\u0430\u0439\u043E\u043D, \u0443\u0442\u043E\u043F\u0430\u044E\u0449\u0438\u0439
+      \u0432 \u0431\u0435\u0441\u043F\u043E\u043A\u043E\u0439\u043D\u043E\u043C \u0434\u043E\u0436\u0434\u0435.
+      \u041B\u044E\u0434\u0435\u0439 \u043C\u0435\u043D\u044C\u0448\u0435 \u043D\u0435
+      \u0441\u0442\u0430\u043B\u043E, \u043E\u043D\u0438 \u0440\u0430\u0437\u0431\u0440\u0435\u043B\u0438\u0441\u044C
+      \u043F\u043E \u0443\u043B\u0438\u0446\u0430\u043C \u043C\u0443\u0440\u0430\u0432\u044C\u044F\u043C\u0438. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: ac790543ea776344c923f1f877579420, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438\u044F \u0441\u043D\u043E\u0432\u0430
+      \u043D\u0430\u0442\u044F\u043D\u0443\u043B\u0430 \u043A\u0443\u0440\u0442\u043A\u0443
+      \u043D\u0430 \u043C\u0430\u043A\u0443\u0448\u043A\u0443, \u043D\u0430\u043A\u043E\u043D\u0435\u0446
+      \u0434\u043E\u0441\u0442\u0430\u043B\u0430 \u0442\u0435\u043B\u0435\u0444\u043E\u043D,
+      \u0442\u043A\u043D\u0443\u043B\u0430 \u043F\u0430\u043B\u044C\u0446\u0435\u043C
+      \u0432 \u044D\u043A\u0440\u0430\u043D, \u0441\u043C\u0435\u043D\u0438\u0432
+      \u043C\u0443\u0437\u044B\u043A\u0443, \u0441\u043E\u0432\u0435\u0440\u0448\u0435\u043D\u043D\u043E
+      \u043D\u0435 \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0449\u0443\u044E \u043F\u043E\u0434
+      \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043D\u0438\u0435, \u0438 \u0431\u044B\u0441\u0442\u0440\u044B\u043C
+      \u0448\u0430\u0433\u043E\u043C \u043D\u0430\u043F\u0440\u0430\u0432\u0438\u043B\u0430\u0441\u044C
+      \u043F\u0440\u0438\u0432\u044B\u0447\u043D\u043E\u0439 \u0434\u043E\u0440\u043E\u0433\u043E\u0439
+      \u043A \u0434\u043E\u043C\u0443. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: ac790543ea776344c923f1f877579420, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041F\u0440\u043E\u0445\u043E\u0434\u044F \u043C\u0438\u043C\u043E \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0430
+      \"TrenteTroi\", \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u043B\u0430\u0441\u044C.
+      \u041D\u0430 \u0438\u0437\u0440\u0435\u0448\u0435\u0447\u0435\u043D\u043D\u043E\u043C
+      \u043A\u0430\u043F\u043B\u044F\u043C\u0438 \u0434\u043E\u0436\u0434\u044F \u0438
+      \u043D\u0435\u043E\u043D\u043E\u043C \u0441\u0442\u0435\u043A\u043B\u0435 \u0432\u044B\u0441\u0432\u0435\u0442\u0438\u043B\u0430\u0441\u044C
+      \u0442\u0430 \u0436\u0435 \u0440\u0435\u043A\u043B\u0430\u043C\u0430, \u0447\u0442\u043E
+      \u0438 \u0432 \u043C\u0435\u0442\u0440\u043E. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: ac790543ea776344c923f1f877579420, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 2
+    text: ...
+    changeBackground: 0
+    background: {fileID: 11400000, guid: ac790543ea776344c923f1f877579420, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers:
+    - text: "\u0417\u0430\u0439\u0442\u0438 \u0432 \u043C\u0430\u0433\u0430\u0437\u0438\u043D"
+      requirements: []
+      changes:
+      - stat: {fileID: 11400000, guid: 8f4ca1270b88d4d46bc3f422ec47010d, type: 2}
+        amount: 10
+      frames: 6e0000006f00000070000000
+    - text: "\u041F\u043E\u0439\u0442\u0438 \u0434\u043E\u043C\u043E\u0439"
+      requirements: []
+      changes:
+      - stat: {fileID: 11400000, guid: 13436ae50f7dcfc43a7e99cddd30de94, type: 2}
+        amount: 10
+      frames: 71000000
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u0434\u0435\u0440\u043D\u0443\u043B\u0430
+      \u0433\u0443\u0431\u0430\u043C\u0438, \u0443\u043A\u0443\u0441\u0438\u043B\u0430
+      \u0432\u043D\u0443\u0442\u0440\u0435\u043D\u043D\u044E\u044E \u0441\u0442\u043E\u0440\u043E\u043D\u0443
+      \u0449\u0435\u043A\u0438, \u0438 \u0441\u043C\u0435\u043D\u0438\u043B\u0430
+      \u043A\u0443\u0440\u0441. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 0
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041E\u043D\u0430 \u0448\u043B\u0430 \u043C\u0435\u0436\u0434\u0443 \u043F\u043E\u043B\u043E\u043A
+      \u0441 \u0440\u0430\u0437\u043D\u043E\u0446\u0432\u0435\u0442\u043D\u044B\u043C\u0438
+      \u0443\u043F\u0430\u043A\u043E\u0432\u043A\u0430\u043C\u0438, \u0432\u0441\u0435
+      \u0435\u0449\u0435 \u0437\u0430\u043A\u0440\u044B\u0432\u0430\u044F\u0441\u044C
+      \u043A\u0443\u0440\u0442\u043A\u043E\u0439, \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u043B\u0430\u0441\u044C
+      \u0443 \u0445\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A\u0430
+      \u0441 \u0433\u0430\u0437\u0438\u0440\u043E\u0432\u043A\u0430\u043C\u0438.
+      \u0424\u0438\u043E\u043B\u0435\u0442\u043E\u0432\u044B\u0445 \u0431\u0430\u043D\u043E\u043A
+      \u043E\u0441\u0442\u0430\u0432\u0430\u043B\u043E\u0441\u044C \u0448\u0442\u0443\u043A
+      \u043F\u044F\u0442\u044C. \u0414\u0435\u0432\u0443\u0448\u043A\u0430 \u043E\u0442\u043A\u0440\u044B\u043B\u0430
+      \u043F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u0443\u044E \u0434\u0432\u0435\u0440\u0446\u0443,
+      \u0441\u0445\u0432\u0430\u0442\u0438\u043B\u0430 \u0442\u0440\u0438 \u0433\u0430\u0437\u0438\u0440\u043E\u0432\u043A\u0438
+      \u0438 \u043A\u043E\u043B\u0435\u043D\u043E\u043C \u0437\u0430\u0445\u043B\u043E\u043F\u043D\u0443\u043B\u0430
+      \u0435\u0435. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: 9d7f195f62639ff48828e5b50311f805, type: 2}
+    character: {fileID: 0}
+    side: 0
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041E\u043D\u0430 \u043F\u043E\u0434\u043E\u0448\u043B\u0430 \u043A \u0432\u044B\u0442\u044F\u043D\u0443\u0442\u043E\u043C\u0443
+      \u044D\u043A\u0440\u0430\u043D\u0443, \u043F\u043E\u0441\u0442\u0430\u0432\u0438\u043B\u0430
+      \u0442\u043E\u0432\u0430\u0440 \u043D\u0430 \u0441\u0442\u043E\u043B, \u0438
+      \u043F\u0435\u0440\u0435\u0434 \u043D\u0435\u0439 \u0432\u044B\u0441\u0432\u0435\u0442\u0438\u043B\u0441\u044F
+      \u0441\u043A\u0443\u0434\u043D\u044B\u0439 \u0441\u043F\u0438\u0441\u043E\u043A
+      \u0438 \u0433\u0440\u043E\u043C\u043E\u0437\u0434\u043A\u0430\u044F \u043D\u0430\u0434\u043F\u0438\u0441\u044C:
+      \"\u0410\u041A\u0426\u0418\u042F! +15 \u043C\u0438\u043D\u0443\u0442 \u0412
+      \u041F\u041E\u0414\u0410\u0420\u041E\u041A!\" \u041E\u043D\u0430 \u043F\u0430\u0440\u0443
+      \u0440\u0430\u0437 \u0442\u043A\u043D\u0443\u043B\u0430 \u0432 \u044D\u043A\u0440\u0430\u043D,
+      \u0434\u0435\u0440\u043D\u0443\u043B\u0430 \u0440\u0443\u043A\u0430\u0432 \u0438
+      \u043F\u0440\u0438\u043B\u043E\u0436\u0438\u043B\u0430 \u0437\u0430\u043F\u044F\u0441\u0442\u044C\u0435
+      \u043A \u0438\u0437\u043E\u0433\u043D\u0443\u0442\u043E\u043C\u0443 \u0442\u0435\u0440\u043C\u0438\u043D\u0430\u043B\u0443,
+      \u043F\u0440\u0438\u043A\u0440\u0435\u043F\u043B\u0435\u043D\u043D\u043E\u043C\u0443
+      \u0441\u0431\u043E\u043A\u0443. \u0420\u0430\u0437\u0434\u0430\u043B\u0441\u044F
+      \u043F\u0440\u0438\u044F\u0442\u043D\u044B\u0439 \u0442\u0438\u0445\u0438\u0439
+      \u0437\u0432\u043E\u043D, \u0438 \u0434\u0435\u0432\u0443\u0448\u043A\u0430
+      \u043F\u043E\u0441\u043F\u0435\u0448\u043D\u043E \u0441\u0445\u0432\u0430\u0442\u0438\u043B\u0430
+      \u043F\u043E\u043A\u0443\u043F\u043A\u0443 \u0438 \u0432\u044B\u0448\u043B\u0430
+      \u0438\u0437 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0430. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: 9d7f195f62639ff48828e5b50311f805, type: 2}
+    character: {fileID: 0}
+    side: 0
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u0434\u0435\u0440\u043D\u0443\u043B\u0430
+      \u0433\u0443\u0431\u0430\u043C\u0438, \u0443\u043A\u0443\u0441\u0438\u043B\u0430
+      \u0432\u043D\u0443\u0442\u0440\u0435\u043D\u043D\u044E\u044E \u0441\u0442\u043E\u0440\u043E\u043D\u0443
+      \u0449\u0435\u043A\u0438, \u043F\u0440\u0438\u043A\u0438\u043D\u0443\u0432
+      \u0432 \u0433\u043E\u043B\u043E\u0432\u0435 \u0448\u0438\u0440\u043E\u0442\u0443
+      \u043C\u0430\u0440\u043A\u0435\u0442\u0438\u043D\u0433\u043E\u0432\u043E\u0433\u043E
+      \u0444\u0430\u0440\u0441\u0430, \u0438 \u043D\u0430\u043F\u0440\u0430\u0432\u0438\u043B\u0430\u0441\u044C
+      \u0432 \u0441\u0442\u043E\u0440\u043E\u043D\u0443 \u0441\u0432\u043E\u0435\u0433\u043E
+      \u0434\u043E\u043C\u0430. "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 0
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0428\u0438\u0440\u043E\u043A\u0438\u0439 \u043B\u0438\u0444\u0442, \u043A\u043E\u0442\u043E\u0440\u044B\u0439
+      \u043C\u043E\u0433 \u0443\u043C\u0435\u0441\u0442\u0438\u0442\u044C \u0432
+      \u0441\u0435\u0431\u044F \u0447\u0435\u043B\u043E\u0432\u0435\u043A \u0434\u0432\u0430\u0434\u0446\u0430\u0442\u044C,
+      \u0434\u043E\u0441\u0442\u0430\u0432\u0438\u043B \u0421\u0438\u043B\u044C\u0432\u0438
+      \u043D\u0430 \u0448\u0435\u0441\u0442\u043D\u0430\u0434\u0446\u0430\u0442\u044B\u0439
+      \u044D\u0442\u0430\u0436 \u0436\u0438\u043B\u043E\u0433\u043E \u043A\u043E\u0440\u043F\u0443\u0441\u0430.
+      \u041E\u043D\u0430 \u043F\u0435\u0440\u0435\u043A\u0438\u043D\u0443\u043B\u0430
+      \u0431\u0430\u043D\u043A\u0438 \u0432 \u043E\u0434\u043D\u0443 \u0440\u0443\u043A\u0443,
+      \u0434\u0440\u0443\u0433\u043E\u0439 \u0432\u044B\u0442\u0430\u0449\u0438\u043B\u0430
+      \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u0438\u0437 \u043A\u0430\u0440\u043C\u0430\u043D\u0430
+      \u0438 \u043F\u0440\u0438\u043B\u043E\u0436\u0438\u043B\u0430 \u043A \u043F\u0430\u043D\u0435\u043B\u0438
+      \u0443 \u0434\u0432\u0435\u0440\u043D\u043E\u0439 \u0440\u0443\u0447\u043A\u0438.
+      \u0417\u0430\u043C\u043E\u043A \u0437\u0430\u043F\u0438\u0449\u0430\u043B \u0438
+      \u0449\u0435\u043B\u043A\u043D\u0443\u043B, \u0434\u0432\u0435\u0440\u044C
+      \u043E\u0442\u043A\u0440\u044B\u043B\u0430\u0441\u044C. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: ac790543ea776344c923f1f877579420, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0414\u0435\u0432\u0443\u0448\u043A\u0430 \u043D\u0430\u0434\u0430\u0432\u0438\u043B\u0430
+      \u043D\u043E\u0441\u043A\u043E\u043C \u043D\u0430 \u043F\u044F\u0442\u043A\u0443,
+      \u0432\u044B\u0442\u0430\u0449\u0438\u043B\u0430 \u043D\u043E\u0433\u0443 \u0438\u0437
+      \u043E\u0434\u043D\u043E\u0433\u043E \u0431\u043E\u0442\u0438\u043D\u043A\u0430,
+      \u0437\u0430\u0442\u0435\u043C \u0438\u0437 \u0432\u0442\u043E\u0440\u043E\u0433\u043E,
+      \u043F\u0440\u043E\u0448\u043B\u0430 \u043F\u0430\u0440\u0443 \u0448\u0430\u0433\u043E\u0432
+      \u0434\u043E \u043A\u0443\u0445\u043E\u043D\u043D\u043E\u0433\u043E \u0431\u043B\u043E\u043A\u0430
+      \u0438 \u043F\u043E\u0441\u0442\u0430\u0432\u0438\u043B\u0430 \u0443\u0436\u0435
+      \u0440\u0430\u0437\u043E\u0433\u0440\u0435\u0432\u0448\u0438\u0435\u0441\u044F
+      \u0431\u0430\u043D\u043A\u0438 \u043D\u0430 \u043A\u0440\u0430\u0439 \u0442\u0443\u043C\u0431\u044B
+      \u0440\u044F\u0434\u043E\u043C \u0441 \u043F\u043E\u0441\u0443\u0434\u043E\u0439,
+      \u043D\u0430 \u043A\u043E\u0442\u043E\u0440\u043E\u0439 \u0443\u0436\u0435
+      \u0437\u0430\u0441\u043E\u0445\u043B\u0438 \u043E\u0441\u0442\u0430\u0442\u043A\u0438
+      \u0435\u0434\u044B. \u041E\u043D\u0430 \u0432\u0437\u044F\u043B\u0430 \u043E\u0434\u043D\u0443
+      \u0431\u0430\u043D\u043A\u0443, \u043E\u0442\u043A\u0440\u044B\u043B\u0430
+      \u0438 \u0441\u0440\u0430\u0437\u0443 \u0436\u0435 \u043E\u0442\u043F\u0438\u043B\u0430
+      \u2014 \u043F\u0440\u0438\u0442\u043E\u0440\u043D\u0430\u044F \u043A\u043E\u043B\u044E\u0447\u0430\u044F
+      \u0432\u043E\u0434\u0430 \u043E\u0431\u0432\u043E\u043B\u043E\u043A\u043B\u0430
+      \u043D\u043E\u044E\u0449\u0438\u0439 \u0436\u0435\u043B\u0443\u0434\u043E\u043A,
+      \u0447\u0442\u043E \u0441\u0438\u043B\u044C\u043D\u0435\u0435 \u0441\u0436\u0430\u043B\u0441\u044F
+      \u043E\u0442 \u0434\u0435\u0448\u0435\u0432\u043E\u0433\u043E \u0430\u0440\u043E\u043C\u0430\u0442\u0438\u0437\u0430\u0442\u043E\u0440\u0430
+      \u0432\u0438\u043D\u043E\u0433\u0440\u0430\u0434\u0430. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: 84c80b6cbb8f643429546a2b803dac98, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0416\u0438\u043B\u044B\u0435 \u0431\u043B\u043E\u043A\u0438 \u0443\u043B\u0438\u0446\u044B
+      \u041C\u0443\u0431\u0442\u0430\u043B \u043E\u0442\u043B\u0438\u0447\u0430\u043B\u0438\u0441\u044C
+      \u043F\u0440\u0438\u044F\u0442\u043D\u044B\u043C \u0441\u043E\u043E\u0442\u043D\u043E\u0448\u0435\u043D\u0438\u0435\u043C
+      \u0446\u0435\u043D\u044B \u0438 \u043A\u0430\u0447\u0435\u0441\u0442\u0432\u0430.
+      \u041A\u0432\u0430\u0440\u0442\u0438\u0440\u044B \u043D\u0430\u0445\u043E\u0434\u0438\u043B\u0438\u0441\u044C
+      \u0432 \u043F\u0435\u0448\u0435\u0439 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E\u0441\u0442\u0438
+      \u043E\u0442 \u043C\u0435\u0442\u0440\u043E, \u0438\u043C\u0435\u043B\u0438
+      \u0432\u0441\u0435 \u043A\u043E\u043C\u043C\u0443\u043D\u0438\u043A\u0430\u0446\u0438\u0438,
+      \u043D\u043E \u0441\u0430\u043C\u0438 \u043F\u043E \u0441\u0435\u0431\u0435
+      \u0431\u044B\u043B\u0438 \u043D\u0438\u0447\u0442\u043E\u0436\u043D\u043E \u043C\u0430\u043B\u044B,
+      \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u0430\u044F \u043A\u043E\u043C\u043D\u0430\u0442\u0430
+      \u0432\u044B\u0434\u0435\u043B\u044F\u043B\u0430\u0441\u044C \u0442\u043E\u043B\u044C\u043A\u043E
+      \u043F\u043E\u0434 \u0441\u043E\u0432\u043C\u0435\u0449\u0435\u043D\u043D\u044B\u0439
+      \u0441\u0430\u043D\u0443\u0437\u0435\u043B. \u0417\u0430\u0442\u043E \u0447\u0438\u0441\u0442\u043E
+      \u0438 \u0441\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E, \u0447\u0442\u043E
+      \u0438 \u0431\u044B\u043B\u043E \u043D\u0443\u0436\u043D\u043E \u0434\u043B\u044F
+      \u043E\u0434\u0438\u043D\u043E\u043A\u043E\u0433\u043E \u0441\u0440\u0435\u0434\u043D\u0435\u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043E
+      \u0440\u0430\u0431\u043E\u0442\u043D\u0438\u043A\u0430 \u043A\u043E\u0440\u043F\u043E\u0440\u0430\u0446\u0438\u0438. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: 84c80b6cbb8f643429546a2b803dac98, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u043F\u0440\u043E\u0448\u043B\u0430
+      \u0432 \u0434\u0440\u0443\u0433\u043E\u0439 \u0443\u0433\u043E\u043B \u043A\u043E\u043C\u043D\u0430\u0442\u044B,
+      \u0434\u0435\u0440\u043D\u0443\u043B\u0430 \u043D\u0438\u0442\u044C \u0436\u0430\u043B\u044E\u0437\u0438
+      \u0438 \u0442\u043A\u043D\u0443\u043B\u0430 \u0432 \u0444\u043E\u0440\u0442\u043E\u0447\u043A\u0443,
+      \u0432 \u043A\u043E\u043C\u043D\u0430\u0442\u0443 \u0436\u0430\u0434\u043D\u043E
+      \u0432\u043E\u0440\u0432\u0430\u043B\u0441\u044F \u043F\u0440\u043E\u0445\u043B\u0430\u0434\u043D\u044B\u0439
+      \u0432\u043B\u0430\u0436\u043D\u044B\u0439 \u0432\u043E\u0437\u0434\u0443\u0445. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: 84c80b6cbb8f643429546a2b803dac98, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0422\u043A\u043D\u0443\u043B\u0430 \u0432 \u043A\u043E\u0440\u043F\u0443\u0441
+      \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430, \u0434\u0432\u0430
+      \u043C\u043E\u043D\u0438\u0442\u043E\u0440\u0430 \u0441\u0440\u0430\u0437\u0443
+      \u0436\u0435 \u043F\u043E\u0434\u0434\u0430\u043B\u0438\u0441\u044C \u043F\u0440\u0438\u043A\u0430\u0437\u0443
+      \u0438 \u0437\u0430\u0433\u043E\u0440\u0435\u043B\u0438\u0441\u044C. \u041E\u043D\u0430
+      \u0443\u0441\u0435\u043B\u0430\u0441\u044C \u0432 \u043F\u043E\u0442\u0435\u0440\u0442\u043E\u0435
+      \u043A\u0440\u0435\u0441\u043B\u043E \u0438 \u0441\u0440\u0430\u0437\u0443
+      \u0436\u0435 \u043E\u0442\u043A\u0440\u044B\u043B\u0430 \u043F\u043E\u0447\u0442\u0443
+      \u2014 \u043D\u0438\u0447\u0435\u0433\u043E. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: 66f6f1b02d374684e8751dda304ef1c6, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 2
+    text: "\u201C\u041C\u043E\u0436\u0435\u0442, \u043D\u0430\u043F\u0438\u0441\u0430\u0442\u044C
+      \u0435\u043C\u0443 \u0438 \u043D\u0430\u043F\u043E\u043C\u043D\u0438\u0442\u044C?\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers:
+    - text: "\u0422\u0440\u0435\u0431\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u043E."
+      requirements: []
+      changes:
+      - stat: {fileID: 11400000, guid: 13436ae50f7dcfc43a7e99cddd30de94, type: 2}
+        amount: 10
+      frames: 78000000
+    - text: "\u041D\u0435\u043D\u0430\u0432\u044F\u0437\u0447\u0438\u0432\u043E"
+      requirements: []
+      changes:
+      - stat: {fileID: 11400000, guid: 8f4ca1270b88d4d46bc3f422ec47010d, type: 2}
+        amount: 10
+      frames: 79000000
+  - type: 0
+    text: "\u041F\u0430\u043B\u044C\u0446\u044B \u0440\u0430\u0437\u0434\u0440\u0430\u0436\u0435\u043D\u043D\u043E
+      \u0437\u0430\u0431\u0430\u0440\u0430\u0431\u0430\u043D\u0438\u043B\u0438 \u043F\u043E
+      \u0441\u0442\u043E\u043B\u0443, \u0437\u0430\u0442\u0435\u043C \u043B\u0435\u0433\u043B\u0438
+      \u043D\u0430 \u043A\u043B\u0430\u0432\u0438\u0430\u0442\u0443\u0440\u0443 \u0438
+      \u0432\u044B\u0432\u0435\u043B\u0438 \u0441\u0442\u0440\u043E\u0447\u043A\u0443:
+      \"\u041F\u0440\u0438\u0432\u0435\u0442. \u0422\u044B \u0437\u0430\u0434\u0430\u0447\u043A\u0443
+      \u0442\u0430\u043A \u0438 \u043D\u0435 \u0441\u043A\u0438\u043D\u0443\u043B.\" "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 0
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041F\u0430\u043B\u044C\u0446\u044B \u0440\u0430\u0437\u0434\u0440\u0430\u0436\u0435\u043D\u043D\u043E
+      \u0437\u0430\u0431\u0430\u0440\u0430\u0431\u0430\u043D\u0438\u043B\u0438 \u043F\u043E
+      \u0441\u0442\u043E\u043B\u0443, \u0437\u0430\u0442\u0435\u043C \u043B\u0435\u0433\u043B\u0438
+      \u043D\u0430 \u043A\u043B\u0430\u0432\u0438\u0430\u0442\u0443\u0440\u0443 \u0438
+      \u0432\u044B\u0432\u0435\u043B\u0438 \u0441\u0442\u0440\u043E\u0447\u043A\u0443:
+      \"\u041F\u0440\u0438\u0432\u0435\u0442, \u043F\u0440\u043E \u0437\u0430\u0434\u0430\u0447\u043A\u0443
+      \u043D\u0435 \u0437\u0430\u0431\u044B\u043B?\" "
+    changeBackground: 0
+    background: {fileID: 0}
+    character: {fileID: 0}
+    side: 0
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041E\u0442\u043F\u0440\u0430\u0432\u0438\u043B\u0430. \u0423\u0441\u0442\u0430\u0432\u0438\u043B\u0430\u0441\u044C
+      \u0432 \u043C\u0430\u0442\u043E\u0432\u044B\u0439 \u044D\u043A\u0440\u0430\u043D.
+      \u0413\u043B\u043E\u0442\u043D\u0443\u043B\u0430 \u0433\u0430\u0437\u0438\u0440\u043E\u0432\u043A\u0438.
+      \u0412\u0437\u0434\u043E\u0445\u043D\u0443\u043B\u0430. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u201C\u041D\u0435\u0442, \u043D\u0443 \u0441\u0430\u043C \u0436\u0435
+      \u0441\u043A\u0430\u0437\u0430\u043B, \u0447\u0442\u043E \u0434\u0435\u0434\u043B\u0430\u0439\u043D
+      \u0437\u0430\u0432\u0442\u0440\u0430. \u0427\u0442\u043E \u043D\u0430\u0447\u0430\u043B\u043E\u0441\u044C-\u0442\u043E?\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 2
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\"\u0425\u043E\u0442\u044C \u0431\u044B \u0437\u0430\u0434\u043D\u044E\u044E
+      \u043D\u0435 \u0434\u0430\u043B...\" "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041F\u0430\u043B\u044C\u0446\u044B \u0437\u0430\u0442\u0430\u0440\u0430\u0445\u0442\u0435\u043B\u0438
+      \u043F\u043E \u043A\u043B\u0430\u0432\u0438\u0430\u0442\u0443\u0440\u0435,
+      \u043D\u0430 \u044D\u043A\u0440\u0430\u043D\u0435 \u043E\u0442\u043A\u0440\u044B\u043B\u0441\u044F
+      \u0441\u0430\u0439\u0442 \"RiT\". \u0421\u0438\u043B\u044C\u0432\u0438 \u043F\u0440\u043E\u043B\u0438\u0441\u0442\u0430\u043B\u0430
+      \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443 \u0438 \u0441 \u043A\u0430\u0436\u0434\u044B\u043C
+      \u0447\u0438\u0441\u043B\u043E\u043C, \u0447\u0442\u043E \u043F\u0440\u043E\u043F\u043B\u044B\u0432\u0430\u043B\u043E
+      \u043F\u0435\u0440\u0435\u0434 \u043D\u0435\u0439, \u0435\u0435 \u0431\u0440\u043E\u0432\u0438
+      \u043D\u0435\u0432\u043E\u043B\u044C\u043D\u043E \u043D\u0430\u0442\u044F\u0433\u0438\u0432\u0430\u043B\u0438\u0441\u044C
+      \u043D\u0430 \u043B\u043E\u0431. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\"\u041C-\u0434\u0430, \u0434\u0430\u0440\u043E\u043C \u0441\u043A\u0430\u0447\u043E\u043A
+      \u043D\u0435 \u043F\u0440\u043E\u0448\u0435\u043B. \u0417\u0430\u0434\u0440\u0430\u043B\u0438
+      \u0446\u0435\u043D\u044B, \u043A\u0430\u043A \u043D\u0435\u043D\u043E\u0440\u043C\u0430\u043B\u044C\u043D\u044B\u0435.\" "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u201C60 \u043B\u044E\u043C\u0435\u043D\u043E\u0432 \u0437\u0430 \u0434\u0435\u043D\u044C,
+      \u0441\u0435\u0440\u044C\u0435\u0437\u043D\u043E? \u042D\u0442\u043E \u043F\u043E\u0447\u0442\u0438
+      \u0434\u0432\u0435 \u0442\u044B\u0441\u044F\u0447\u0438 \u0437\u0430 \u043C\u0435\u0441\u044F\u0446.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 2
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u201C\u0428\u0438\u043A\u0430\u043D\u0443 \u044F \u0432 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u043C
+      \u043C\u0435\u0441\u044F\u0446\u0435, \u0430\u0433\u0430. \u0421\u0433\u043B\u0430\u0437\u0438\u043B\u0430.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0433\u043B\u043E\u0442\u043E\u043A
+      \u0434\u0435\u0440\u043D\u0443\u043B \u0433\u043E\u0440\u043B\u043E, \u0431\u0430\u043D\u043A\u0430
+      \u0436\u0430\u043B\u043E\u0441\u0442\u043B\u0438\u0432\u043E \u043B\u044F\u0437\u0433\u043D\u0443\u043B\u0430
+      \u043F\u043E\u0434 \u043F\u0430\u043B\u044C\u0446\u0430\u043C\u0438 \u0438
+      \u043F\u043E\u043B\u0435\u0442\u0435\u043B\u0430 \u0432 \u043C\u0443\u0441\u043E\u0440\u043A\u0443,
+      \u0447\u0442\u043E \u0441\u0442\u043E\u044F\u043B\u0430 \u043D\u0435\u043F\u043E\u0434\u0430\u043B\u0435\u043A\u0443.
+      \u041D\u0430 \u0441\u0442\u043E\u043B\u0435 \u0437\u0430\u0448\u0435\u043B\u0435\u0441\u0442\u0435\u043B
+      \u043F\u0440\u043E\u0437\u0440\u0430\u0447\u043D\u044B\u0439 \u043F\u043E\u043B\u0438\u044D\u0442\u0438\u043B\u0435\u043D\u043E\u0432\u044B\u0439
+      \u043F\u0430\u043A\u0435\u0442, \u0438\u0437-\u043F\u043E\u0434 \u043A\u043E\u0442\u043E\u0440\u043E\u0433\u043E
+      \u0432\u044B\u0433\u043B\u044F\u043D\u0443\u043B \u0442\u0435\u043C\u043D\u044B\u0439
+      \u043A\u043E\u043D\u0447\u0438\u043A \u044D\u043B\u0435\u043A\u0442\u0440\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043E
+      \u043F\u0430\u044F\u043B\u044C\u043D\u0438\u043A\u0430, \u0437\u0430\u0432\u0430\u043B\u0435\u043D\u043D\u043E\u0433\u043E
+      \u043D\u0435\u0431\u043E\u043B\u044C\u0448\u043E\u0439 \u0433\u043E\u0440\u043A\u043E\u0439
+      \u0438\u0437\u0443\u043C\u0440\u0443\u0434\u043D\u044B\u0445 \u043C\u0438\u043A\u0440\u043E\u0441\u0445\u0435\u043C. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u043E\u0442\u043A\u0440\u044B\u043B\u0430
+      \u0434\u0440\u0443\u0433\u043E\u0439 \u0441\u0430\u0439\u0442, \u043D\u0430
+      \u043A\u043E\u0442\u043E\u0440\u043E\u043C \u0441\u0430\u043C\u044B\u043C \u043F\u0440\u0438\u0432\u043B\u0435\u043A\u0430\u0442\u0435\u043B\u044C\u043D\u044B\u043C
+      \u0448\u0440\u0438\u0444\u0442\u043E\u043C \u0432\u044B\u0432\u0435\u043B\u0441\u044F
+      \u0433\u043E\u0440\u0434\u044B\u0439 \u0433\u0435\u0440\u0431 \u043A\u043E\u043C\u043F\u0430\u043D\u0438\u0438
+      \"Eon Industries\" \u0441 \u043A\u0443\u0440\u0441\u0438\u0432\u043D\u043E\u0439
+      \u043F\u0440\u0438\u043F\u0438\u0441\u043A\u043E\u0439 \"\u0411\u0410\u041D\u041A\".
+      \u0412\u044B\u0440\u0430\u0436\u0435\u043D\u0438\u0435 \u0435\u0435 \u043B\u0438\u0446\u0430
+      \u043D\u0435 \u0438\u0437\u043C\u0435\u043D\u0438\u043B\u043E\u0441\u044C. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u201C\u0412\u043E\u0441\u0435\u043C\u043D\u0430\u0434\u0446\u0430\u0442\u044C
+      \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043E\u0432. \u0415\u0441\u043B\u0438
+      \u0432\u043E\u0437\u044C\u043C\u0443 \u0434\u0432\u0435 \u0442\u044B\u0441\u044F\u0447\u0438,
+      \u0442\u043E \u044D\u0442\u043E \u0441\u043A\u043E\u043B\u044C\u043A\u043E...?\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u201C\u0422\u0440\u0438\u0441\u0442\u0430 \u0448\u0435\u0441\u0442\u044C\u0434\u0435\u0441\u044F\u0442
+      \u043E\u0442\u0434\u0430\u043C?!\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 2
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0417\u0443\u0431\u044B \u0431\u043E\u043B\u044C\u043D\u043E \u0437\u0430\u0436\u0430\u043B\u0438
+      \u043A\u043E\u0436\u0443 \u0449\u0435\u043A\u0438 \u0438\u0437\u043D\u0443\u0442\u0440\u0438,
+      \u0432\u043E \u0440\u0442\u0443 \u0437\u0430\u0438\u0433\u0440\u0430\u043B
+      \u043C\u0435\u0442\u0430\u043B\u043B\u0438\u0447\u0435\u0441\u043A\u0438\u0439
+      \u043F\u0440\u0438\u0432\u043A\u0443\u0441. \u0421\u0438\u043B\u044C\u0432\u0438
+      \u043E\u0442\u043A\u0440\u044B\u043B\u0430 \u0435\u0449\u0435 \u043E\u0434\u0438\u043D
+      \u0441\u0430\u0439\u0442: \u043D\u0430 \u0432\u0435\u0441\u044C \u044D\u043A\u0440\u0430\u043D
+      \u0440\u0430\u0441\u043A\u0438\u043D\u0443\u043B\u0441\u044F \u0437\u0435\u043B\u0435\u043D\u044B\u0439
+      \u0441\u0430\u0434 \u0438 \u043D\u0430\u0440\u043E\u0447\u0438\u0442\u043E
+      \u0441\u0447\u0430\u0441\u0442\u043B\u0438\u0432\u044B\u0435 \u043B\u0438\u0446\u0430. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 2
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041E\u043D\u0430 \u0442\u043A\u043D\u0443\u043B\u0430 \u0432 \u0441\u043B\u0430\u0431\u043E
+      \u043F\u043E\u0434\u0441\u0432\u0435\u0447\u0435\u043D\u043D\u044B\u0435 \u043A\u043D\u043E\u043F\u043A\u0438,
+      \u0437\u0430\u043A\u0440\u044B\u043B\u0430 \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E
+      \u0432\u0441\u043F\u043B\u044B\u0432\u0430\u044E\u0449\u0438\u0445 \u043E\u043A\u043E\u043D
+      \u0441 \u043D\u0435\u043F\u043E\u0434\u044A\u0435\u043C\u043D\u044B\u043C\u0438
+      \u0441\u0443\u043C\u043C\u0430\u043C\u0438 \u043B\u044E\u043C\u0435\u043D\u043E\u0432,
+      \u0438 \u043F\u0435\u0440\u0435\u0434 \u043D\u0435\u0439 \u0440\u0430\u0441\u043A\u0440\u044B\u043B\u0441\u044F
+      \u0441\u043A\u0440\u043E\u043C\u043D\u043E \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u043D\u044B\u0439
+      \u0441\u043F\u0438\u0441\u043E\u043A, \u043A\u043E\u0442\u043E\u0440\u044B\u0439
+      \u043E\u0431\u0440\u0430\u043C\u043B\u044F\u043B\u0430 \u0433\u0430\u043B\u0435\u0440\u0435\u044F
+      \u0438\u0437 \u043D\u0435\u0435\u0441\u0442\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u043E
+      \u043F\u0440\u0438\u0442\u044F\u0433\u0430\u0442\u0435\u043B\u044C\u043D\u044B\u0445
+      \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0439. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 2
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u201C\u0411\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u0430\u044F \u0440\u0435\u0437\u0435\u0440\u0432\u0430\u0446\u0438\u044F:
+      \u0441\u0447\u0430\u0441\u0442\u043B\u0438\u0432\u044B\u0439 \u043A\u043E\u043D\u0435\u0446
+      \u0434\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E\" \u0418 \u0447\u0442\u043E
+      \u0442\u0430\u043C?\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u201C\u0422\u0440\u0435\u0445\u0440\u0430\u0437\u043E\u0432\u043E\u0435
+      \u043F\u0438\u0442\u0430\u043D\u0438\u0435, \u0438\u043D\u0434\u0438\u0432\u0438\u0434\u0443\u0430\u043B\u044C\u043D\u0430\u044F
+      \u0436\u0438\u043B\u0430\u044F \u043A\u043E\u043C\u043D\u0430\u0442\u0430,
+      \u043C\u0435\u0440\u043E\u043F\u0440\u0438\u044F\u0442\u0438\u044F \u0438 \u0440\u0430\u0437\u0432\u043B\u0435\u0447\u0435\u043D\u0438\u044F.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u201C\u0410, \u043A\u0440\u0435\u043C\u0430\u0446\u0438\u044F. \u041D\u0443...\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0414\u0435\u0432\u0443\u0448\u043A\u0430 \u0442\u044F\u0436\u0435\u043B\u043E
+      \u0432\u0437\u0434\u043E\u0445\u043D\u0443\u043B\u0430, \u043F\u043E\u0442\u0435\u0440\u043B\u0430
+      \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0446\u0443 \u0438 \u0437\u0430\u0436\u043C\u0443\u0440\u0438\u043B\u0430\u0441\u044C,
+      \u043F\u043E\u0434 \u0432\u0435\u043A\u0430\u043C\u0438 \u0431\u0443\u0434\u0442\u043E
+      \u0440\u0430\u0441\u0441\u044B\u043F\u0430\u043B\u0438 \u0440\u0430\u0441\u043A\u0430\u043B\u0435\u043D\u043D\u044B\u0439
+      \u043F\u0435\u0441\u043E\u043A. \u0420\u0430\u0437\u0434\u0430\u043B\u0441\u044F
+      \u043F\u0440\u0438\u044F\u0442\u043D\u044B\u0439 \u0449\u0435\u043B\u0447\u043E\u043A
+      \u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F. \u0421\u0438\u043B\u044C\u0432\u0438
+      \u043F\u043E\u0434\u043D\u044F\u043B\u0430 \u0433\u043B\u0430\u0437\u0430,
+      \u0441\u0440\u0430\u0437\u0443 \u0436\u0435 \u0442\u043A\u043D\u0443\u043B\u0430
+      \u0432 \u043D\u043E\u0432\u043E\u0435 \u043F\u0438\u0441\u044C\u043C\u043E. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u201C\u0417\u0430\u0431\u044B\u043B. \u041E\u043D\u0430 \u043F\u043E
+      \u0441\u0441\u044B\u043B\u043A\u0435, \u0432\u0441\u0435 \u0434\u0430\u043D\u043D\u044B\u0435
+      \u043F\u043E\u0434\u0442\u044F\u043D\u0435\u0448\u044C \u043E\u0442\u0442\u0443\u0434\u0430.
+      \u0414\u043E\u0441\u0442\u0443\u043F \u0434\u0430\u043B.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0418 \u0432\u043C\u0435\u0441\u0442\u043E \u043F\u043B\u0430\u043C\u0435\u043D\u043D\u043E\u0433\u043E
+      \u043F\u0440\u043E\u0449\u0430\u043D\u0438\u044F \u0432 \u043A\u043E\u043D\u0446\u0435
+      \u043F\u0438\u0441\u044C\u043C\u0430 \u0442\u044F\u043D\u0443\u043B\u0430\u0441\u044C
+      \u0434\u043B\u0438\u043D\u043D\u0430\u044F \u0441\u0442\u0440\u043E\u043A\u0430
+      \u0438\u0437 \u0441\u043E\u0432\u0435\u0440\u0448\u0435\u043D\u043D\u043E \u0431\u0435\u0437\u043E\u0431\u0440\u0430\u0437\u043D\u043E\u0433\u043E
+      \u043D\u0430\u0431\u043E\u0440\u0430 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041D\u0430\u0442\u044F\u043D\u0443\u0442\u044B\u0435 \u0441\u0442\u0440\u0443\u043D\u044B
+      \u043F\u043E\u0434 \u043B\u043E\u0436\u0435\u0447\u043A\u043E\u0439 \u0442\u0430\u043A
+      \u0438 \u043D\u0435 \u043E\u0441\u043B\u0430\u0431\u043B\u0438, \u043D\u043E
+      \u043F\u043E\u0434 \u0433\u043D\u0435\u0442\u043E\u043C \u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0439
+      \u0440\u0430\u0431\u043E\u0442\u044B \u0432\u0441\u0435 \u0440\u0430\u0432\u043D\u043E
+      \u0441\u0442\u0430\u043B\u043E \u043B\u0435\u0433\u0447\u0435. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0421\u043E\u043B\u043D\u0446\u0435 \u0434\u0430\u0432\u043D\u043E \u0437\u0430\u0432\u0430\u043B\u0438\u043B\u043E\u0441\u044C
+      \u0437\u0430 \u0433\u043E\u0440\u0438\u0437\u043E\u043D\u0442, \u043D\u043E
+      \u0441\u0432\u0435\u0442 \u0438\u0437 \u043E\u043A\u043D\u0430 \u0432\u0441\u0435
+      \u0435\u0449\u0435 \u0437\u0430\u043C\u0435\u043D\u044F\u043B \u0443\u044E\u0442\u043D\u043E\u0435
+      \u0438\u0441\u043A\u0443\u0441\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0435
+      \u043E\u0441\u0432\u0435\u0449\u0435\u043D\u0438\u0435 \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u044B\u0445
+      \u0441\u0432\u0435\u0442\u0438\u043B\u044C\u043D\u0438\u043A\u043E\u0432, \u0432\u0448\u0438\u0442\u044B\u0445
+      \u0432 \u043F\u043E\u0442\u043E\u043B\u043E\u043A. \u0421\u0438\u043B\u044C\u0432\u0438
+      \u0432\u044B\u0442\u044F\u043D\u0443\u043B\u0430 \u0440\u0443\u043A\u0438 \u0438
+      \u043F\u043E\u0442\u044F\u043D\u0443\u043B\u0430\u0441\u044C, \u043F\u0430\u0440\u0430
+      \u0441\u0443\u0441\u0442\u0430\u0432\u043E\u0432 \u0445\u0440\u0443\u0441\u0442\u043D\u0443\u043B\u0430
+      \u0432\u043C\u0435\u0441\u0442\u0435 \u0441\u043E \u0441\u043F\u0438\u043D\u043A\u043E\u0439
+      \u0441\u0442\u0443\u043B\u0430. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u201C\u041F\u043B\u0435\u0432\u0430\u044F \u0437\u0430\u0434\u0430\u0447\u0430,
+      \u0447\u0435\u0433\u043E \u0435\u0435 \u043F\u0435\u0440\u0435\u043A\u0438\u0434\u044B\u0432\u0430\u043B\u0438
+      \u0438\u0437 \u0440\u0443\u043A \u0432 \u0440\u0443\u043A\u0438?\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 1
+    text: "\u201C\u0421\u0435\u0439\u0447\u0430\u0441 \u043D\u0430\u043A\u0430\u0440\u043A\u0430\u044E.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041E\u043D\u0430 \u0449\u0435\u043B\u043A\u043D\u0443\u043B\u0430 \u043F\u043E
+      \u0441\u0430\u043C\u043E\u0439 \u0431\u043E\u043B\u044C\u0448\u043E\u0439 \u0438\u0437
+      \u043A\u043B\u0430\u0432\u0438\u0448 \u2014 \u043F\u043E \u044D\u043A\u0440\u0430\u043D\u0443
+      \u043F\u043E\u043B\u0435\u0442\u0435\u043B\u0438 \u0441\u0442\u0440\u043E\u043A\u0438
+      \u0438 \u0446\u0438\u0444\u0440\u044B. \u0414\u0435\u0432\u0443\u0448\u043A\u0430
+      \u0442\u044F\u0436\u0435\u043B\u043E \u0432\u0441\u0442\u0430\u043B\u0430 \u0441
+      \u043C\u0435\u0441\u0442\u0430, \u043D\u0430\u0433\u043D\u0443\u043B\u0430\u0441\u044C
+      \u0441\u043D\u0430\u0447\u0430\u043B\u0430 \u0432 \u043E\u0434\u0438\u043D
+      \u0431\u043E\u043A, \u0437\u0430\u0442\u0435\u043C \u0432 \u0434\u0440\u0443\u0433\u043E\u0439
+      \u0438 \u0432\u0437\u044F\u043B\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u044E\u044E
+      \u0431\u0430\u043D\u043A\u0443 \u0433\u0430\u0437\u0438\u0440\u043E\u0432\u043A\u0438,
+      \u0449\u0435\u043B\u0447\u043A\u043E\u043C \u043E\u0442\u043A\u0440\u044B\u043B\u0430
+      \u0438 \u043E\u0442\u043F\u0438\u043B\u0430. \u0417\u0430 \u0432\u0445\u043E\u0434\u043D\u043E\u0439
+      \u0434\u0432\u0435\u0440\u044C\u044E \u0440\u0430\u0437\u0434\u0430\u043B\u0441\u044F
+      \u0433\u043B\u0443\u0445\u043E\u0439 \u043F\u0438\u0441\u043A \u0438 \u0448\u0443\u0440\u0448\u0430\u043D\u0438\u0435:
+      \u0441\u043E\u0441\u0435\u0434 \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u043B\u0441\u044F
+      \u043D\u0430 \u043D\u043E\u0447\u043D\u0443\u044E \u0441\u043C\u0435\u043D\u0443. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u0441\u0434\u0435\u043B\u0430\u043B\u0430
+      \u0435\u0449\u0435 \u043E\u0434\u0438\u043D \u0433\u043B\u043E\u0442\u043E\u043A,
+      \u043E\u0442 \u0432\u0438\u043D\u043E\u0433\u0440\u0430\u0434\u043D\u043E\u0433\u043E
+      \u043F\u0440\u0438\u0432\u043A\u0443\u0441\u0430 \u043D\u0435 \u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C
+      \u0438 \u0441\u043B\u0435\u0434\u0430, \u043D\u043E \u043E\u0442 \u044D\u0442\u043E\u0433\u043E
+      \u043F\u0440\u0438\u0442\u043E\u0440\u043D\u043E\u0433\u043E \u043F\u043E\u0439\u043B\u0430
+      \u0433\u043E\u043B\u043E\u0432\u0430 \u043F\u0440\u043E\u0441\u0432\u0435\u0442\u043B\u044F\u043B\u0430\u0441\u044C
+      \u0445\u043E\u0442\u044F \u0431\u044B \u043D\u0430 \u043A\u043E\u0440\u043E\u0442\u043A\u043E\u0435
+      \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u0438\u0435. \u041E\u043D\u0430
+      \u0432\u043D\u043E\u0432\u044C \u0443\u0441\u0435\u043B\u0430\u0441\u044C \u0437\u0430
+      \u0441\u0442\u043E\u043B \u0438 \u043F\u0440\u043E\u0431\u0435\u0436\u0430\u043B\u0430\u0441\u044C
+      \u0433\u043B\u0430\u0437\u0430\u043C\u0438 \u043F\u043E \u0441\u0432\u0435\u0436\u0435\u043C\u0443
+      \u043E\u0442\u0447\u0435\u0442\u0443 \u043E \u0440\u0430\u0431\u043E\u0442\u0435
+      \u0430\u043B\u0433\u043E\u0440\u0438\u0442\u043C\u0430. \u0411\u0430\u043D\u043A\u0430
+      \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u043B\u0430\u0441\u044C \u0443
+      \u0441\u0430\u043C\u044B\u0445 \u0433\u0443\u0431 \u0438 \u043C\u0435\u0434\u043B\u0435\u043D\u043D\u043E
+      \u043E\u043F\u0443\u0441\u0442\u0438\u043B\u0430\u0441\u044C \u043D\u0430 \u0441\u0442\u043E\u043B. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u201C\u042D\u0442\u043E \u0447\u0435\u0433\u043E \u0437\u0430 \u043F\u043E\u0433\u0440\u0435\u0448\u043D\u043E\u0441\u0442\u0438?\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 4
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041E\u043D\u0430 \u0437\u0430\u0442\u0430\u0440\u0430\u0445\u0442\u0435\u043B\u0430
+      \u043F\u0430\u043B\u044C\u0446\u0430\u043C\u0438 \u043F\u043E \u043A\u043B\u0430\u0432\u0438\u0430\u0442\u0443\u0440\u0435,
+      \u043D\u0430 \u0432\u0442\u043E\u0440\u043E\u043C \u044D\u043A\u0440\u0430\u043D\u0435
+      \u0432\u044B\u0441\u0432\u0435\u0442\u0438\u043B\u0441\u044F \u043D\u0443\u0434\u043D\u044B\u0439
+      \u0438 \u043F\u043B\u043E\u0441\u043A\u0438\u0439 \u0442\u0435\u043A\u0441\u0442
+      \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u0430\u0446\u0438\u0438, \u0437\u0430\u0442\u0435\u043C
+      \u0444\u0430\u0439\u043B \u0441 \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u043C\u0438
+      \u0438 \u043E\u0436\u0438\u0434\u0430\u0435\u043C\u044B\u043C\u0438 \u0434\u0430\u043D\u043D\u044B\u043C\u0438. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 4
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u201C\u041D\u0443 \u043A\u0442\u043E \u043F\u0438\u0441\u0430\u043B \u043A\u043E\u0434?
+      \u0422\u0443\u0442 \u0441\u0435\u043A\u0443\u043D\u0434\u044B \u043B\u0438\u0448\u043D\u0438\u0435
+      \u0432 \u043D\u0438\u043A\u0443\u0434\u0430 \u0443\u0445\u043E\u0434\u044F\u0442.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u0442\u044F\u0436\u0435\u043B\u043E
+      \u0432\u0437\u0434\u043E\u0445\u043D\u0443\u043B\u0430, \u0443\u0441\u0442\u0430\u043B\u043E
+      \u043F\u0440\u043E\u0432\u0435\u043B\u0430 \u0440\u0443\u043A\u0430\u043C\u0438
+      \u043F\u043E \u0432\u043E\u043B\u043E\u0441\u0430\u043C. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u201C\u0410 \u043F\u043E\u0442\u043E\u043C \"\u043F\u0440\u0435\u043A\u0440\u0430\u0449\u0430\u0435\u043C
+      \u0432\u044B\u043F\u043B\u0430\u0442\u044B \u0437\u0430 \u0434\u0432\u0435
+      \u043D\u0435\u0434\u0435\u043B\u0438 \u0434\u043E \u041F\u043E\u0440\u043E\u0433\u0430\"...
+      \u041A\u043E\u043D\u0435\u0447\u043D\u043E, \u0432\u044B \u0432\u0430\u0448\u0438\u043C
+      \u0434\u0440\u0430\u0433\u043E\u0446\u0435\u043D\u043D\u044B\u043C \u0432\u0440\u0435\u043C\u0435\u043D\u0435\u043C
+      \u0430\u0441\u0444\u0430\u043B\u044C\u0442 \u043F\u043E\u043B\u0438\u0432\u0430\u0435\u0442\u0435.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0413\u043B\u0430\u0437\u0430 \u0437\u0430\u0431\u0435\u0433\u0430\u043B\u0438
+      \u043F\u043E \u043E\u0442\u0447\u0435\u0442\u0443, \u0440\u0443\u043A\u0438
+      \u043C\u0430\u0448\u0438\u043D\u0430\u043B\u044C\u043D\u043E \u043D\u0430\u0447\u0430\u043B\u0438
+      \u043E\u0444\u043E\u0440\u043C\u043B\u044F\u0442\u044C \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442
+      \u043E\u0431 \u043E\u0448\u0438\u0431\u043A\u0435, \u043D\u043E \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u043B\u0438\u0441\u044C.
+      \u0421\u0438\u043B\u044C\u0432\u0438 \u043C\u0435\u0434\u043B\u0435\u043D\u043D\u043E
+      \u043F\u043E\u0432\u0435\u0440\u043D\u0443\u043B\u0430 \u043A \u0441\u0435\u0431\u0435
+      \u0437\u0430\u043F\u044F\u0441\u0442\u044C\u0435. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: '3:00:11:00:08:13 '
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041E\u043D\u0430 \u0432\u043D\u043E\u0432\u044C \u0432\u0437\u0433\u043B\u044F\u043D\u0443\u043B\u0430
+      \u043D\u0430 \u043E\u0442\u0447\u0435\u0442\u044B, \u0433\u0434\u0435 \u043C\u0435\u043B\u044C\u043A\u0430\u043B\u0438
+      \u0435\u043B\u0435 \u0437\u0430\u043C\u0435\u0442\u043D\u044B\u0435 \u0446\u0438\u0444\u0440\u044B,
+      \u043D\u0430 \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0434\u043E \u044D\u0442\u043E\u0433\u043E
+      \u043D\u0438\u043A\u0442\u043E \u043D\u0435 \u0445\u043E\u0442\u0435\u043B
+      \u043E\u0431\u0440\u0430\u0442\u0438\u0442\u044C \u0432\u043D\u0438\u043C\u0430\u043D\u0438\u044F. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u201C\u042D\u0442\u0438 \u0441\u0435\u043A\u0443\u043D\u0434\u044B \u0432\u0441\u0435
+      \u0440\u0430\u0432\u043D\u043E \u0443\u0445\u043E\u0434\u044F\u0442 \u0432
+      \u043D\u0438\u043A\u0443\u0434\u0430.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u0414\u0435\u0432\u0443\u0448\u043A\u0430 \u043E\u0442\u043A\u0438\u043D\u0443\u043B\u0430
+      \u043F\u0430\u043A\u0435\u0442 \u0441 \u043D\u0435\u0431\u043E\u043B\u044C\u0448\u043E\u0439
+      \u043A\u0443\u0447\u043A\u0438 \u043C\u0438\u043A\u0440\u043E\u0441\u0445\u0435\u043C,
+      \u043E\u0442\u0440\u044B\u043B\u0430 \u043E\u0442\u0442\u0443\u0434\u0430 \u0432\u0441\u043F\u043E\u0440\u043E\u0442\u044B\u0439
+      \u0442\u0435\u0440\u043C\u0438\u043D\u0430\u043B, \u0447\u0442\u043E-\u0442\u043E
+      \u043F\u043E\u0442\u044B\u043A\u0430\u043B\u0430 \u0438 \u043F\u043E\u0441\u0442\u0430\u0432\u0438\u043B\u0430
+      \u043F\u0435\u0440\u0435\u0434 \u0441\u043E\u0431\u043E\u0439 \u043D\u0430
+      \u0441\u0442\u043E\u043B. \u0412 \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u043E\u043C
+      \u043E\u043A\u043D\u0435 \u0441\u0442\u0430\u043B \u0432\u044B\u0440\u0438\u0441\u043E\u0432\u044B\u0432\u0430\u0442\u044C\u0441\u044F
+      \u043A\u043E\u0434 \u043D\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u044B."
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041E\u0447\u0435\u0440\u0441\u0442\u0432\u0435\u0432\u0448\u0438\u0439
+      \u043C\u043E\u0437\u0433 \u043F\u0440\u0438\u044F\u0442\u043D\u043E \u0437\u0430\u0449\u0435\u043A\u043E\u0442\u0430\u043B\u043E,
+      \u0442\u0430\u043A\u0438\u0435 \u0437\u0430\u0434\u0430\u0447\u0438 \u043F\u0440\u0438\u043D\u043E\u0441\u0438\u043B\u0438
+      \u0421\u0438\u043B\u044C\u0432\u0438 \u0431\u0435\u0437\u043C\u0435\u0440\u043D\u043E\u0435
+      \u0443\u0434\u043E\u0432\u043E\u043B\u044C\u0441\u0442\u0432\u0438\u0435, \u0438
+      \u0447\u0435\u0440\u0435\u0437 \u043F\u0430\u0440\u0443 \u0447\u0430\u0441\u043E\u0432
+      \u043F\u0440\u043E\u0433\u0440\u0430\u043C\u043C\u0430 \u0431\u044B\u043B\u0430
+      \u0433\u043E\u0442\u043E\u0432\u0430. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 3
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u201C\u0415\u0441\u043B\u0438 \u0442\u0430\u043C \u043F\u043E\u0441\u0442\u043E\u044F\u043D\u043D\u044B\u0435
+      \u0443\u0442\u0435\u0447\u043A\u0438, \u0442\u043E \u043C\u043E\u0436\u0435\u0442
+      \u0438 \u043D\u0430 \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E
+      \u0434\u043D\u0435\u0439 \u043D\u0430\u0441\u043A\u0440\u0435\u0431\u0443.
+      \u0412\u0440\u044F\u0434 \u043B\u0438 \u0434\u0430\u0436\u0435 \u0437\u0430\u043C\u0435\u0442\u044F\u0442.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041E\u043D\u0430 \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u043B\u0430
+      \u043A\u043E\u0434, \u0432\u043E \u0432\u043D\u0443\u0442\u0440\u0435\u043D\u043D\u0435\u0435
+      \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435 \u0441\u0442\u0430\u043B\u0438
+      \u0441\u0442\u0435\u043A\u0430\u0442\u044C\u0441\u044F \u043C\u0438\u043B\u043B\u0438\u0441\u0435\u043A\u0443\u043D\u0434\u044B. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 1
+    text: "\u201C\u041E\u0441\u0442\u0430\u0432\u043B\u044E \u043D\u0430 \u043D\u043E\u0447\u044C.\u201D "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 0
+    answers: []
+  - type: 0
+    text: "\u041E\u043D\u0430 \u043F\u043E\u043A\u0440\u0443\u0442\u0438\u043B\u0430
+      \u043F\u043E\u0442\u0435\u0440\u0442\u044B\u0439 \u0442\u0435\u0440\u043C\u0438\u043D\u0430\u043B
+      \u0432 \u0440\u0443\u043A\u0430\u0445 \u0438 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u043B\u0430
+      \u043A \u043D\u0435\u043C\u0443 \u043D\u0435\u0431\u043E\u043B\u044C\u0448\u043E\u0439
+      \u043F\u0440\u043E\u0432\u043E\u0434\u043E\u043A, \u043F\u0435\u0440\u0435\u043F\u0430\u044F\u043D\u043D\u044B\u0439
+      \u0432 \u0434\u0432\u0443\u0445 \u043C\u0435\u0441\u0442\u0430\u0445. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: de418476c94c46e4099e060e429f9810, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0421\u0445\u043E\u0434\u0438\u043B\u0430 \u0432 \u0434\u0443\u0448,
+      \u0437\u0430\u0442\u044F\u043D\u0443\u043B\u0430 \u0436\u0430\u043B\u044E\u0437\u0438
+      \u0438 \u043F\u043B\u044E\u0445\u043D\u0443\u043B\u0430\u0441\u044C \u043D\u0430
+      \u043A\u0440\u043E\u0432\u0430\u0442\u044C \u0440\u044F\u0434\u043E\u043C \u0441\u043E
+      \u0441\u043A\u043E\u043C\u043A\u0430\u043D\u043D\u044B\u043C \u043E\u0434\u0435\u044F\u043B\u043E\u043C. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: 84c80b6cbb8f643429546a2b803dac98, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0421\u043E\u043D \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u043B \u043E\u043F\u044C\u044F\u043D\u044F\u044E\u0449\u0438\u043C\u0438
+      \u043E\u0431\u0440\u044B\u0432\u043A\u0430\u043C\u0438, \u043A\u0430\u0436\u0434\u044B\u0439
+      \u0440\u0430\u0437 \u0441\u0432\u0435\u0442\u044F\u0449\u0430\u044F\u0441\u044F
+      \u043E\u0442 \u043C\u043E\u043D\u0438\u0442\u043E\u0440\u043E\u0432 \u043A\u043E\u043C\u043D\u0430\u0442\u0430
+      \u0437\u0430\u0441\u0442\u0430\u0432\u043B\u044F\u043B\u0430 \u0421\u0438\u043B\u044C\u0432\u0438
+      \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0433\u043B\u0430\u0437\u0430,
+      \u043D\u043E \u0432 \u043A\u043E\u043D\u0446\u0435 \u043A\u043E\u043D\u0446\u043E\u0432
+      \u043E\u043D\u0430 \u043E\u0442\u0432\u0435\u0440\u043D\u0443\u043B\u0430\u0441\u044C
+      \u043A \u0441\u0442\u0435\u043D\u0435 \u0438 \u043D\u044B\u0440\u043D\u0443\u043B\u0430
+      \u0441 \u0433\u043E\u043B\u043E\u0432\u043E\u0439 \u043F\u043E\u0434 \u043E\u0434\u0435\u044F\u043B\u043E,
+      \u043F\u0440\u043E\u0432\u0430\u043B\u0438\u0432\u0448\u0438\u0441\u044C \u0432
+      \u043F\u043E\u043B\u043D\u043E\u0446\u0435\u043D\u043D\u044B\u0439 \u0441\u043E\u043D. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: 84c80b6cbb8f643429546a2b803dac98, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0423\u0448\u0438 \u0437\u0430\u0449\u0435\u043A\u043E\u0442\u0430\u043B
+      \u0437\u043D\u0430\u043A\u043E\u043C\u044B\u0439 \u043F\u0438\u0441\u043A.
+      \u0421\u0438\u043B \u043F\u043E\u0448\u0435\u0432\u0435\u043B\u0438\u0442\u044C\u0441\u044F
+      \u043D\u0435 \u0431\u044B\u043B\u043E, \u043D\u043E \u0434\u0435\u0432\u0443\u0448\u043A\u0430
+      \u0443\u0436\u0435 \u043C\u044B\u0441\u043B\u0435\u043D\u043D\u043E \u0432\u044B\u0440\u0443\u0433\u0430\u043B\u0430\u0441\u044C
+      \u043D\u0430 \u0441\u043E\u0441\u0435\u0434\u0430, \u043A\u043E\u0442\u043E\u0440\u044B\u0439
+      \u0432 \u043E\u0447\u0435\u0440\u0435\u0434\u043D\u043E\u0439 \u0440\u0430\u0437
+      \u0432\u044B\u0440\u0432\u0430\u043B \u0435\u0435 \u0438\u0437 \u0441\u043D\u0430. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: 84c80b6cbb8f643429546a2b803dac98, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0429\u0435\u043B\u0447\u043E\u043A. \u041C\u044F\u0433\u043A\u0438\u0435
+      \u0438 \u0431\u0430\u0441\u0438\u0441\u0442\u044B\u0435 \u0448\u0430\u0433\u0438
+      \u043F\u043E \u043A\u043E\u0432\u0440\u043E\u043B\u0438\u043D\u0443. \u0421\u0438\u043B\u044C\u0432\u0438
+      \u043D\u0435\u0445\u043E\u0442\u044F \u043E\u0431\u0435\u0440\u043D\u0443\u043B\u0430\u0441\u044C,
+      \u0441\u043A\u0438\u043D\u0443\u043B\u0430 \u0441 \u0433\u043E\u043B\u043E\u0432\u044B
+      \u043E\u0434\u0435\u044F\u043B\u043E \u0438 \u0440\u0430\u0437\u043B\u0435\u043F\u0438\u043B\u0430
+      \u0432\u0435\u043A\u0438. \u0418 \u043C\u043E\u043C\u0435\u043D\u0442\u0430\u043B\u044C\u043D\u043E
+      \u043F\u0440\u043E\u0441\u043D\u0443\u043B\u0430\u0441\u044C. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: 84c80b6cbb8f643429546a2b803dac98, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0418\u0434\u0435\u0430\u043B\u044C\u043D\u043E \u0447\u0438\u0441\u0442\u043E\u0435
+      \u0434\u0443\u043B\u043E \u043F\u0438\u0441\u0442\u043E\u043B\u0435\u0442\u0430
+      \u0441\u043C\u043E\u0442\u0440\u0435\u043B\u043E \u043F\u0440\u044F\u043C\u043E
+      \u043C\u0435\u0436\u0434\u0443 \u0435\u0435 \u0433\u043B\u0430\u0437. \u041E\u043D\u0430
+      \u0441\u0436\u0430\u043B\u0430 \u043F\u0440\u043E\u0441\u0442\u044B\u043D\u0438
+      \u0438 \u043D\u0435\u0431\u0440\u0435\u0436\u043D\u044B\u043C\u0438 \u0440\u044B\u0432\u043A\u0430\u043C\u0438
+      \u043E\u0442\u043F\u043E\u043B\u0437\u043B\u0430 \u043A \u0441\u0442\u0435\u043D\u0435,
+      \u043D\u043E \u043E\u0440\u0443\u0436\u0438\u0435 \u043F\u043E\u0441\u043B\u0443\u0448\u043D\u043E
+      \u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043B\u043E \u0437\u0430 \u0435\u0435
+      \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0446\u0435\u0439. \u041C\u0443\u0436\u0447\u0438\u043D\u0430
+      \u0432 \u0434\u043B\u0438\u043D\u043D\u043E\u043C \u043A\u043E\u0436\u0430\u043D\u043E\u043C
+      \u043F\u043B\u0430\u0449\u0435 \u0431\u044B\u043B \u0441\u043E\u0432\u0435\u0440\u0448\u0435\u043D\u043D\u043E
+      \u0441\u043F\u043E\u043A\u043E\u0435\u043D, \u043E\u0442\u0447\u0435\u0433\u043E
+      \u0441\u0442\u0430\u043D\u043E\u0432\u0438\u043B\u043E\u0441\u044C \u0435\u0449\u0435
+      \u0441\u0442\u0440\u0430\u0448\u043D\u0435\u0435. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: 76f673c308ccb5242abda84d34675a47, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041A\u0440\u0438\u043A\u043D\u0435\u0448\u044C \u2014 \u0437\u0430\u0441\u0442\u0440\u0435\u043B\u044E. "
+    changeBackground: 1
+    background: {fileID: 11400000, guid: 76f673c308ccb5242abda84d34675a47, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041A\u043E\u043B\u0435\u043D\u0438 \u043F\u0440\u043E\u0431\u0438\u043B\u0430
+      \u0447\u0430\u0441\u0442\u0430\u044F \u0438 \u043D\u0435\u043A\u043E\u043D\u0442\u0440\u043E\u043B\u0438\u0440\u0443\u0435\u043C\u0430\u044F
+      \u0434\u0440\u043E\u0436\u044C. \u041C\u0443\u0436\u0447\u0438\u043D\u0430
+      \u043E\u0433\u043B\u044F\u0434\u0435\u043B \u0442\u0440\u044F\u0441\u0443\u0449\u0443\u044E\u0441\u044F
+      \u0432 \u0443\u0436\u0430\u0441\u0435 \u0434\u0435\u0432\u0443\u0448\u043A\u0443
+      \u0441 \u043D\u043E\u0433 \u0434\u043E \u0433\u043E\u043B\u043E\u0432\u044B
+      \u0438 \u0435\u043B\u0435 \u0432\u0438\u0434\u0438\u043C\u043E \u043D\u0430\u0445\u043C\u0443\u0440\u0438\u043B\u0441\u044F,
+      \u0437\u0430\u0442\u0435\u043C \u0434\u0435\u0440\u043D\u0443\u043B \u043F\u043B\u0435\u0447\u043E\u043C
+      \u0438 \u0441\u0432\u043E\u0431\u043E\u0434\u043D\u043E\u0439 \u0440\u0443\u043A\u043E\u0439
+      \u043F\u043E\u0442\u044F\u043D\u0443\u043B\u0441\u044F \u043A \u043D\u0435\u0439."
+    changeBackground: 1
+    background: {fileID: 11400000, guid: 84c80b6cbb8f643429546a2b803dac98, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u041E\u043D \u0441\u0445\u0432\u0430\u0442\u0438\u043B \u0435\u0435 \u0437\u0430
+      \u0432\u043E\u043B\u043E\u0441\u044B, \u0441\u0438\u043B\u043E\u0439 \u0441\u0442\u044F\u043D\u0443\u043B
+      \u0441 \u043F\u043E\u0441\u0442\u0435\u043B\u0438 \u0438 \u0431\u0440\u043E\u0441\u0438\u043B
+      \u043D\u0430 \u043F\u043E\u043B, \u0437\u0430\u0442\u0435\u043C \u043B\u0435\u0433\u043A\u0438\u043C
+      \u0443\u0434\u0430\u0440\u043E\u043C \u0442\u0443\u043F\u043E\u0433\u043E \u043D\u043E\u0441\u043A\u0430
+      \u0435\u0433\u043E \u0431\u043E\u0442\u0438\u043D\u043A\u0430 \u0437\u0430\u0434\u0435\u043B
+      \u043E\u0431\u043B\u0430\u0441\u0442\u044C \u0432\u043E\u043A\u0440\u0443\u0433
+      \u043F\u0435\u0447\u0435\u043D\u0438. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: 84c80b6cbb8f643429546a2b803dac98, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
+  - type: 0
+    text: "\u0421\u0438\u043B\u044C\u0432\u0438 \u0441\u043A\u0443\u043A\u043E\u0436\u0438\u043B\u0430\u0441\u044C,
+      \u043D\u043E \u0434\u0430\u0436\u0435 \u043D\u0435 \u043F\u0438\u0441\u043A\u043D\u0443\u043B\u0430.
+      \u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0443\u0434\u0430\u0440
+      \u043F\u0440\u0438\u0448\u0435\u043B\u0441\u044F \u043F\u043E \u0437\u0430\u0442\u044B\u043B\u043A\u0443
+      \u0438, \u043D\u0430\u043A\u043E\u043D\u0435\u0446, \u043A \u0434\u0435\u0432\u0443\u0448\u043A\u0435
+      \u043F\u0440\u0438\u0448\u0435\u043B \u0434\u043E\u043B\u0433\u043E\u0436\u0434\u0430\u043D\u043D\u044B\u0439
+      \u043A\u0440\u0435\u043F\u043A\u0438\u0439 \u0441\u043E\u043D. "
+    changeBackground: 0
+    background: {fileID: 11400000, guid: 84c80b6cbb8f643429546a2b803dac98, type: 2}
+    character: {fileID: 11400000, guid: 842fb4ab86611fe46b413178e6beed32, type: 2}
+    side: 1
+    clothes: 0
+    emotion: 0
+    hideCharacters: 1
+    answers: []
