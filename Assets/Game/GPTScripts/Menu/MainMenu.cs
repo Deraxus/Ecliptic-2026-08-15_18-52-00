@@ -1,16 +1,12 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Ecliptic.UI
 {
     public sealed class MainMenu : MonoBehaviour
     {
-        private const string ChapterScene = "Assets/Scenes/Chapter01.unity";
-        private const string ThemePreference = "Ecliptic.Menu.LightTheme";
-
         [Header("Screens")]
         public RectTransform safeArea;
         public GameObject library;
@@ -18,59 +14,63 @@ namespace Ecliptic.UI
         public ScrollRect detailScroll;
 
         [Header("Library")]
+        public StoryCatalog catalog;
+        public ScrollRect libraryScroll;
+        public RectTransform cards;
+        public StoryCardView cardPrefab;
         public Button featured;
-        public Button huntCard;
-        public Button eclipticCard;
-        public Button themeButton;
+        public TMP_Text featuredTitle;
+        public GameObject featuredGlow;
 
         [Header("Story detail")]
         public Button backButton;
         public Button readButton;
+        public TMP_Text readLabel;
         public Button chapterButton;
+        public TMP_Text chapterLabel;
         public Image cover;
         public RectTransform coverViewport;
         public RectTransform detailBody;
         public TMP_Text storyTitle;
         public TMP_Text description;
         public GameObject chapterNumbers;
-        public Sprite huntCover;
-        public Sprite eclipticCover;
+        public TMP_Text chapterCount;
         public Sprite inactiveReadArt;
 
-        [Header("Theme")]
-        public Graphic[] backgrounds;
-        public Graphic[] surfaces;
-        public Graphic[] outlines;
-        public Graphic[] primaryText;
-        public Graphic[] secondaryText;
+        [Header("Chapter selection")]
+        public GameObject chapterList;
+        public ScrollRect chapterScroll;
+        public ChapterRowView chapterPrefab;
+        public Button closeChapters;
 
         private Rect lastSafeArea;
         private Vector2Int lastScreen;
-        private bool lightTheme;
         private bool loading;
         private Sprite activeReadArt;
         private float coverHeight;
         private float detailHeight;
         private float detailBodyY;
+        private StoryDefinition selectedStory;
+        private int recommendedChapter;
 
         private void Awake()
         {
-            featured.onClick.AddListener(OpenHunt);
-            huntCard.onClick.AddListener(OpenHunt);
-            eclipticCard.onClick.AddListener(OpenEcliptic);
-            themeButton.onClick.AddListener(ToggleTheme);
+            featured.onClick.AddListener(() => OpenStory(catalog.featured));
             backButton.onClick.AddListener(OpenLibrary);
-            readButton.onClick.AddListener(StartChapter);
-            chapterButton.onClick.AddListener(StartChapter);
+            readButton.onClick.AddListener(() => StartChapter(recommendedChapter));
+            chapterButton.onClick.AddListener(OpenChapterList);
+            closeChapters.onClick.AddListener(CloseChapterList);
             activeReadArt = readButton.image.sprite;
             coverHeight = coverViewport.rect.height;
             detailHeight = detailScroll.content.rect.height;
             detailBodyY = detailBody.anchoredPosition.y;
 
-            lightTheme = PlayerPrefs.GetInt(ThemePreference) == 1;
-            ApplyTheme();
             OpenLibrary();
+            BuildLibrary();
             UpdateSafeArea();
+            var returning = catalog.FindStory(ReadingSession.EnterMenu());
+            if (returning != null)
+                OpenStory(returning);
         }
 
         private void Update() => UpdateSafeArea();
@@ -94,28 +94,45 @@ namespace Ecliptic.UI
             detailBody.anchoredPosition = new Vector2(detailBody.anchoredPosition.x, detailBodyY + coverReduction);
         }
 
+        private void BuildLibrary()
+        {
+            var hasFeatured = catalog.featured != null;
+            featured.gameObject.SetActive(hasFeatured);
+            featuredGlow.SetActive(hasFeatured);
+            if (hasFeatured)
+            {
+                featured.image.sprite = catalog.featured.featuredArt != null ?
+                    catalog.featured.featuredArt : catalog.featured.thumbnail;
+                featuredTitle.text = catalog.featured.title;
+            }
+
+            foreach (var story in catalog.stories)
+                if (story != null)
+                    Instantiate(cardPrefab, cards).Bind(story, OpenStory);
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(cards);
+            libraryScroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
+                -cards.anchoredPosition.y + cards.rect.height + 24f);
+        }
+
         private void OpenLibrary()
         {
+            CloseChapterList();
             detail.SetActive(false);
             library.SetActive(true);
             ClearSelection();
         }
 
-        private void OpenHunt() => OpenStory(false);
-
-        private void OpenEcliptic() => OpenStory(true);
-
-        private void OpenStory(bool chapterAvailable)
+        private void OpenStory(StoryDefinition story)
         {
-            cover.sprite = chapterAvailable ? eclipticCover : huntCover;
-            storyTitle.text = chapterAvailable ? "Предел временного отчуждения" : "Сезон охоты";
-            description.text = chapterAvailable
-                ? "Когда-то давно все жили с единственной мыслью: может произойти что угодно, но годы не отнять. Сегодня свободное время — роскошь. Сильви всю жизнь жила с такими установками и борьбой — она или близкие."
-                : "Триллер · Драма";
-            chapterNumbers.SetActive(chapterAvailable);
-            chapterButton.gameObject.SetActive(chapterAvailable);
-            readButton.image.sprite = chapterAvailable ? activeReadArt : inactiveReadArt;
-            readButton.interactable = chapterAvailable;
+            if (story == null)
+                return;
+            selectedStory = story;
+            cover.sprite = story.cover != null ? story.cover : story.thumbnail;
+            cover.enabled = cover.sprite != null;
+            storyTitle.text = story.title;
+            description.text = string.IsNullOrWhiteSpace(story.synopsis) ? story.genre : story.synopsis;
+            RefreshReadingActions();
 
             library.SetActive(false);
             detail.SetActive(true);
@@ -124,49 +141,69 @@ namespace Ecliptic.UI
             ClearSelection();
         }
 
-        private void StartChapter()
+        private void RefreshReadingActions()
         {
-            if (loading || !readButton.interactable)
-                return;
-
-            if (Application.CanStreamedLevelBeLoaded(ChapterScene))
+            var chapters = selectedStory.chapters;
+            var completed = 0;
+            var firstUnfinished = -1;
+            var access = ChapterAccess.Unpublished;
+            for (var index = 0; index < chapters.Length; index++)
             {
-                loading = true;
-                SceneManager.LoadSceneAsync(ChapterScene);
-                return;
+                var current = ChapterAccessRules.GetAccess(selectedStory, index, ReadingSession.Progress);
+                if (current == ChapterAccess.Completed)
+                    completed++;
+                else if (firstUnfinished < 0)
+                {
+                    firstUnfinished = index;
+                    access = current;
+                }
             }
 
-#if UNITY_EDITOR
-            loading = true;
-            UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
-                ChapterScene, new LoadSceneParameters(LoadSceneMode.Single));
-#else
-            Debug.LogError("The Chapter01 scene is missing from this build profile.", this);
-#endif
+            var finished = chapters.Length > 0 && completed == chapters.Length;
+            recommendedChapter = finished ? 0 : access == ChapterAccess.Available ? firstUnfinished : -1;
+            var canRead = recommendedChapter >= 0;
+            readButton.image.sprite = canRead ? activeReadArt : inactiveReadArt;
+            readButton.interactable = canRead;
+            readLabel.text = finished ? "ЧИТАТЬ ЗАНОВО" : completed > 0 ? "ПРОДОЛЖИТЬ ЧТЕНИЕ" : "НАЧАТЬ ЧТЕНИЕ";
+            chapterNumbers.SetActive(chapters.Length > 0);
+            chapterButton.gameObject.SetActive(chapters.Length > 0);
+            chapterCount.text = $"{(finished ? chapters.Length : firstUnfinished + 1)} / {chapters.Length}";
+            chapterLabel.text = $"Главы · {completed} из {chapters.Length} прочитано";
         }
 
-        private void ToggleTheme()
+        private void OpenChapterList()
         {
-            lightTheme = !lightTheme;
-            PlayerPrefs.SetInt(ThemePreference, lightTheme ? 1 : 0);
-            PlayerPrefs.Save();
-            ApplyTheme();
+            foreach (Transform row in chapterScroll.content)
+            {
+                row.gameObject.SetActive(false);
+                Destroy(row.gameObject);
+            }
+
+            var chapters = selectedStory.chapters;
+            for (var index = 0; index < chapters.Length; index++)
+            {
+                var chapterIndex = index;
+                var chapter = chapters[index];
+                var text = string.IsNullOrWhiteSpace(chapter?.title) ? $"Глава {index + 1}" : $"{index + 1}. {chapter.title}";
+                var access = ChapterAccessRules.GetAccess(selectedStory, index, ReadingSession.Progress);
+                Instantiate(chapterPrefab, chapterScroll.content).Bind(text, access, () => StartChapter(chapterIndex));
+            }
+            chapterList.SetActive(true);
+            Canvas.ForceUpdateCanvases();
+            chapterScroll.verticalNormalizedPosition = 1f;
+            ClearSelection();
         }
 
-        private void ApplyTheme()
+        private void CloseChapterList()
         {
-            Paint(backgrounds, lightTheme ? new Color32(243, 234, 224, 255) : new Color32(26, 22, 19, 255));
-            Paint(surfaces, lightTheme ? new Color32(252, 243, 233, 255) : new Color32(41, 34, 29, 255));
-            Paint(outlines, lightTheme ? new Color32(211, 192, 177, 255) : new Color32(62, 53, 47, 255));
-            Paint(primaryText, lightTheme ? new Color32(41, 29, 23, 255) : new Color32(244, 237, 230, 255));
-            Paint(secondaryText, lightTheme ? new Color32(98, 75, 62, 255) : new Color32(157, 145, 137, 255));
-            themeButton.image.color = lightTheme ? new Color32(72, 52, 40, 255) : Color.white;
+            chapterList.SetActive(false);
+            ClearSelection();
         }
 
-        private static void Paint(Graphic[] graphics, Color color)
+        private void StartChapter(int index)
         {
-            foreach (var graphic in graphics)
-                graphic.color = color;
+            if (!loading && selectedStory != null && index >= 0 && index < selectedStory.chapters.Length)
+                loading = ReadingSession.Begin(selectedStory, index);
         }
 
         private static void ClearSelection()

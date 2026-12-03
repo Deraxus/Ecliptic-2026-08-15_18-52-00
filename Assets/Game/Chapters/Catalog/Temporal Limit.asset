@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62ee95e185dcdfc4aa19fa46f8ae152c, type: 3}
+  m_Name: Temporal Limit
+  m_EditorClassIdentifier: Assembly-CSharp::Ecliptic.UI.StoryDefinition
+  id: 4ea2febd3be14fd0a0e7b0c8f51fca65
+  title: "\u041F\u0440\u0435\u0434\u0435\u043B \u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E\u0433\u043E
+    \u043E\u0442\u0447\u0443\u0436\u0434\u0435\u043D\u0438\u044F"
+  genre: "\u0414\u0435\u0442\u0435\u043A\u0442\u0438\u0432 \xB7 \u0420\u043E\u043C\u0430\u043D\u0442\u0438\u043A\u0430"
+  synopsis: "\u041A\u043E\u0433\u0434\u0430-\u0442\u043E \u0434\u0430\u0432\u043D\u043E
+    \u0432\u0441\u0435 \u0436\u0438\u043B\u0438 \u0441 \u0435\u0434\u0438\u043D\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0439
+    \u043C\u044B\u0441\u043B\u044C\u044E: \u043C\u043E\u0436\u0435\u0442 \u043F\u0440\u043E\u0438\u0437\u043E\u0439\u0442\u0438
+    \u0447\u0442\u043E \u0443\u0433\u043E\u0434\u043D\u043E, \u043D\u043E \u0433\u043E\u0434\u044B
+    \u043D\u0435 \u043E\u0442\u043D\u044F\u0442\u044C. \u0421\u0435\u0433\u043E\u0434\u043D\u044F
+    \u0441\u0432\u043E\u0431\u043E\u0434\u043D\u043E\u0435 \u0432\u0440\u0435\u043C\u044F
+    \u2014 \u0440\u043E\u0441\u043A\u043E\u0448\u044C. \u0421\u0438\u043B\u044C\u0432\u0438
+    \u0432\u0441\u044E \u0436\u0438\u0437\u043D\u044C \u0436\u0438\u043B\u0430 \u0441
+    \u0442\u0430\u043A\u0438\u043C\u0438 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0430\u043C\u0438
+    \u0438 \u0431\u043E\u0440\u044C\u0431\u043E\u0439 \u2014 \u043E\u043D\u0430 \u0438\u043B\u0438
+    \u0431\u043B\u0438\u0437\u043A\u0438\u0435."
+  thumbnail: {fileID: 21300000, guid: bce4f81626da2eb4cb6a1597b4617360, type: 3}
+  cover: {fileID: 21300000, guid: 63d07edd2ca3cce49bf19f18888890a7, type: 3}
+  featuredArt: {fileID: 0}
+  chapters:
+  - id: 7ad27b6e9ecd47fca321aa5f5acde56c
+    title: "\u0412\u044B\u0431\u043E\u0440"
+    content: {fileID: 11400000, guid: 6bd1124eb0efaf94594a9108c5a039a9, type: 2}
+    epigraph: 
+    useFirstFrameAsEpigraph: 1
+    coinPrice: 0

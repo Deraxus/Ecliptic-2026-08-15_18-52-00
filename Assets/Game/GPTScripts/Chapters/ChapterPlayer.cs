@@ -4,6 +4,7 @@ using Ecliptic.Backgrounds;
 using Ecliptic.Characters;
 using Ecliptic.Dialogue;
 using Ecliptic.Stats;
+using Ecliptic.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,12 +21,15 @@ namespace Ecliptic.Story
         public StatManager stats;
 
         public GameObject title;
+        public TMP_Text chapterNumberText;
+        public TMP_Text chapterNameText;
         public GameObject epigraph;
         public TMP_Text epigraphText;
         public GameObject storyView;
         public Button advance;
         public GameObject results;
         public Button replay;
+        public Button backToStory;
         public ResultRow[] resultRows;
 
         [System.Serializable]
@@ -48,11 +52,10 @@ namespace Ecliptic.Story
         public Stat[] badgeStats;
         public Sprite[] badgeIcons;
 
-        public ChapterFrame CurrentFrame { get; private set; }
+        public StoryFrame CurrentFrame => storyManager?.CurrentStoryFrame;
 
         private enum State { Title, Epigraph, Reading, Choice, ConfirmingChoice, Results, Replaying }
 
-        private readonly Stack<(int[] frames, int next)> continuations = new();
         private readonly List<Button> choiceButtons = new();
         private readonly Queue<StatChanging> badges = new();
         private Coroutine badgePresentation;
@@ -60,8 +63,10 @@ namespace Ecliptic.Story
         private ChapterMotion motion;
         private GameObject questionPanel;
         private State state;
-        private int[] sequence;
-        private int next;
+        private ChapterStoryManager storyManager;
+        private StoryFrame[] chapterFrames;
+        private ReadingSession session;
+        private string openingQuote;
 
         private void Start()
         {
@@ -70,7 +75,33 @@ namespace Ecliptic.Story
             backgroundFit = backgrounds.mainBackgroundImage.GetComponent<AspectRatioFitter>();
             advance.onClick.AddListener(Advance);
             replay.onClick.AddListener(Replay);
+            backToStory.onClick.AddListener(ReturnToStory);
+            session = ReadingSession.Current;
+            var content = story;
+            var useFirstFrameAsEpigraph = true;
+            if (session != null)
+            {
+                var chapter = session.Chapter;
+                content = chapter.content;
+                useFirstFrameAsEpigraph = chapter.useFirstFrameAsEpigraph;
+                openingQuote = chapter.epigraph;
+                chapterNumberText.text = $"Глава {session.Number}";
+                chapterNameText.text = chapter.title;
+            }
+            if (useFirstFrameAsEpigraph)
+                openingQuote = content.LeadQuote;
+            chapterFrames = content.ToStoryFrames(useFirstFrameAsEpigraph);
+            storyManager = new ChapterStoryManager(stats);
+            storyManager.FrameChanged += Show;
+            storyManager.StatChanged += ShowStatChange;
+            storyManager.Completed += ShowResults;
             ShowOpening();
+        }
+
+        private void ReturnToStory()
+        {
+            if (session != null && state == State.Results && motion.AcceptsInput(backToStory.gameObject) && session.ReturnToStory())
+                state = State.Replaying;
         }
 
         private void Replay()
@@ -102,10 +133,7 @@ namespace Ecliptic.Story
         private void ShowOpening()
         {
             state = State.Title;
-            CurrentFrame = null;
-            sequence = story.mainFrames;
-            next = 0;
-            continuations.Clear();
+            storyManager.Initialize(chapterFrames);
             motion.FinishTransitions();
             ClearBadge();
             characters.HideCharacters();
@@ -124,6 +152,7 @@ namespace Ecliptic.Story
             foreach (var row in resultRows)
                 motion.Snap(row.amount.transform.parent.gameObject, false);
             motion.Snap(replay.gameObject, false);
+            motion.Snap(backToStory.gameObject, false);
             results.SetActive(false);
             advance.gameObject.SetActive(true);
             motion.BeginIntroZoom();
@@ -135,73 +164,63 @@ namespace Ecliptic.Story
             switch (state)
             {
                 case State.Title:
-                    CurrentFrame = story.frames[sequence[next++]];
-                    epigraphText.text = CurrentFrame.text;
-                    state = State.Epigraph;
                     motion.SetVisible(title, false, motion.title, new Vector2(0, -12));
-                    motion.SetVisible(epigraph, true, motion.epigraph, new Vector2(0, -8));
+                    if (string.IsNullOrWhiteSpace(openingQuote))
+                    {
+                        StartReading();
+                    }
+                    else
+                    {
+                        epigraphText.text = openingQuote;
+                        state = State.Epigraph;
+                        motion.SetVisible(epigraph, true, motion.epigraph, new Vector2(0, -8));
+                    }
                     break;
 
                 case State.Epigraph:
                     motion.SetVisible(epigraph, false, motion.epigraph, new Vector2(0, -8));
-                    motion.EndIntroZoom();
-                    storyView.SetActive(true);
-                    backgrounds.mainBackgroundImage.gameObject.SetActive(true);
-                    ReadNext();
+                    StartReading();
                     break;
 
                 case State.Reading:
-                    ReadNext();
+                    storyManager.NextFrame();
                     break;
             }
         }
 
-        private void ReadNext()
+        private void StartReading()
         {
-            ResumeContinuation();
-            if (next >= sequence.Length)
-            {
-                ShowResults();
-                return;
-            }
-
-            var frame = story.frames[sequence[next++]];
-            ResumeContinuation();
-            Show(frame);
+            motion.EndIntroZoom();
+            storyView.SetActive(true);
+            backgrounds.mainBackgroundImage.gameObject.SetActive(true);
+            storyManager.NextFrame();
         }
 
-        private void ResumeContinuation()
+        private void Show(StoryFrame frame)
         {
-            while (next >= sequence.Length && continuations.Count > 0)
-                (sequence, next) = continuations.Pop();
-        }
-
-        private void Show(ChapterFrame frame)
-        {
-            CurrentFrame = frame;
-            state = frame.type == FrameType.ChooseOptions ? State.Choice : State.Reading;
+            state = frame.frameType == FrameType.ChooseOptions ? State.Choice : State.Reading;
             advance.gameObject.SetActive(state == State.Reading);
 
             if (frame.changeBackground)
-                SetBackground(frame.background);
+                SetBackground(frame.frameBackground);
 
-            var actorLine = frame.type == FrameType.CharacterText;
-            var narration = frame.type == FrameType.MiddleText;
+            var actorLine = frame.frameType == FrameType.CharacterText;
+            var narration = frame.frameType == FrameType.MiddleText;
             var choosing = state == State.Choice;
             UpdatePortraits(frame, actorLine || choosing);
             motion.SetVisible(dialogue.mainCharacterImage.gameObject, actorLine, motion.dialogue, new Vector2(0, -8));
             motion.SetVisible(dialogue.mainDialogueImage.gameObject, narration, motion.narration, new Vector2(0, -8));
 
             if (narration)
-                dialogue.ChangeMiddleMainText(frame.text);
+                dialogue.ChangeMiddleMainText(frame.dialogueText);
 
             if (actorLine)
             {
                 var panel = dialogue.mainCharacterImage.rectTransform;
-                var x = frame.side == Sides.Right ? 0.56f : 0.44f;
+                var x = frame.characterSide == Sides.Right ? 0.56f : 0.44f;
                 panel.anchorMin = new Vector2(x, panel.anchorMin.y);
                 panel.anchorMax = new Vector2(x, panel.anchorMax.y);
-                dialogue.ChangeCharacterText(frame.text);
+                dialogue.ChangeCharacterText(frame.dialogueText);
             }
 
             if (choosing)
@@ -217,11 +236,11 @@ namespace Ecliptic.Story
             }
         }
 
-        private void UpdatePortraits(ChapterFrame frame, bool hasSpeaker)
+        private void UpdatePortraits(StoryFrame frame, bool hasSpeaker)
         {
             var left = characters.leftCharacterImage;
             var right = characters.rightCharacterImage;
-            var speaker = hasSpeaker ? (frame.side == Sides.Right ? right : left) : null;
+            var speaker = hasSpeaker ? (frame.characterSide == Sides.Right ? right : left) : null;
             if (frame.hideCharacters || speaker == right)
                 motion.LeavePortrait(left, -16);
             if (frame.hideCharacters || speaker == left)
@@ -234,7 +253,7 @@ namespace Ecliptic.Story
                 var arriving = !speaker.gameObject.activeSelf || previous != frame.character;
                 if (arriving)
                     motion.LeavePortrait(speaker, horizontalOffset);
-                characters.DisplayCharacter(frame.character, frame.side, frame.clothes, frame.emotion);
+                characters.DisplayCharacter(frame.character, frame.characterSide, frame.clothesType, frame.emotion);
                 FitPortrait(speaker);
                 if (arriving && !frame.hideCharacters)
                     motion.EnterPortrait(speaker, horizontalOffset);
@@ -244,11 +263,11 @@ namespace Ecliptic.Story
                 characters.HideCharacters();
         }
 
-        private void ShowAnswers(ChapterFrame frame)
+        private void ShowAnswers(StoryFrame frame)
         {
-            question.text = frame.text;
+            question.text = frame.dialogueText;
             motion.SetVisible(questionPanel, true, motion.question, new Vector2(0, -6));
-            while (choiceButtons.Count < frame.answers.Length)
+            while (choiceButtons.Count < frame.choices.Count)
             {
                 var index = choiceButtons.Count;
                 var button = Instantiate(answerPrefab, answers);
@@ -260,36 +279,27 @@ namespace Ecliptic.Story
             for (var index = 0; index < choiceButtons.Count; index++)
             {
                 var button = choiceButtons[index];
-                var inFrame = index < frame.answers.Length;
+                var inFrame = index < frame.choices.Count;
                 if (!inFrame)
                 {
                     motion.SetVisible(button.gameObject, false, motion.option, scaleOffset: -0.025f);
                     continue;
                 }
 
-                var answer = frame.answers[index];
-                button.interactable = CanSelect(answer);
-                button.GetComponentInChildren<TMP_Text>().text = answer.text;
+                var answer = frame.choices[index];
+                button.interactable = storyManager.CanChoose(answer);
+                button.GetComponentInChildren<TMP_Text>().text = answer.choiceText;
                 motion.SetVisible(button.gameObject, true, motion.option, scaleOffset: -0.025f,
                     delay: index * motion.optionStagger);
             }
-        }
-
-        private bool CanSelect(ChapterAnswer answer)
-        {
-            foreach (var required in answer.requirements)
-                if (!stats.HasEnoughStat(required.stat, required.amount))
-                    return false;
-
-            return true;
         }
 
         private void SelectAnswer(int index)
         {
             if (state != State.Choice || !motion.AcceptsInput(choiceButtons[index].gameObject))
                 return;
-            var answer = CurrentFrame.answers[index];
-            if (!CanSelect(answer))
+            var answer = CurrentFrame.choices[index];
+            if (!storyManager.CanChoose(answer))
                 return;
 
             state = State.ConfirmingChoice;
@@ -299,27 +309,25 @@ namespace Ecliptic.Story
                 ApplyAnswer(answer);
         }
 
-        private IEnumerator ConfirmAnswer(Button button, ChapterAnswer answer)
+        private IEnumerator ConfirmAnswer(Button button, StoryChoice answer)
         {
             yield return motion.PlaySelection(button);
             ApplyAnswer(answer);
         }
 
-        private void ApplyAnswer(ChapterAnswer answer)
+        private void ApplyAnswer(StoryChoice answer)
         {
-            continuations.Push((sequence, next));
-            sequence = answer.frames;
-            next = 0;
-            foreach (var change in answer.changes)
-            {
-                stats.AddStat(change.stat, change.amount);
-                if (change.amount != 0)
-                    badges.Enqueue(change);
-            }
-            if (badgePresentation == null && badges.Count > 0)
-                badgePresentation = StartCoroutine(PlayBadges());
+            if (!storyManager.LoadChoiceOption(answer))
+                state = State.Choice;
+        }
 
-            ReadNext();
+        private void ShowStatChange(StatChanging change)
+        {
+            if (change.amount == 0)
+                return;
+            badges.Enqueue(change);
+            if (badgePresentation == null)
+                badgePresentation = StartCoroutine(PlayBadges());
         }
 
         private void SetBackground(Background artwork)
@@ -366,7 +374,7 @@ namespace Ecliptic.Story
         private void ShowResults()
         {
             state = State.Results;
-            CurrentFrame = null;
+            session?.MarkCompleted();
             ClearBadge();
             characters.HideCharacters();
             storyView.SetActive(false);
@@ -392,6 +400,9 @@ namespace Ecliptic.Story
             }
             motion.SetVisible(replay.gameObject, visible, motion.resultItem, new Vector2(0, -8),
                 delay: visible ? motion.resultStagger * (resultRows.Length + 1) : 0f);
+            if (session != null)
+                motion.SetVisible(backToStory.gameObject, visible, motion.resultItem, new Vector2(0, -8),
+                    delay: visible ? motion.resultStagger * (resultRows.Length + 2) : 0f);
         }
     }
 }
