@@ -11,9 +11,15 @@ namespace Ecliptic.UI
     public sealed class LoadingScreen : MonoBehaviour
     {
         private const string PrefabPath = "Ecliptic/Loading Screen";
-        private const float MinimumDisplaySeconds = .3f;
         private static LoadingScreen instance;
 
+        [Header("Minimum display time")]
+        [SerializeField, Min(0f), Tooltip("Minimum time in seconds for the main menu loading screen. Set to 0 to disable the delay.")]
+        private float menuMinimumSeconds = 3f;
+        [SerializeField, Min(0f), Tooltip("Minimum time in seconds when opening a chapter or returning to the menu. Set to 0 to disable the delay.")]
+        private float sceneMinimumSeconds = 3f;
+
+        [Header("View")]
         [SerializeField] private GameObject overlay;
         [SerializeField] private RectTransform viewport;
         [SerializeField] private RawImage artwork;
@@ -27,8 +33,10 @@ namespace Ecliptic.UI
         private bool menuLoading;
         private bool sceneLoading;
         private bool storyArtwork;
-        private float visibleSince;
+        private double visibleSince;
         private Action retry;
+
+        private double VisibleSeconds => Time.unscaledTimeAsDouble - visibleSince;
 
         public static LoadingScreen GetOrCreate()
         {
@@ -59,7 +67,7 @@ namespace Ecliptic.UI
 
         public IEnumerator FinishMenu()
         {
-            while (Time.unscaledTime < visibleSince + MinimumDisplaySeconds)
+            while (VisibleSeconds < Mathf.Max(0f, menuMinimumSeconds))
                 yield return null;
             CloseMenu();
         }
@@ -117,9 +125,18 @@ namespace Ecliptic.UI
 
         private IEnumerator WaitForScene(AsyncOperation operation)
         {
-            while (operation.progress < .9f || Time.unscaledTime < visibleSince + MinimumDisplaySeconds)
+            var minimumSeconds = Mathf.Max(0f, sceneMinimumSeconds);
+            var lastPercent = 0;
+            while (operation.progress < .9f || VisibleSeconds < minimumSeconds)
             {
-                SetStatus($"{Mathf.Min(99, Mathf.FloorToInt(operation.progress / .9f * 100))}%");
+                var sceneProgress = operation.progress / .9f;
+                var displayProgress = minimumSeconds > 0f ? (float)(VisibleSeconds / minimumSeconds) : 1f;
+                var percent = Mathf.Min(99, Mathf.FloorToInt(Mathf.Min(sceneProgress, displayProgress) * 100f));
+                if (percent != lastPercent)
+                {
+                    SetStatus($"{percent}%");
+                    lastPercent = percent;
+                }
                 yield return null;
             }
             SetStatus("100%");
@@ -133,8 +150,8 @@ namespace Ecliptic.UI
 
         private void Show(Texture cover, string message)
         {
-            if (!overlay.activeSelf)
-                visibleSince = Time.unscaledTime;
+            if (!overlay.activeSelf || errorActions.activeSelf)
+                visibleSince = Time.unscaledTimeAsDouble;
             retry = null;
             storyArtwork = cover != null;
             artwork.texture = cover != null ? cover : startupArtwork;

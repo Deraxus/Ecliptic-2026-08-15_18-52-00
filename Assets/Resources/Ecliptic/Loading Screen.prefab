@@ -325,6 +325,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53d95cc7e37f2af47934a008144a25c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ecliptic.UI.LoadingScreen
+  menuMinimumSeconds: 3
+  sceneMinimumSeconds: 3
   overlay: {fileID: 5091331155575907125}
   viewport: {fileID: 2501555606824837016}
   artwork: {fileID: 3112266298840500951}
