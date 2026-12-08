@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Ecliptic.PlayerData;
 using Ecliptic.Stats;
 
 namespace Ecliptic.Story
@@ -9,11 +10,13 @@ namespace Ecliptic.Story
     {
         private readonly StatManager stats;
         private readonly Stack<StoryReturnPoint> storyReturnPoints = new();
+        private readonly List<SelectedAnswer> selectedAnswers = new();
         private StoryFrame[] currentStoryFrames = Array.Empty<StoryFrame>();
         private int currentFrameIndex;
         private bool finished;
 
         public StoryFrame CurrentStoryFrame { get; private set; }
+        public SelectedAnswer[] GetSelectedAnswers() => selectedAnswers.ToArray();
         public event Action<StoryFrame> FrameChanged;
         public event Action<StatChanging> StatChanged;
         public event Action Completed;
@@ -27,6 +30,7 @@ namespace Ecliptic.Story
         {
             currentStoryFrames = storyFrames;
             storyReturnPoints.Clear();
+            selectedAnswers.Clear();
             currentFrameIndex = 0;
             CurrentStoryFrame = null;
             finished = false;
@@ -68,6 +72,11 @@ namespace Ecliptic.Story
             if (!CanChoose(choice))
                 return false;
 
+            selectedAnswers.Add(new SelectedAnswer
+            {
+                frame = CurrentStoryFrame.id,
+                answer = CurrentStoryFrame.choices.IndexOf(choice)
+            });
             storyReturnPoints.Push(new StoryReturnPoint {
                 returnedIndex = currentFrameIndex,
                 storyFrames = currentStoryFrames

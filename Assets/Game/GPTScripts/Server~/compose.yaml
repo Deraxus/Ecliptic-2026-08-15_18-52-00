@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ecliptic
+      POSTGRES_USER: ecliptic
+      POSTGRES_PASSWORD: ${ECLIPTIC_POSTGRES_PASSWORD:?Set a local database password}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - player-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "ecliptic", "-d", "ecliptic"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    restart: "no"
+volumes:
+  player-data:

@@ -77,28 +77,33 @@ namespace Ecliptic.UI
         PreviousChapterRequired,
         RequiresPurchase,
         Available,
-        Completed
+        Completed,
+        ProfileUnavailable
     }
 
     public static class ChapterAccessRules
     {
         public static ChapterAccess GetAccess(StoryDefinition story, int index, StoryProgress progress)
+            => GetAccess(story, index, chapter => progress.IsCompleted(story, chapter), _ => false);
+
+        internal static ChapterAccess GetAccess(StoryDefinition story, int index,
+            Func<ChapterDefinition, bool> isCompleted, Func<ChapterDefinition, bool> isPurchased)
         {
             var chapter = story.chapters[index];
             if (chapter == null || chapter.content == null || !chapter.content.HasFrames ||
                 string.IsNullOrEmpty(story.Id) || string.IsNullOrEmpty(chapter.Id))
                 return ChapterAccess.Unpublished;
-            if (progress.IsCompleted(story, chapter))
+            if (isCompleted(chapter))
                 return ChapterAccess.Completed;
 
             for (var previous = 0; previous < index; previous++)
             {
                 var prerequisite = story.chapters[previous];
-                if (prerequisite == null || !progress.IsCompleted(story, prerequisite))
+                if (prerequisite == null || !isCompleted(prerequisite))
                     return ChapterAccess.PreviousChapterRequired;
             }
 
-            return chapter.coinPrice > 0 ? ChapterAccess.RequiresPurchase : ChapterAccess.Available;
+            return chapter.coinPrice > 0 && !isPurchased(chapter) ? ChapterAccess.RequiresPurchase : ChapterAccess.Available;
         }
 
         public static bool CanRead(ChapterAccess access) =>

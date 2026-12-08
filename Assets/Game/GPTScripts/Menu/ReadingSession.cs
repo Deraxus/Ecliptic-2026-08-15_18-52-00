@@ -1,4 +1,6 @@
+using System;
 using System.IO;
+using Ecliptic.PlayerData;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -37,7 +39,7 @@ namespace Ecliptic.UI
 
         internal static bool Begin(StoryDefinition story, int index)
         {
-            if (!ChapterAccessRules.CanRead(ChapterAccessRules.GetAccess(story, index, Progress)))
+            if (!ChapterAccessRules.CanRead(GetAccess(story, index)))
                 return false;
 
             Current = new ReadingSession(story, index);
@@ -48,7 +50,27 @@ namespace Ecliptic.UI
             return false;
         }
 
-        public void MarkCompleted() => Progress.MarkCompleted(Story, Chapter);
+        internal static ChapterAccess GetAccess(StoryDefinition story, int index)
+        {
+            if (!LocalPlayerServer.Enabled)
+                return ChapterAccessRules.GetAccess(story, index, Progress);
+            if (LocalPlayerServer.Profile == null)
+                return ChapterAccess.ProfileUnavailable;
+            return ChapterAccessRules.GetAccess(story, index,
+                chapter => LocalPlayerServer.FindChapter(story.Id, chapter.Id)?.completed == true,
+                chapter => LocalPlayerServer.FindChapter(story.Id, chapter.Id)?.purchased == true);
+        }
+
+        public void MarkCompletedLocally() => Progress.MarkCompleted(Story, Chapter);
+
+        public ChapterCompletion CreateCompletion(SelectedAnswer[] answers) => new()
+        {
+            runId = Guid.NewGuid().ToString("N"),
+            storyId = Story.Id,
+            chapterId = Chapter.Id,
+            revision = LocalPlayerServer.Revision(Chapter),
+            answers = answers
+        };
 
         public bool ReturnToStory()
         {

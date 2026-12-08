@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Ecliptic.Backgrounds;
 using Ecliptic.Characters;
 using Ecliptic.Dialogue;
+using Ecliptic.PlayerData;
 using Ecliptic.Stats;
 using Ecliptic.UI;
 using TMPro;
@@ -67,6 +68,9 @@ namespace Ecliptic.Story
         private StoryFrame[] chapterFrames;
         private ReadingSession session;
         private string openingQuote;
+        private ChapterCompletion pendingCompletion;
+        private bool savingCompletion;
+        private TMP_Text returnLabel;
 
         private void Start()
         {
@@ -76,6 +80,7 @@ namespace Ecliptic.Story
             advance.onClick.AddListener(Advance);
             replay.onClick.AddListener(Replay);
             backToStory.onClick.AddListener(ReturnToStory);
+            returnLabel = backToStory.GetComponentInChildren<TMP_Text>(true);
             session = ReadingSession.Current;
             var content = story;
             var useFirstFrameAsEpigraph = true;
@@ -100,13 +105,20 @@ namespace Ecliptic.Story
 
         private void ReturnToStory()
         {
-            if (session != null && state == State.Results && motion.AcceptsInput(backToStory.gameObject) && session.ReturnToStory())
+            if (state != State.Results || savingCompletion || !motion.AcceptsInput(backToStory.gameObject))
+                return;
+            if (pendingCompletion != null)
+            {
+                SaveCompletion();
+                return;
+            }
+            if (session != null && session.ReturnToStory())
                 state = State.Replaying;
         }
 
         private void Replay()
         {
-            if (state != State.Results || !motion.AcceptsInput(replay.gameObject))
+            if (state != State.Results || pendingCompletion != null || !motion.AcceptsInput(replay.gameObject))
                 return;
             state = State.Replaying;
             SetResultsContents(false);
@@ -374,7 +386,18 @@ namespace Ecliptic.Story
         private void ShowResults()
         {
             state = State.Results;
-            session?.MarkCompleted();
+            if (session != null)
+            {
+                if (LocalPlayerServer.Enabled)
+                {
+                    pendingCompletion = session.CreateCompletion(storyManager.GetSelectedAnswers());
+                    SaveCompletion();
+                }
+                else
+                {
+                    session.MarkCompletedLocally();
+                }
+            }
             ClearBadge();
             characters.HideCharacters();
             storyView.SetActive(false);
@@ -388,6 +411,19 @@ namespace Ecliptic.Story
             }
             results.SetActive(true);
             SetResultsContents(true);
+        }
+
+        private async void SaveCompletion()
+        {
+            savingCompletion = true;
+            returnLabel.text = "СОХРАНЯЕМ…";
+            var saved = await LocalPlayerServer.CompleteAsync(pendingCompletion);
+            if (!this)
+                return;
+            savingCompletion = false;
+            if (saved || LocalPlayerServer.CompletionRejected)
+                pendingCompletion = null;
+            returnLabel.text = saved ? "К ИСТОРИИ" : pendingCompletion == null ? "РЕЗУЛЬТАТ ОТКЛОНЁН" : "ПОВТОРИТЬ СОХРАНЕНИЕ";
         }
 
         private void SetResultsContents(bool visible)

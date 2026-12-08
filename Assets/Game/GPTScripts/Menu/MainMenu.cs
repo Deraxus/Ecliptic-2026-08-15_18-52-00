@@ -1,3 +1,5 @@
+using System.Linq;
+using Ecliptic.PlayerData;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -46,6 +48,7 @@ namespace Ecliptic.UI
         private Rect lastSafeArea;
         private Vector2Int lastScreen;
         private bool loading;
+        private bool synchronizing;
         private Sprite activeReadArt;
         private float coverHeight;
         private float detailHeight;
@@ -57,7 +60,7 @@ namespace Ecliptic.UI
         {
             featured.onClick.AddListener(() => OpenStory(catalog.featured));
             backButton.onClick.AddListener(OpenLibrary);
-            readButton.onClick.AddListener(() => StartChapter(recommendedChapter));
+            readButton.onClick.AddListener(ReadOrSynchronize);
             chapterButton.onClick.AddListener(OpenChapterList);
             closeChapters.onClick.AddListener(CloseChapterList);
             activeReadArt = readButton.image.sprite;
@@ -71,6 +74,8 @@ namespace Ecliptic.UI
             var returning = catalog.FindStory(ReadingSession.EnterMenu());
             if (returning != null)
                 OpenStory(returning);
+            if (LocalPlayerServer.Enabled)
+                SynchronizeProfile();
         }
 
         private void Update() => UpdateSafeArea();
@@ -118,6 +123,7 @@ namespace Ecliptic.UI
         private void OpenLibrary()
         {
             CloseChapterList();
+            selectedStory = null;
             detail.SetActive(false);
             library.SetActive(true);
             ClearSelection();
@@ -149,7 +155,7 @@ namespace Ecliptic.UI
             var access = ChapterAccess.Unpublished;
             for (var index = 0; index < chapters.Length; index++)
             {
-                var current = ChapterAccessRules.GetAccess(selectedStory, index, ReadingSession.Progress);
+                var current = ReadingSession.GetAccess(selectedStory, index);
                 if (current == ChapterAccess.Completed)
                     completed++;
                 else if (firstUnfinished < 0)
@@ -169,6 +175,13 @@ namespace Ecliptic.UI
             chapterButton.gameObject.SetActive(chapters.Length > 0);
             chapterCount.text = $"{(finished ? chapters.Length : firstUnfinished + 1)} / {chapters.Length}";
             chapterLabel.text = $"Главы · {completed} из {chapters.Length} прочитано";
+            if (LocalPlayerServer.Enabled && LocalPlayerServer.Profile == null)
+            {
+                readButton.image.sprite = synchronizing ? inactiveReadArt : activeReadArt;
+                readButton.interactable = !synchronizing;
+                readLabel.text = synchronizing ? "ЗАГРУЖАЕМ ПРОГРЕСС" : "ПОВТОРИТЬ СИНХРОНИЗАЦИЮ";
+                chapterLabel.text = LocalPlayerServer.Error ?? "Загрузка прогресса";
+            }
         }
 
         private void OpenChapterList()
@@ -185,7 +198,13 @@ namespace Ecliptic.UI
                 var chapterIndex = index;
                 var chapter = chapters[index];
                 var text = string.IsNullOrWhiteSpace(chapter?.title) ? $"Глава {index + 1}" : $"{index + 1}. {chapter.title}";
-                var access = ChapterAccessRules.GetAccess(selectedStory, index, ReadingSession.Progress);
+                var access = ReadingSession.GetAccess(selectedStory, index);
+                if (LocalPlayerServer.Enabled && access == ChapterAccess.Completed)
+                {
+                    var result = LocalPlayerServer.FindChapter(selectedStory.Id, chapter.Id);
+                    if (result.stats is { Length: > 0 })
+                        text += "\n<size=75%>" + string.Join(" · ", result.stats.Select(stat => $"{stat.name} {stat.value}")) + "</size>";
+                }
                 Instantiate(chapterPrefab, chapterScroll.content).Bind(text, access, () => StartChapter(chapterIndex));
             }
             chapterList.SetActive(true);
@@ -204,6 +223,32 @@ namespace Ecliptic.UI
         {
             if (!loading && selectedStory != null && index >= 0 && index < selectedStory.chapters.Length)
                 loading = ReadingSession.Begin(selectedStory, index);
+        }
+
+        private void ReadOrSynchronize()
+        {
+            if (LocalPlayerServer.Enabled && LocalPlayerServer.Profile == null)
+                SynchronizeProfile();
+            else
+                StartChapter(recommendedChapter);
+        }
+
+        private async void SynchronizeProfile()
+        {
+            if (synchronizing)
+                return;
+            synchronizing = true;
+            if (selectedStory != null)
+                RefreshReadingActions();
+            await LocalPlayerServer.RefreshAsync();
+            if (!this)
+                return;
+            synchronizing = false;
+            if (selectedStory == null)
+                return;
+            RefreshReadingActions();
+            if (chapterList.activeSelf)
+                OpenChapterList();
         }
 
         private static void ClearSelection()

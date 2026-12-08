@@ -1,0 +1,3 @@
+bin/
+obj/
+!Ecliptic.PlayerServer.csproj
