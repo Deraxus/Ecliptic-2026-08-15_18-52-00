@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Linq;
 using Ecliptic.PlayerData;
 using TMPro;
@@ -55,9 +56,12 @@ namespace Ecliptic.UI
         private float detailBodyY;
         private StoryDefinition selectedStory;
         private int recommendedChapter;
+        private LoadingScreen loadingScreen;
 
         private void Awake()
         {
+            loadingScreen = LoadingScreen.GetOrCreate();
+            loadingScreen.OpenMenu("Подготовка меню…");
             featured.onClick.AddListener(() => OpenStory(catalog.featured));
             backButton.onClick.AddListener(OpenLibrary);
             readButton.onClick.AddListener(ReadOrSynchronize);
@@ -74,8 +78,15 @@ namespace Ecliptic.UI
             var returning = catalog.FindStory(ReadingSession.EnterMenu());
             if (returning != null)
                 OpenStory(returning);
+        }
+
+        private IEnumerator Start()
+        {
+            yield return null;
             if (LocalPlayerServer.Enabled)
                 SynchronizeProfile();
+            else
+                yield return loadingScreen.FinishMenu();
         }
 
         private void Update() => UpdateSafeArea();
@@ -233,22 +244,46 @@ namespace Ecliptic.UI
                 StartChapter(recommendedChapter);
         }
 
-        private async void SynchronizeProfile()
+        private void SynchronizeProfile()
         {
             if (synchronizing)
                 return;
             synchronizing = true;
+            loadingScreen.OpenMenu("Загрузка профиля…");
             if (selectedStory != null)
                 RefreshReadingActions();
-            await LocalPlayerServer.RefreshAsync();
-            if (!this)
-                return;
+            StartCoroutine(FetchProfile());
+        }
+
+        private IEnumerator FetchProfile()
+        {
+            yield return null;
+            var request = LocalPlayerServer.RefreshAsync();
+            while (!request.IsCompleted)
+                yield return null;
+
             synchronizing = false;
-            if (selectedStory == null)
-                return;
-            RefreshReadingActions();
-            if (chapterList.activeSelf)
-                OpenChapterList();
+            if (selectedStory != null)
+            {
+                RefreshReadingActions();
+                if (chapterList.activeSelf)
+                    OpenChapterList();
+            }
+
+            if (!request.IsCompletedSuccessfully || !request.Result)
+            {
+                if (request.IsFaulted)
+                    Debug.LogException(request.Exception.GetBaseException());
+                loadingScreen.ShowError(LocalPlayerServer.Error ?? "Не удалось загрузить профиль", SynchronizeProfile);
+                yield break;
+            }
+            yield return loadingScreen.FinishMenu();
+        }
+
+        private void OnDestroy()
+        {
+            if (loadingScreen != null)
+                loadingScreen.CloseMenu();
         }
 
         private static void ClearSelection()

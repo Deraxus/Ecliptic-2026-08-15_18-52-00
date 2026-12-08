@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using Ecliptic.PlayerData;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Ecliptic.UI
 {
@@ -43,7 +42,7 @@ namespace Ecliptic.UI
                 return false;
 
             Current = new ReadingSession(story, index);
-            if (TryLoad(ChapterScene))
+            if (LoadingScreen.GetOrCreate().TryLoadScene(ChapterScene, story.loadingArtwork))
                 return true;
 
             Current = null;
@@ -75,7 +74,7 @@ namespace Ecliptic.UI
         public bool ReturnToStory()
         {
             returnStoryId = Story.Id;
-            if (TryLoad(MenuScene))
+            if (LoadingScreen.GetOrCreate().TryLoadScene(MenuScene))
                 return true;
 
             returnStoryId = null;
@@ -90,18 +89,5 @@ namespace Ecliptic.UI
             return id;
         }
 
-        private static bool TryLoad(string path)
-        {
-            if (Application.CanStreamedLevelBeLoaded(path))
-                return SceneManager.LoadSceneAsync(path) != null;
-
-#if UNITY_EDITOR
-            return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
-                path, new LoadSceneParameters(LoadSceneMode.Single)) != null;
-#else
-            Debug.LogError($"The scene {path} is missing from this build profile.");
-            return false;
-#endif
-        }
     }
 }

@@ -15,6 +15,7 @@ namespace Ecliptic.UI
         public Sprite thumbnail;
         public Sprite cover;
         public Sprite featuredArt;
+        public Texture2D loadingArtwork;
         public ChapterDefinition[] chapters = Array.Empty<ChapterDefinition>();
 
         public string Id => id;
