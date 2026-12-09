@@ -37,7 +37,7 @@ internal static class PlayerDataTools
 
         var chapters = new List<PublishedChapter>();
         var stories = new HashSet<string>();
-        foreach (var story in catalog.stories.Where(item => item != null))
+        foreach (var story in catalog.stories.Where(item => item != null && !item.InDevelopment))
         {
             if (!Guid.TryParseExact(story.Id, "N", out _) || !stories.Add(story.Id))
                 throw new InvalidOperationException($"Missing or duplicate story ID in {story.name}.");

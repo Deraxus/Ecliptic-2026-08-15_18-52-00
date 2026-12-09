@@ -9,6 +9,7 @@ namespace Ecliptic.UI
     public sealed class StoryDefinition : ScriptableObject
     {
         [SerializeField, HideInInspector] private string id;
+        [SerializeField] private bool inDevelopment;
         public string title;
         public string genre;
         [TextArea] public string synopsis;
@@ -19,6 +20,7 @@ namespace Ecliptic.UI
         public ChapterDefinition[] chapters = Array.Empty<ChapterDefinition>();
 
         public string Id => id;
+        public bool InDevelopment => inDevelopment;
 
         private void OnValidate()
         {

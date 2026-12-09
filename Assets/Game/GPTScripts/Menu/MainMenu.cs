@@ -160,6 +160,17 @@ namespace Ecliptic.UI
 
         private void RefreshReadingActions()
         {
+            if (selectedStory.InDevelopment)
+            {
+                recommendedChapter = -1;
+                readButton.image.sprite = inactiveReadArt;
+                readButton.interactable = false;
+                readLabel.text = "В скором будем доступно";
+                chapterNumbers.SetActive(false);
+                chapterButton.gameObject.SetActive(false);
+                return;
+            }
+
             var chapters = selectedStory.chapters;
             var completed = 0;
             var firstUnfinished = -1;
@@ -197,6 +208,9 @@ namespace Ecliptic.UI
 
         private void OpenChapterList()
         {
+            if (selectedStory == null || selectedStory.InDevelopment)
+                return;
+
             foreach (Transform row in chapterScroll.content)
             {
                 row.gameObject.SetActive(false);

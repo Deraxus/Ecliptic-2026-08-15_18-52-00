@@ -89,6 +89,9 @@ namespace Ecliptic.UI
         internal static ChapterAccess GetAccess(StoryDefinition story, int index,
             Func<ChapterDefinition, bool> isCompleted, Func<ChapterDefinition, bool> isPurchased)
         {
+            if (story.InDevelopment)
+                return ChapterAccess.Unpublished;
+
             var chapter = story.chapters[index];
             if (chapter == null || chapter.content == null || !chapter.content.HasFrames ||
                 string.IsNullOrEmpty(story.Id) || string.IsNullOrEmpty(chapter.Id))
