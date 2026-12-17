@@ -70,6 +70,12 @@ namespace Ecliptic.PlayerData
             return true;
         });
 
+        public static Task<bool> SaveCheckpointAsync(ChapterCheckpoint checkpoint) => Perform(async () =>
+        {
+            Profile = await SendAsync(HttpMethod.Put, "v1/chapters/checkpoint", JsonUtility.ToJson(checkpoint));
+            return true;
+        });
+
         public static Task<bool> CompleteAsync(ChapterCompletion result) => Perform(async () =>
         {
             var path = PendingPath;
@@ -154,6 +160,10 @@ namespace Ecliptic.PlayerData
             var profile = JsonUtility.FromJson<PlayerProfile>(await response.Content.ReadAsStringAsync());
             if (profile?.chapters == null)
                 throw new IOException("The local server did not return a valid player profile.");
+            // JsonUtility can materialize a null nested object as an instance with empty fields.
+            foreach (var chapter in profile.chapters)
+                if (chapter?.checkpoint != null && string.IsNullOrEmpty(chapter.checkpoint.runId))
+                    chapter.checkpoint = null;
             return profile;
         }
 

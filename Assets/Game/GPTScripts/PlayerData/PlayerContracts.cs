@@ -59,6 +59,7 @@ namespace Ecliptic.PlayerData
         public bool purchased;
         public bool completed;
         public PlayerStat[] stats;
+        public ChapterCheckpoint checkpoint;
     }
 
     [Serializable]
@@ -76,6 +77,21 @@ namespace Ecliptic.PlayerData
         public string storyId;
         public string chapterId;
         public string revision;
+        public SelectedAnswer[] answers;
+    }
+
+    [Serializable]
+    public sealed class ChapterCheckpoint
+    {
+        public const int Title = -1;
+        public const int Epigraph = -2;
+
+        public string runId;
+        public string storyId;
+        public string chapterId;
+        public string revision;
+        public int frame;
+        public int position;
         public SelectedAnswer[] answers;
     }
 

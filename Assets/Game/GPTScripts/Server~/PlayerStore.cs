@@ -38,15 +38,24 @@ internal sealed class PlayerStore(NpgsqlDataSource database, Guid playerId, Json
                 ORDER BY story_id, chapter_id, result_order DESC
             ), owned AS (
                 SELECT story_id, chapter_id FROM chapter_purchase WHERE player_id = @player
+            ), saved AS (
+                SELECT story_id, chapter_id, jsonb_build_object(
+                    'storyId', story_id, 'chapterId', chapter_id,
+                    'runId', replace(run_id::text, '-', ''), 'revision', revision,
+                    'frame', frame, 'position', position, 'answers', answer_log
+                ) AS checkpoint
+                FROM chapter_checkpoint WHERE player_id = @player
             )
             SELECT diamonds, COALESCE((
                 SELECT jsonb_agg(jsonb_build_object(
                     'storyId', story_id, 'chapterId', chapter_id,
                     'purchased', owned.chapter_id IS NOT NULL,
                     'completed', latest.chapter_id IS NOT NULL,
-                    'stats', COALESCE(latest.stats, '[]'::jsonb)
+                    'stats', COALESCE(latest.stats, '[]'::jsonb),
+                    'checkpoint', saved.checkpoint
                 ) ORDER BY story_id, chapter_id)
                 FROM owned FULL JOIN latest USING (story_id, chapter_id)
+                FULL JOIN saved USING (story_id, chapter_id)
             ), '[]'::jsonb)::text
             FROM players WHERE player_id = @player;
             """);
@@ -57,6 +66,36 @@ internal sealed class PlayerStore(NpgsqlDataSource database, Guid playerId, Json
             diamonds = reader.GetInt32(0),
             chapters = JsonSerializer.Deserialize<PlayerChapter[]>(reader.GetString(1), json)
         };
+    }
+
+    public async Task SaveCheckpoint(PublishedChapter chapter, ChapterCheckpoint checkpoint, Guid runId,
+        CancellationToken cancellationToken)
+    {
+        if (checkpoint.revision != chapter.revision)
+            throw new PlayerRequestException(409, "chapter_revision_mismatch");
+        if (!ChapterRules.CanResume(chapter, checkpoint))
+            throw new PlayerRequestException(422, "invalid_chapter_route");
+
+        await using var connection = await database.OpenConnectionAsync(cancellationToken);
+        await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+        await LockPlayer(connection, transaction, cancellationToken);
+        await CheckChapterAccess(connection, transaction, chapter, cancellationToken);
+        await using var command = ForChapter(connection, transaction, chapter, """
+            INSERT INTO chapter_checkpoint (player_id, story_id, chapter_id, run_id, revision, frame, position, answer_log)
+            SELECT @player, @story, @chapter, @run, @revision, @frame, @position, CAST(@answers AS jsonb)
+            WHERE NOT EXISTS (SELECT 1 FROM chapter_result WHERE player_id = @player AND run_id = @run)
+            ON CONFLICT (player_id, story_id, chapter_id) DO UPDATE SET
+                run_id = EXCLUDED.run_id, revision = EXCLUDED.revision, frame = EXCLUDED.frame,
+                position = EXCLUDED.position, answer_log = EXCLUDED.answer_log;
+            """);
+        command.Parameters.AddWithValue("run", runId);
+        command.Parameters.AddWithValue("revision", checkpoint.revision);
+        command.Parameters.AddWithValue("frame", checkpoint.frame);
+        command.Parameters.AddWithValue("position", checkpoint.position);
+        command.Parameters.AddWithValue("answers", JsonSerializer.Serialize(checkpoint.answers, json));
+        if (await command.ExecuteNonQueryAsync(cancellationToken) == 0)
+            throw new PlayerRequestException(409, "run_already_completed");
+        await transaction.CommitAsync(cancellationToken);
     }
 
     public async Task Purchase(PublishedChapter chapter, int expectedPrice, CancellationToken cancellationToken)
@@ -108,15 +147,15 @@ internal sealed class PlayerStore(NpgsqlDataSource database, Guid playerId, Json
 
         if (request.revision != chapter.revision)
             throw new PlayerRequestException(409, "chapter_revision_mismatch");
-        await CheckPrerequisites(connection, transaction, chapter, cancellationToken);
-        if (chapter.price > 0 && !await OwnsChapter(connection, transaction, chapter, cancellationToken))
-            throw new PlayerRequestException(409, "purchase_required");
+        await CheckChapterAccess(connection, transaction, chapter, cancellationToken);
 
         var stats = ChapterRules.Evaluate(chapter, request.answers)
             ?? throw new PlayerRequestException(422, "invalid_chapter_route");
         await using var insert = ForChapter(connection, transaction, chapter, """
             INSERT INTO chapter_result (player_id, run_id, story_id, chapter_id, revision, answer_log, stats)
                 VALUES (@player, @run, @story, @chapter, @revision, CAST(@answers AS jsonb), CAST(@stats AS jsonb));
+            DELETE FROM chapter_checkpoint
+                WHERE player_id = @player AND story_id = @story AND chapter_id = @chapter AND run_id = @run;
             """);
         AddRunParameters(insert);
         insert.Parameters.AddWithValue("stats", JsonSerializer.Serialize(stats, json));
@@ -129,6 +168,14 @@ internal sealed class PlayerStore(NpgsqlDataSource database, Guid playerId, Json
             command.Parameters.AddWithValue("revision", request.revision);
             command.Parameters.AddWithValue("answers", answerLog);
         }
+    }
+
+    private async Task CheckChapterAccess(NpgsqlConnection connection, NpgsqlTransaction transaction, PublishedChapter chapter,
+        CancellationToken cancellationToken)
+    {
+        await CheckPrerequisites(connection, transaction, chapter, cancellationToken);
+        if (chapter.price > 0 && !await OwnsChapter(connection, transaction, chapter, cancellationToken))
+            throw new PlayerRequestException(409, "purchase_required");
     }
 
     private async Task CheckPrerequisites(NpgsqlConnection connection, NpgsqlTransaction transaction, PublishedChapter chapter,

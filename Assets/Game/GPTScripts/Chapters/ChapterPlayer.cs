@@ -53,6 +53,12 @@ namespace Ecliptic.Story
         public Stat[] badgeStats;
         public Sprite[] badgeIcons;
 
+        [SerializeField] private StoryDefinition previewStory;
+        [SerializeField] private RectTransform safeUi;
+        [SerializeField] private Sprite exitButtonCircle;
+        [SerializeField] private Sprite exitPanelArt;
+        [SerializeField] private TMP_FontAsset exitFont;
+
         public StoryFrame CurrentFrame => storyManager?.CurrentStoryFrame;
 
         private enum State { Title, Epigraph, Reading, Choice, ConfirmingChoice, Results, Replaying }
@@ -71,6 +77,8 @@ namespace Ecliptic.Story
         private ChapterCompletion pendingCompletion;
         private bool savingCompletion;
         private TMP_Text returnLabel;
+        private ChapterExitDialog exitDialog;
+        private bool savingCheckpoint;
 
         private void Start()
         {
@@ -81,7 +89,7 @@ namespace Ecliptic.Story
             replay.onClick.AddListener(Replay);
             backToStory.onClick.AddListener(ReturnToStory);
             returnLabel = backToStory.GetComponentInChildren<TMP_Text>(true);
-            session = ReadingSession.Current;
+            session = ReadingSession.Current ?? ReadingSession.OpenPreview(previewStory);
             var content = story;
             var useFirstFrameAsEpigraph = true;
             if (session != null)
@@ -100,7 +108,75 @@ namespace Ecliptic.Story
             storyManager.FrameChanged += Show;
             storyManager.StatChanged += ShowStatChange;
             storyManager.Completed += ShowResults;
+            if (session != null && safeUi != null)
+                exitDialog = new ChapterExitDialog(safeUi, exitButtonCircle, exitPanelArt, exitFont, OpenExit, ConfirmExit);
             ShowOpening();
+            RestoreCheckpoint();
+        }
+
+        private void OpenExit()
+        {
+            if (state is State.Title or State.Epigraph or State.Reading or State.Choice)
+                exitDialog.Open();
+        }
+
+        private async void ConfirmExit()
+        {
+            if (savingCheckpoint || !exitDialog.IsOpen)
+                return;
+            savingCheckpoint = true;
+            exitDialog.SetMessage("Сохраняем место чтения…", true);
+            var frame = state switch
+            {
+                State.Title => ChapterCheckpoint.Title,
+                State.Epigraph => ChapterCheckpoint.Epigraph,
+                _ => CurrentFrame.id
+            };
+            var saved = await session.SaveCheckpoint(frame, storyManager.Position, storyManager.GetSelectedAnswers());
+            if (!this)
+                return;
+            savingCheckpoint = false;
+            if (saved && session.ReturnToMenu())
+            {
+                state = State.Replaying;
+                exitDialog.SetMessage("Место чтения сохранено", true);
+                return;
+            }
+            exitDialog.SetMessage(saved ? "Не удалось открыть меню. Повторить?" :
+                "Не удалось сохранить место чтения. Повторить?", false);
+        }
+
+        private void RestoreCheckpoint()
+        {
+            var checkpoint = session?.Checkpoint;
+            if (checkpoint == null || !System.Guid.TryParseExact(checkpoint.runId, "N", out _))
+                return;
+            if (checkpoint.frame == ChapterCheckpoint.Title)
+            {
+                session.Resume(checkpoint);
+                return;
+            }
+            if (checkpoint.frame == ChapterCheckpoint.Epigraph)
+            {
+                if (!string.IsNullOrWhiteSpace(openingQuote))
+                {
+                    Advance();
+                    session.Resume(checkpoint);
+                }
+                return;
+            }
+
+            var speed = motion.speed;
+            motion.speed = 0;
+            motion.FinishTransitions();
+            motion.Snap(title, false);
+            OpenStoryView();
+            var restored = storyManager.TryRestore(checkpoint);
+            motion.speed = speed;
+            if (restored)
+                session.Resume(checkpoint);
+            else
+                StartOver();
         }
 
         private void ReturnToStory()
@@ -137,6 +213,7 @@ namespace Ecliptic.Story
 
         private void StartOver()
         {
+            session?.StartNewRun();
             foreach (var stat in stats.allStats)
                 stats.stats[stat] = 0;
             ShowOpening();
@@ -145,6 +222,7 @@ namespace Ecliptic.Story
         private void ShowOpening()
         {
             state = State.Title;
+            exitDialog?.SetAvailable(true);
             storyManager.Initialize(chapterFrames);
             motion.FinishTransitions();
             ClearBadge();
@@ -173,6 +251,8 @@ namespace Ecliptic.Story
 
         private void Advance()
         {
+            if (exitDialog?.IsOpen == true)
+                return;
             switch (state)
             {
                 case State.Title:
@@ -202,10 +282,15 @@ namespace Ecliptic.Story
 
         private void StartReading()
         {
+            OpenStoryView();
+            storyManager.NextFrame();
+        }
+
+        private void OpenStoryView()
+        {
             motion.EndIntroZoom();
             storyView.SetActive(true);
             backgrounds.mainBackgroundImage.gameObject.SetActive(true);
-            storyManager.NextFrame();
         }
 
         private void Show(StoryFrame frame)
@@ -308,7 +393,7 @@ namespace Ecliptic.Story
 
         private void SelectAnswer(int index)
         {
-            if (state != State.Choice || !motion.AcceptsInput(choiceButtons[index].gameObject))
+            if (state != State.Choice || exitDialog?.IsOpen == true || !motion.AcceptsInput(choiceButtons[index].gameObject))
                 return;
             var answer = CurrentFrame.choices[index];
             if (!storyManager.CanChoose(answer))
@@ -386,9 +471,10 @@ namespace Ecliptic.Story
         private void ShowResults()
         {
             state = State.Results;
+            exitDialog?.SetAvailable(false);
             if (session != null)
             {
-                if (LocalPlayerServer.Enabled)
+                if (session.UsesServer)
                 {
                     pendingCompletion = session.CreateCompletion(storyManager.GetSelectedAnswers());
                     SaveCompletion();

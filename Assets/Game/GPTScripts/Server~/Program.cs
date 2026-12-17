@@ -65,6 +65,16 @@ app.MapPost("/v1/chapters/complete", async (ChapterCompletion request, Cancellat
     await store.Complete(FindChapter(request.storyId, request.chapterId), request, runId, cancellationToken);
     return await store.ReadProfile(cancellationToken);
 });
+app.MapPut("/v1/chapters/checkpoint", async (ChapterCheckpoint request, CancellationToken cancellationToken) =>
+{
+    if (!Guid.TryParseExact(request.runId, "N", out var runId) || runId == Guid.Empty ||
+        string.IsNullOrEmpty(request.revision) || request.frame < ChapterCheckpoint.Epigraph ||
+        request.position < 0 || request.answers == null || request.answers.Length > 512)
+        throw new PlayerRequestException(400, "invalid_checkpoint");
+
+    await store.SaveCheckpoint(FindChapter(request.storyId, request.chapterId), request, runId, cancellationToken);
+    return await store.ReadProfile(cancellationToken);
+});
 await app.RunAsync();
 
 PublishedChapter FindChapter(string storyId, string chapterId) =>

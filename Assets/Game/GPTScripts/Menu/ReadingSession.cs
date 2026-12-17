@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Threading.Tasks;
 using Ecliptic.PlayerData;
 using UnityEngine;
 
@@ -20,12 +21,16 @@ namespace Ecliptic.UI
         public StoryDefinition Story { get; }
         public ChapterDefinition Chapter { get; }
         public int Number { get; }
+        public bool UsesServer { get; }
+        private string runId;
 
-        private ReadingSession(StoryDefinition story, int index)
+        private ReadingSession(StoryDefinition story, int index, bool usesServer)
         {
             Story = story;
             Chapter = story.chapters[index];
             Number = index + 1;
+            UsesServer = usesServer;
+            StartNewRun();
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -41,7 +46,7 @@ namespace Ecliptic.UI
             if (!ChapterAccessRules.CanRead(GetAccess(story, index)))
                 return false;
 
-            Current = new ReadingSession(story, index);
+            Current = new ReadingSession(story, index, LocalPlayerServer.Enabled);
             if (LoadingScreen.GetOrCreate().TryLoadScene(ChapterScene, story.loadingArtwork))
                 return true;
 
@@ -62,14 +67,48 @@ namespace Ecliptic.UI
 
         public void MarkCompletedLocally() => Progress.MarkCompleted(Story, Chapter);
 
+        internal static ReadingSession OpenPreview(StoryDefinition story) =>
+            story?.chapters is { Length: > 0 } ? new ReadingSession(story, 0, false) : null;
+
+        internal static ChapterCheckpoint FindCheckpoint(StoryDefinition story, ChapterDefinition chapter, bool usesServer)
+        {
+            if (!usesServer)
+                return Progress.FindCheckpoint(story, chapter);
+            var checkpoint = LocalPlayerServer.FindChapter(story.Id, chapter.Id)?.checkpoint;
+            return checkpoint != null && checkpoint.revision == LocalPlayerServer.Revision(chapter) ? checkpoint : null;
+        }
+
+        public ChapterCheckpoint Checkpoint => FindCheckpoint(Story, Chapter, UsesServer);
+
+        public void StartNewRun() => runId = Guid.NewGuid().ToString("N");
+
+        public void Resume(ChapterCheckpoint checkpoint) => runId = checkpoint.runId;
+
+        public Task<bool> SaveCheckpoint(int frame, int position, SelectedAnswer[] answers)
+        {
+            var checkpoint = new ChapterCheckpoint
+            {
+                runId = runId,
+                storyId = Story.Id,
+                chapterId = Chapter.Id,
+                revision = LocalPlayerServer.Revision(Chapter),
+                frame = frame,
+                position = position,
+                answers = answers
+            };
+            return UsesServer ? LocalPlayerServer.SaveCheckpointAsync(checkpoint) : Task.FromResult(Progress.SaveCheckpoint(checkpoint));
+        }
+
         public ChapterCompletion CreateCompletion(SelectedAnswer[] answers) => new()
         {
-            runId = Guid.NewGuid().ToString("N"),
+            runId = runId,
             storyId = Story.Id,
             chapterId = Chapter.Id,
             revision = LocalPlayerServer.Revision(Chapter),
             answers = answers
         };
+
+        public bool ReturnToMenu() => LoadingScreen.GetOrCreate().TryLoadScene(MenuScene);
 
         public bool ReturnToStory()
         {

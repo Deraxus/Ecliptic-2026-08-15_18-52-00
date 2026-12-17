@@ -174,10 +174,14 @@ namespace Ecliptic.UI
             var chapters = selectedStory.chapters;
             var completed = 0;
             var firstUnfinished = -1;
+            var resumable = -1;
             var access = ChapterAccess.Unpublished;
             for (var index = 0; index < chapters.Length; index++)
             {
                 var current = ReadingSession.GetAccess(selectedStory, index);
+                if (resumable < 0 && ChapterAccessRules.CanRead(current) &&
+                    ReadingSession.FindCheckpoint(selectedStory, chapters[index], LocalPlayerServer.Enabled) != null)
+                    resumable = index;
                 if (current == ChapterAccess.Completed)
                     completed++;
                 else if (firstUnfinished < 0)
@@ -188,14 +192,16 @@ namespace Ecliptic.UI
             }
 
             var finished = chapters.Length > 0 && completed == chapters.Length;
-            recommendedChapter = finished ? 0 : access == ChapterAccess.Available ? firstUnfinished : -1;
+            recommendedChapter = resumable >= 0 ? resumable : finished ? 0 : access == ChapterAccess.Available ? firstUnfinished : -1;
             var canRead = recommendedChapter >= 0;
             readButton.image.sprite = canRead ? activeReadArt : inactiveReadArt;
             readButton.interactable = canRead;
-            readLabel.text = finished ? "ЧИТАТЬ ЗАНОВО" : completed > 0 ? "ПРОДОЛЖИТЬ ЧТЕНИЕ" : "НАЧАТЬ ЧТЕНИЕ";
+            readLabel.text = resumable >= 0 ? "ПРОДОЛЖИТЬ ЧТЕНИЕ" : finished ? "ЧИТАТЬ ЗАНОВО" :
+                completed > 0 ? "ПРОДОЛЖИТЬ ЧТЕНИЕ" : "НАЧАТЬ ЧТЕНИЕ";
             chapterNumbers.SetActive(chapters.Length > 0);
             chapterButton.gameObject.SetActive(chapters.Length > 0);
-            chapterCount.text = $"{(finished ? chapters.Length : firstUnfinished + 1)} / {chapters.Length}";
+            var displayedChapter = resumable >= 0 ? resumable + 1 : finished ? chapters.Length : firstUnfinished + 1;
+            chapterCount.text = $"{displayedChapter} / {chapters.Length}";
             chapterLabel.text = $"Главы · {completed} из {chapters.Length} прочитано";
             if (LocalPlayerServer.Enabled && LocalPlayerServer.Profile == null)
             {

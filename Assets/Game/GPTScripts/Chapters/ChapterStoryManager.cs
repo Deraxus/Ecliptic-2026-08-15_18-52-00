@@ -16,6 +16,7 @@ namespace Ecliptic.Story
         private bool finished;
 
         public StoryFrame CurrentStoryFrame { get; private set; }
+        public int Position { get; private set; }
         public SelectedAnswer[] GetSelectedAnswers() => selectedAnswers.ToArray();
         public event Action<StoryFrame> FrameChanged;
         public event Action<StatChanging> StatChanged;
@@ -32,11 +33,14 @@ namespace Ecliptic.Story
             storyReturnPoints.Clear();
             selectedAnswers.Clear();
             currentFrameIndex = 0;
+            Position = 0;
             CurrentStoryFrame = null;
             finished = false;
         }
 
-        public void NextFrame()
+        public void NextFrame() => MoveNext(true);
+
+        private void MoveNext(bool notifyCompletion)
         {
             if (finished || CurrentStoryFrame?.frameType == FrameType.ChooseOptions)
                 return;
@@ -47,7 +51,8 @@ namespace Ecliptic.Story
                 {
                     finished = true;
                     CurrentStoryFrame = null;
-                    Completed?.Invoke();
+                    if (notifyCompletion)
+                        Completed?.Invoke();
                     return;
                 }
 
@@ -57,6 +62,7 @@ namespace Ecliptic.Story
             }
 
             CurrentStoryFrame = currentStoryFrames[currentFrameIndex++];
+            Position++;
             FrameChanged?.Invoke(CurrentStoryFrame);
         }
 
@@ -67,7 +73,9 @@ namespace Ecliptic.Story
                    choice.statRequired.TrueForAll(rule => stats.HasEnoughStat(rule.stat, rule.amount));
         }
 
-        public bool LoadChoiceOption(StoryChoice choice)
+        public bool LoadChoiceOption(StoryChoice choice) => ApplyChoice(choice, true);
+
+        private bool ApplyChoice(StoryChoice choice, bool live)
         {
             if (!CanChoose(choice))
                 return false;
@@ -88,10 +96,39 @@ namespace Ecliptic.Story
             foreach (var change in choice.statChanging)
             {
                 stats.AddStat(change.stat, change.amount);
-                StatChanged?.Invoke(change);
+                if (live)
+                    StatChanged?.Invoke(change);
             }
-            NextFrame();
+            MoveNext(live);
             return true;
+        }
+
+        public bool TryRestore(ChapterCheckpoint checkpoint)
+        {
+            if (checkpoint.position <= 0 || checkpoint.position > 100_000 || checkpoint.answers == null)
+                return false;
+
+            var answered = 0;
+            MoveNext(false);
+            while (CurrentStoryFrame != null && Position < checkpoint.position)
+            {
+                if (CurrentStoryFrame.frameType != FrameType.ChooseOptions)
+                {
+                    MoveNext(false);
+                    continue;
+                }
+
+                if (answered == checkpoint.answers.Length)
+                    return false;
+                var answer = checkpoint.answers[answered++];
+                if (answer == null || answer.frame != CurrentStoryFrame.id ||
+                    (uint)answer.answer >= CurrentStoryFrame.choices.Count ||
+                    !ApplyChoice(CurrentStoryFrame.choices[answer.answer], false))
+                    return false;
+            }
+
+            return CurrentStoryFrame?.id == checkpoint.frame && Position == checkpoint.position &&
+                answered == checkpoint.answers.Length;
         }
     }
 }

@@ -39,3 +39,15 @@ CREATE TABLE IF NOT EXISTS chapter_result (
 
 CREATE INDEX IF NOT EXISTS chapter_result_latest
     ON chapter_result (player_id, story_id, chapter_id, result_order DESC);
+
+CREATE TABLE IF NOT EXISTS chapter_checkpoint (
+    player_id uuid NOT NULL REFERENCES players(player_id),
+    story_id text NOT NULL,
+    chapter_id text NOT NULL,
+    run_id uuid NOT NULL,
+    revision text NOT NULL,
+    frame integer NOT NULL CHECK (frame >= -2),
+    position integer NOT NULL CHECK (position >= 0),
+    answer_log jsonb NOT NULL,
+    PRIMARY KEY (player_id, story_id, chapter_id)
+);

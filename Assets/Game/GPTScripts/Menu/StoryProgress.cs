@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Ecliptic.PlayerData;
 using UnityEngine;
 
 namespace Ecliptic.UI
@@ -12,6 +13,7 @@ namespace Ecliptic.UI
         {
             public int version = 1;
             public List<string> completedChapters = new();
+            public List<ChapterCheckpoint> checkpoints = new();
         }
 
         private readonly string path;
@@ -26,13 +28,37 @@ namespace Ecliptic.UI
         public bool IsCompleted(StoryDefinition story, ChapterDefinition chapter) =>
             save.completedChapters.Contains(Key(story, chapter));
 
+        public ChapterCheckpoint FindCheckpoint(StoryDefinition story, ChapterDefinition chapter) =>
+            save.checkpoints.Find(item => item.storyId == story.Id && item.chapterId == chapter.Id);
+
+        public bool SaveCheckpoint(ChapterCheckpoint checkpoint)
+        {
+            var next = Copy();
+            next.checkpoints.RemoveAll(item => item.storyId == checkpoint.storyId && item.chapterId == checkpoint.chapterId);
+            next.checkpoints.Add(checkpoint);
+            return Write(next);
+        }
+
         public bool MarkCompleted(StoryDefinition story, ChapterDefinition chapter)
         {
             var key = Key(story, chapter);
-            if (save.completedChapters.Contains(key))
+            if (save.completedChapters.Contains(key) && FindCheckpoint(story, chapter) == null)
                 return true;
+            var next = Copy();
+            if (!next.completedChapters.Contains(key))
+                next.completedChapters.Add(key);
+            next.checkpoints.RemoveAll(item => item.storyId == story.Id && item.chapterId == chapter.Id);
+            return Write(next);
+        }
 
-            var next = new Save { completedChapters = new List<string>(save.completedChapters) { key } };
+        private Save Copy() => new()
+        {
+            completedChapters = new List<string>(save.completedChapters),
+            checkpoints = new List<ChapterCheckpoint>(save.checkpoints)
+        };
+
+        private bool Write(Save next)
+        {
             var temporary = path + ".tmp";
             try
             {
@@ -59,6 +85,11 @@ namespace Ecliptic.UI
                 if (!File.Exists(file))
                     return null;
                 var loaded = JsonUtility.FromJson<Save>(File.ReadAllText(file));
+                if (loaded != null)
+                {
+                    loaded.checkpoints ??= new List<ChapterCheckpoint>();
+                    loaded.checkpoints.RemoveAll(item => item == null);
+                }
                 return loaded?.version == 1 && loaded.completedChapters != null ? loaded : null;
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or ArgumentException)
