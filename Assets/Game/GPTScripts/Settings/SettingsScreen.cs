@@ -13,6 +13,9 @@ namespace Ecliptic.UI
         [SerializeField] private RectTransform viewport;
         [SerializeField] private RectTransform content;
         [SerializeField] private ScrollRect scroll;
+        private SettingsActionCatalog actions;
+
+        public SettingsActionCatalog Actions => actions ??= Resources.Load<SettingsActionCatalog>("Ecliptic/Settings Actions");
 
         public event Action<string> ActionRequested;
 
@@ -24,6 +27,24 @@ namespace Ecliptic.UI
         }
 
         public void Hide() => gameObject.SetActive(false);
+
+        public float HideList()
+        {
+            scroll.StopMovement();
+            var position = scroll.verticalNormalizedPosition;
+            viewport.gameObject.SetActive(false);
+            return position;
+        }
+
+        public void ShowList(float position)
+        {
+            viewport.gameObject.SetActive(true);
+            Canvas.ForceUpdateCanvases();
+            scroll.verticalNormalizedPosition = Mathf.Clamp01(position);
+        }
+
+        public GameObject FindControl(string actionId) =>
+            Array.Find(GetComponentsInChildren<SettingsControl>(), control => control.ActionId == actionId)?.gameObject;
 
         internal void RequestAction(string actionId) => ActionRequested?.Invoke(actionId);
 
