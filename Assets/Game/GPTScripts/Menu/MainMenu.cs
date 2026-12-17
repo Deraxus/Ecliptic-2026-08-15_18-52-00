@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Ecliptic.PlayerData;
 using TMPro;
@@ -57,6 +58,7 @@ namespace Ecliptic.UI
         private StoryDefinition selectedStory;
         private int recommendedChapter;
         private LoadingScreen loadingScreen;
+        private readonly List<StoryCardView> storyCards = new();
 
         private void Awake()
         {
@@ -123,12 +125,24 @@ namespace Ecliptic.UI
             }
 
             foreach (var story in catalog.stories)
-                if (story != null)
-                    Instantiate(cardPrefab, cards).Bind(story, OpenStory);
+            {
+                if (story == null)
+                    continue;
+                var card = Instantiate(cardPrefab, cards);
+                card.Bind(story, OpenStory);
+                storyCards.Add(card);
+            }
+            RefreshCardProgress();
 
             LayoutRebuilder.ForceRebuildLayoutImmediate(cards);
             libraryScroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
                 -cards.anchoredPosition.y + cards.rect.height + 24f);
+        }
+
+        private void RefreshCardProgress()
+        {
+            foreach (var card in storyCards)
+                card.ShowProgress(ReadingSession.CountStartedChapters(card.Story), card.Story.chapters.Length);
         }
 
         private void OpenLibrary()
@@ -283,6 +297,7 @@ namespace Ecliptic.UI
                 yield return null;
 
             synchronizing = false;
+            RefreshCardProgress();
             if (selectedStory != null)
             {
                 RefreshReadingActions();

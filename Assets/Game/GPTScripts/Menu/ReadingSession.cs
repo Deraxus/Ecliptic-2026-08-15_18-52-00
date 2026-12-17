@@ -65,6 +65,31 @@ namespace Ecliptic.UI
                 chapter => LocalPlayerServer.FindChapter(story.Id, chapter.Id)?.purchased == true);
         }
 
+        internal static int CountStartedChapters(StoryDefinition story)
+        {
+            if (story.InDevelopment)
+                return 0;
+
+            var usesServer = LocalPlayerServer.Enabled;
+            var started = 0;
+            foreach (var chapter in story.chapters)
+            {
+                if (chapter == null)
+                    continue;
+                if (usesServer)
+                {
+                    var saved = LocalPlayerServer.FindChapter(story.Id, chapter.Id);
+                    if (saved?.completed == true || saved?.checkpoint != null)
+                        started++;
+                }
+                else if (Progress.IsCompleted(story, chapter) || Progress.FindCheckpoint(story, chapter) != null)
+                {
+                    started++;
+                }
+            }
+            return started;
+        }
+
         public void MarkCompletedLocally() => Progress.MarkCompleted(Story, Chapter);
 
         internal static ReadingSession OpenPreview(StoryDefinition story) =>
