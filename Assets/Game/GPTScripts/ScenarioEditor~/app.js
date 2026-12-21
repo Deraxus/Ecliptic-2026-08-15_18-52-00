@@ -1,5 +1,5 @@
 import { TYPES, CLOTHES, EMOTIONS, SIDES, newFrame, newAnswer, newDocument, readDocument, readCatalog,
-  frameMap, pathKey, sequenceAt, frameAt, findFramePath, referencedIds, validateDocument, canChoose, buildRoute } from "./model.js";
+  frameMap, pathKey, sequenceAt, frameAt, findFramePath, referencedIds, validateDocument, canChoose, buildRoute } from "./model.js?v=20261222-2";
 
 const $ = id => document.getElementById(id);
 const DRAFT_KEY = "ecliptic.scenario.draft.v1";
