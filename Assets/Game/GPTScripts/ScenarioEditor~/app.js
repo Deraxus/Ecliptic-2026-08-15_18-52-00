@@ -175,6 +175,11 @@ function renderTree() {
   const map = frameMap(chapter);
   const selectedKey = selection.path ? pathKey(selection.path) : "";
 
+  function deleteButton(frame, path) {
+    const label = "Удалить фрейм " + displayNumber(frame);
+    return button("×", () => removeFrame({ path, id: frame.id }), "frame-delete", { "aria-label": label, title: label });
+  }
+
   function drawSequence(ids, prefix, parent, ancestors) {
     ids.forEach((id, index) => {
       const path = [...prefix, index];
@@ -204,13 +209,14 @@ function renderTree() {
         node("span", { className: "frame-number" }, displayNumber(frame)),
         node("span", { className: "frame-description" },
           node("strong", {}, shortType(frame.type)), node("small", {}, frame.text.trim() || "Без текста")));
-      parent.append(row);
-      if (frame.type !== "ChooseOptions" || ancestors.has(id)) return;
-      const visible = !collapsedChoices.has(key);
-      row.append(button(visible ? "⌄" : "›", () => {
+      const hasBranches = frame.type === "ChooseOptions" && !ancestors.has(id);
+      const visible = hasBranches && !collapsedChoices.has(key);
+      if (hasBranches) row.append(button(visible ? "⌄" : "›", () => {
         if (collapsedChoices.has(key)) collapsedChoices.delete(key); else collapsedChoices.add(key);
         renderTree();
       }, "tree-toggle", { "aria-label": visible ? "Свернуть выбор" : "Развернуть выбор", "aria-expanded": visible }));
+      row.append(deleteButton(frame, path));
+      parent.append(row);
       if (!visible) return;
 
       const branches = node("div", { className: "branch-list" });
@@ -247,7 +253,7 @@ function renderTree() {
       section.append(node("div", { className: "frame-row" + (!selection.path && selection.id === frame.id ? " selected" : "") },
         button(displayNumber(frame) + " · " + shortType(frame.type), () => selectOrphan(frame.id), "open-frame"),
         button("↥", () => { chapter.mainFrames.push(frame.id); hasEdits = true; storeDraft(); selectPath([chapter.mainFrames.length - 1]); },
-          "icon-button", { title: "Добавить в конец основной линии" })));
+          "icon-button", { title: "Добавить в конец основной линии" }), deleteButton(frame, null)));
     list.append(section);
   }
   list.scrollTop = scroll;
@@ -283,10 +289,10 @@ function reorder(path, target) {
   selectPath([...prefix, target]);
 }
 
-function removeFrame() {
-  const frame = selectedFrame();
-  if (!frame || !window.confirm("Удалить выбранный фрейм из последовательности?")) return;
-  const path = selection.path;
+function removeFrame(target = selection) {
+  const path = target.path;
+  const frame = path ? frameAt(chapter, path) : frameMap(chapter).get(target.id);
+  if (!frame || !window.confirm(`Удалить фрейм ${displayNumber(frame)}?`)) return;
   if (path) {
     const prefix = path.slice(0, -1);
     const sequence = sequenceAt(chapter, prefix);
@@ -399,7 +405,7 @@ function renderEditor() {
   }
 
   container.append(node("div", { className: "editor-footer" },
-    button("Удалить фрейм", removeFrame, "danger"),
+    button("Удалить фрейм", () => removeFrame(), "danger"),
     button("Сохранить изменения", () => { storeDraft(); showToast("Изменения сохранены в браузере."); }, "primary")));
   container.scrollTop = scroll;
 }
