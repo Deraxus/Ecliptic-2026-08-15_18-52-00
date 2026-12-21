@@ -1,5 +1,5 @@
 import { TYPES, CLOTHES, EMOTIONS, SIDES, newFrame, newAnswer, newDocument, readDocument, readCatalog,
-  frameMap, pathKey, sequenceAt, frameAt, referencedIds, validateDocument, canChoose, buildRoute } from "./model.js";
+  frameMap, pathKey, sequenceAt, frameAt, findFramePath, referencedIds, validateDocument, canChoose, buildRoute } from "./model.js";
 
 const $ = id => document.getElementById(id);
 const DRAFT_KEY = "ecliptic.scenario.draft.v1";
@@ -139,6 +139,20 @@ function selectPath(path, reveal = true) {
 function selectOrphan(id) {
   selection = { path: null, id };
   renderAll();
+}
+
+function navigateToFrame(id) {
+  const path = selection.id === id && selection.path ? selection.path : findFramePath(chapter, id);
+  if (path) selectPath(path);
+  else {
+    selectOrphan(id);
+    $("frame-list").querySelector(".selected")?.scrollIntoView({ block: "nearest" });
+  }
+  const editor = $("frame-editor");
+  editor.scrollTop = 0;
+  const heading = editor.querySelector("h1");
+  heading?.focus({ preventScroll: true });
+  heading?.scrollIntoView({ block: "nearest" });
 }
 
 function renderAll() {
@@ -316,11 +330,12 @@ function renderEditor() {
   const sequence = path ? sequenceAt(chapter, path.slice(0, -1)) : null;
   const index = path?.at(-1) ?? 0;
   const head = node("div", { className: "editor-header" },
-    node("div", {}, node("h1", {}, "Фрейм " + displayNumber(frame)), node("p", {}, contextLabel())));
+    node("div", {}, node("h1", { tabindex: "-1" }, "Фрейм " + displayNumber(frame)), node("p", {}, contextLabel())));
   if (sequence) head.append(node("div", { className: "move-actions" },
     button("↑", () => reorder(path, index - 1), "secondary", { disabled: index === 0, title: "Переместить выше" }),
     button("↓", () => reorder(path, index + 1), "secondary", { disabled: index === sequence.length - 1, title: "Переместить ниже" })));
   container.append(head, field("Тип фрейма", select(frame.type, options(TYPES), value => {
+    if (value === "MiddleText" || frame.type === "MiddleText") frame.hideCharacters = value === "MiddleText";
     frame.type = value;
     if (value === "ChooseOptions" && frame.answers.length === 0) frame.answers.push(newAnswer(), newAnswer());
     changed({ editor: true, structure: true });
@@ -484,16 +499,27 @@ function renderPreview() {
 function renderValidation() {
   validationErrors = validateDocument(chapter, catalog);
   const container = $("validation");
+  const scroll = container.scrollTop;
   container.replaceChildren();
   container.hidden = validationErrors.length === 0;
   if (!validationErrors.length) return;
   container.append(node("p", {}, node("strong", {}, "Перед экспортом исправьте " + validationErrors.length + " замечаний.")));
   const map = frameMap(chapter);
-  for (const error of validationErrors.slice(0, 20)) {
+  for (const error of validationErrors) {
     const frame = map.get(error.frameId);
-    container.append(node("p", {}, (frame ? "Фрейм " + displayNumber(frame) + " — " : "") + error.message));
+    const link = frame ? button("Фрейм " + displayNumber(frame), () => navigateToFrame(frame.id), "validation-link") : null;
+    container.append(node("p", {}, link, frame ? " — " : "", error.message));
   }
-  if (validationErrors.length > 20) container.append(node("p", {}, "И ещё " + (validationErrors.length - 20) + " замечаний."));
+  container.scrollTop = scroll;
+}
+
+function saveChapterFile(extension = ".json") {
+  const blob = new Blob([JSON.stringify(chapter, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const name = (chapter.chapterTitle || "chapter").replace(/[<>:"/\\|?*\x00-\x1f]/g, "_");
+  const link = node("a", { href: url, download: name + extension });
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function downloadChapter() {
@@ -503,11 +529,7 @@ function downloadChapter() {
     $("validation").scrollIntoView({ block: "nearest" });
     return;
   }
-  const blob = new Blob([JSON.stringify(chapter, null, 2)], { type: "application/json;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = node("a", { href: url, download: (chapter.chapterTitle || "chapter").replace(/[<>:"/\\|?*\x00-\x1f]/g, "_") + ".json" });
-  document.body.append(link); link.click(); link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  saveChapterFile();
   hasEdits = false;
   storeDraft();
   showToast("JSON главы готов для импорта в Unity.");
@@ -522,6 +544,12 @@ function setChapter(document, edited = false) {
   collapsedChoices = new Set(); expandedBranches = new Set(); previewChoices = new Map();
   selectFirst();
   storeDraft();
+}
+
+function showClearDialog() {
+  $("clear-description").textContent = `Текущая глава (${framesLabel(chapter.frames.length)}) будет полностью очищена. Удалятся все фреймы, ветки, текст и настройки. Восстановить их можно из сохранённого JSON.`;
+  $("clear-save-status").textContent = "Сохрани главу перед очисткой, если она ещё понадобится.";
+  $("clear-dialog").showModal();
 }
 
 function showChapterDialog(mode) {
@@ -572,6 +600,26 @@ $("add-frame").addEventListener("click", () => {
 });
 $("chapter-heading").addEventListener("click", () => { if (chapter) showChapterDialog("edit"); });
 $("new-button").addEventListener("click", () => { if (chapter) showChapterDialog("new"); });
+$("clear-button").addEventListener("click", () => { if (chapter) showClearDialog(); });
+$("clear-cancel").addEventListener("click", () => $("clear-dialog").close());
+$("clear-save").addEventListener("click", () => {
+  renderValidation();
+  const hasErrors = validationErrors.length > 0;
+  try {
+    saveChapterFile(hasErrors ? ".draft.json" : ".json");
+    $("clear-save-status").textContent = hasErrors
+      ? "Черновик подготовлен к скачиванию. Его можно открыть в редакторе и исправить замечания. Проверь сохранение файла перед очисткой."
+      : "JSON подготовлен к скачиванию. Проверь сохранение файла перед очисткой.";
+  } catch {
+    $("clear-save-status").textContent = "Не удалось подготовить JSON. Повтори сохранение или отмени очистку.";
+  }
+});
+$("clear-confirm").addEventListener("click", () => {
+  $("clear-dialog").close();
+  setChapter(newDocument({ empty: true }));
+  $("frame-editor").scrollTop = 0;
+  showToast("Глава очищена.");
+});
 $("dialog-use-lead").addEventListener("change", () => { $("dialog-epigraph").disabled = $("dialog-use-lead").checked; });
 $("dialog-cancel").addEventListener("click", () => $("chapter-dialog").close());
 $("chapter-form").addEventListener("submit", event => {

@@ -25,7 +25,10 @@
   </header>
   <div class="context-bar">
     <div class="breadcrumbs"><span>Сценарий</span><span aria-hidden="true">›</span><span id="crumb-chapter">Глава</span><span aria-hidden="true">›</span><span id="crumb-frame">Фрейм</span></div>
-    <button type="button" id="new-button" class="text-button">+ Новая глава</button>
+    <div class="context-actions">
+      <button type="button" id="clear-button" class="text-button clear-button">Очистить всё</button>
+      <button type="button" id="new-button" class="text-button">+ Новая глава</button>
+    </div>
   </div>
   <main class="workspace">
     <aside class="panel frame-panel" aria-label="Структура сценария">
@@ -72,6 +75,16 @@
       <label class="field"><span>Отдельный эпиграф</span><textarea rows="3" id="dialog-epigraph"></textarea></label>
       <div class="dialog-actions"><button type="button" class="secondary" id="dialog-cancel">Отмена</button><button class="primary" type="submit">Сохранить</button></div>
     </form>
+  </dialog>
+  <dialog id="clear-dialog" aria-labelledby="clear-title" aria-describedby="clear-description">
+    <h2 id="clear-title">Очистить всю главу?</h2>
+    <p id="clear-description" class="clear-description"></p>
+    <p id="clear-save-status" class="muted clear-save-status" role="status"></p>
+    <div class="dialog-actions clear-actions">
+      <button type="button" class="secondary" id="clear-cancel" autofocus>Отмена</button>
+      <button type="button" class="secondary" id="clear-save">Сохранить JSON</button>
+      <button type="button" class="destructive" id="clear-confirm">Очистить всё</button>
+    </div>
   </dialog>
   <div id="toast" class="toast" role="status" hidden></div>
   <script type="module" src="app.js"></script>

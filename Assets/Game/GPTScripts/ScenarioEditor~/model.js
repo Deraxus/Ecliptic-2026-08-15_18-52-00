@@ -15,17 +15,17 @@ export function newFrame(type = "MiddleText") {
     ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
   return {
     id: "frame-" + suffix, type, text: "", changeBackground: false, backgroundId: "", characterId: "",
-    side: "Left", clothes: "BaseClothes", emotion: "Idle", hideCharacters: false, answers: []
+    side: "Left", clothes: "BaseClothes", emotion: "Idle", hideCharacters: type === "MiddleText", answers: []
   };
 }
 
 export function newAnswer() { return { text: "", requirements: [], changes: [], frames: [] }; }
 
-export function newDocument() {
-  const frame = newFrame();
+export function newDocument({ empty = false } = {}) {
+  const frames = empty ? [] : [newFrame()];
   return {
     schemaVersion: 1, storyId: "", storyTitle: "", chapterId: "", chapterTitle: "", chapterNumber: 1,
-    epigraph: "", useFirstFrameAsEpigraph: false, mainFrames: [frame.id], frames: [frame]
+    epigraph: "", useFirstFrameAsEpigraph: false, mainFrames: frames.map(frame => frame.id), frames
   };
 }
 
@@ -69,6 +69,29 @@ export function frameAt(document, path, map = frameMap(document)) {
   if (!path?.length) return null;
   const sequence = sequenceAt(document, path.slice(0, -1), map);
   return map.get(sequence?.[path.at(-1)]) || null;
+}
+
+export function findFramePath(document, targetId) {
+  const map = frameMap(document);
+  const visited = new Set();
+
+  function search(ids, prefix) {
+    for (const [index, id] of ids.entries()) {
+      const frame = map.get(id);
+      if (!frame || visited.has(id)) continue;
+      const path = [...prefix, index];
+      if (id === targetId) return path;
+      visited.add(id);
+      if (frame.type !== "ChooseOptions") continue;
+      for (const [answerIndex, answer] of frame.answers.entries()) {
+        const found = search(answer.frames, [...path, answerIndex]);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+
+  return search(document.mainFrames, []);
 }
 
 export function referencedIds(document) {
