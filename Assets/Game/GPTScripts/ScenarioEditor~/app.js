@@ -1,5 +1,5 @@
 import { TYPES, CLOTHES, EMOTIONS, SIDES, newFrame, newAnswer, newDocument, readDocument, readCatalog,
-  frameMap, pathKey, sequenceAt, frameAt, findFramePath, referencedIds, validateDocument, canChoose, buildRoute } from "./model.js?v=20261222-2";
+  frameMap, pathKey, sequenceAt, frameAt, findFramePath, referencedIds, validateDocument, canChoose, buildRoute } from "./model.js?v=20261224-1";
 
 const $ = id => document.getElementById(id);
 const DRAFT_KEY = "ecliptic.scenario.draft.v1";
@@ -9,6 +9,7 @@ let chapter, catalog = emptyCatalog;
 let selection = { path: null, id: "" };
 let collapsedChoices = new Set(), expandedBranches = new Set(), previewChoices = new Map();
 let route = [], previewIndex = -1, currentPreview = null, validationErrors = [];
+let previewEnded = false;
 let hasEdits = false, saveTimer, toastTimer, dragPath, dialogMode = "edit";
 
 function node(tag, props = {}, ...children) {
@@ -89,6 +90,7 @@ function storeDraft() {
 
 function changed({ editor = false, tree = true, structure = false } = {}) {
   hasEdits = true;
+  previewEnded = false;
   $("save-status").textContent = "Сохранение…";
   clearTimeout(saveTimer);
   saveTimer = setTimeout(storeDraft, 180);
@@ -128,6 +130,7 @@ function selectPath(path, reveal = true) {
   const frame = frameAt(chapter, path);
   if (!frame) return;
   selection = { path: [...path], id: frame.id };
+  previewEnded = false;
   for (let index = 0; index + 2 < path.length; index += 2) {
     collapsedChoices.delete(pathKey(path.slice(0, index + 1)));
     expandedBranches.add(pathKey(path.slice(0, index + 2)));
@@ -138,6 +141,7 @@ function selectPath(path, reveal = true) {
 
 function selectOrphan(id) {
   selection = { path: null, id };
+  previewEnded = false;
   renderAll();
 }
 
@@ -160,6 +164,7 @@ function renderAll() {
 }
 
 function selectFirst() {
+  previewEnded = false;
   if (chapter.mainFrames.length) selectPath([0], false);
   else {
     selection = { path: null, id: chapter.frames[0]?.id || "" };
@@ -446,7 +451,8 @@ function answerCard(frame, answer, index) {
 }
 
 function renderPreview() {
-  route = buildRoute(chapter, catalog, selection.path, previewChoices);
+  const { steps, finalStats } = buildRoute(chapter, catalog, selection.path, previewChoices);
+  route = steps;
   previewIndex = selection.path ? route.findIndex(event => pathKey(event.path) === pathKey(selection.path)) : -1;
   const frame = selectedFrame();
   currentPreview = previewIndex >= 0 ? route[previewIndex] : frame ? {
@@ -457,8 +463,8 @@ function renderPreview() {
   overlay.replaceChildren();
   overlay.className = "scene-overlay";
   $("preview-stats").replaceChildren();
-  $("preview-back").disabled = previewIndex <= 0;
-  $("preview-next").disabled = previewIndex < 0 || previewIndex === route.length - 1 || frame?.type === "ChooseOptions";
+  $("preview-back").disabled = !previewEnded && previewIndex <= 0;
+  $("preview-next").disabled = previewEnded || previewIndex < 0 || previewIndex === route.length - 1 || frame?.type === "ChooseOptions";
   $("preview-context").textContent = frame ? "Фрейм " + displayNumber(frame) + " · " + shortType(frame.type) : "Выберите фрейм";
   if (!currentPreview) {
     setImage($("preview-background"), null); setImage($("preview-portrait"), null);
@@ -466,6 +472,15 @@ function renderPreview() {
   }
   const background = catalog.backgrounds.find(item => item.id === currentPreview.backgroundId);
   setImage($("preview-background"), background?.image);
+  for (const stat of catalog.stats) $("preview-stats").append(node("span", {}, stat.name + " ",
+    node("strong", {}, (previewEnded ? finalStats : currentPreview.stats)[stat.id] || 0)));
+  if (previewEnded) {
+    $("preview-context").textContent = "Конец главы";
+    overlay.classList.add("title");
+    overlay.append(node("div", { className: "chapter-preview-title" }, "Конец главы"));
+    setImage($("preview-portrait"), null);
+    return;
+  }
   const portrait = currentPreview.portrait;
   const character = catalog.characters.find(item => item.id === portrait?.characterId);
   const pose = character?.poses.find(item => item.clothes === portrait?.clothes && item.emotion === portrait?.emotion);
@@ -491,15 +506,13 @@ function renderPreview() {
     frame.answers.forEach((answer, index) => choices.append(button(answer.text || "Вариант " + (index + 1), () => {
       if (!selection.path || previewIndex < 0) return;
       previewChoices.set(pathKey(selection.path), index);
-      const nextRoute = buildRoute(chapter, catalog, selection.path, previewChoices);
+      const { steps: nextRoute } = buildRoute(chapter, catalog, selection.path, previewChoices);
       const currentIndex = nextRoute.findIndex(event => pathKey(event.path) === pathKey(selection.path));
       if (nextRoute[currentIndex + 1]) selectPath(nextRoute[currentIndex + 1].path);
-      else showToast("Конец главы.");
+      else { previewEnded = true; renderPreview(); }
     }, "option-preview", { disabled: previewIndex < 0 || !canChoose(answer, currentPreview.stats) })));
     overlay.append(choices);
   }
-  for (const stat of catalog.stats) $("preview-stats").append(node("span", {}, stat.name + " ",
-    node("strong", {}, currentPreview.stats[stat.id] || 0)));
 }
 
 function renderValidation() {
@@ -661,7 +674,10 @@ $("catalog-file").addEventListener("change", async event => {
   } catch (error) { showToast("Не удалось открыть каталог. " + error.message); }
 });
 $("export-button").addEventListener("click", () => { if (chapter) downloadChapter(); });
-$("preview-back").addEventListener("click", () => { if (previewIndex > 0) selectPath(route[previewIndex - 1].path); });
+$("preview-back").addEventListener("click", () => {
+  if (previewEnded) { previewEnded = false; renderPreview(); }
+  else if (previewIndex > 0) selectPath(route[previewIndex - 1].path);
+});
 $("preview-next").addEventListener("click", () => { if (previewIndex >= 0 && route[previewIndex + 1]) selectPath(route[previewIndex + 1].path); });
 $("reset-preview").addEventListener("click", () => { previewChoices.clear(); selectFirst(); });
 window.addEventListener("pagehide", () => { if (chapter) storeDraft(); });

@@ -93,15 +93,21 @@ namespace Ecliptic.Authoring
             if (string.IsNullOrEmpty(path))
                 return;
             path = AssetDatabase.GenerateUniqueAssetPath(path);
-            var asset = ScriptableObject.CreateInstance<ChapterStory>();
-            asset.mainFrames = data.mainFrames;
-            asset.frames = data.frames;
-            AssetDatabase.CreateAsset(asset, path);
-            AssetDatabase.SaveAssets();
+            var asset = CreateChapterAsset(path, data);
             Selection.activeObject = asset;
             EditorGUIUtility.PingObject(asset);
             Debug.Log($"Imported {asset.frames.Length} frames into {path}. Assign this asset to a chapter in Story Definition.", asset);
         });
+
+        internal static ChapterStory CreateChapterAsset(string path, (int[] mainFrames, ChapterFrame[] frames) data)
+        {
+            var asset = ScriptableObject.CreateInstance<ChapterStory>();
+            asset.mainFrames = data.mainFrames;
+            asset.frames = data.frames;
+            AssetDatabase.CreateAsset(asset, path);
+            AssetDatabase.SaveAssetIfDirty(asset);
+            return asset;
+        }
 
         [MenuItem(Menu + "Update selected Chapter Frames from JSON", false, 12)]
         private static void UpdateSelected() => Guard(() =>

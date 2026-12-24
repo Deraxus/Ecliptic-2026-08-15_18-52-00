@@ -163,11 +163,49 @@ export function validateDocument(document, catalog) {
         for (const answer of item.answers) for (const child of answer.frames) stack.push([child, false]);
     }
   }
+  if (!errors.length) {
+    for (const id of blockedChoices(document, map))
+      add(map.get(id), "На достижимом маршруте все ответы недоступны. Проверьте условия или добавьте свободный вариант.");
+  }
   return errors;
 }
 
 export function canChoose(answer, stats) {
   return answer.requirements.every(rule => (stats[rule.statId] || 0) >= rule.amount);
+}
+
+function applyChanges(stats, changes) {
+  // Match Unity's unchecked Int32 addition for extreme stat values.
+  for (const change of changes)
+    stats[change.statId] = ((stats[change.statId] || 0) + change.amount) | 0;
+}
+
+function blockedChoices(document, map) {
+  const relevantStats = [...new Set(document.frames.flatMap(frame => frame.type === "ChooseOptions"
+    ? frame.answers.flatMap(answer => answer.requirements.map(rule => rule.statId)) : []))];
+  if (!relevantStats.length) return [];
+  const relevant = new Set(relevantStats);
+  const pending = [{ ids: document.mainFrames.slice(document.useFirstFrameAsEpigraph ? 1 : 0), stats: {} }];
+  const seen = new Set(), blocked = new Set();
+  // A chapter can contain exponentially many stat states. Stop after a bounded number of distinct states.
+  while (pending.length && seen.size < 20000) {
+    const { ids, stats } = pending.pop();
+    const index = ids.findIndex(id => map.get(id).type === "ChooseOptions");
+    if (index < 0) continue;
+    const key = JSON.stringify([ids.slice(index), relevantStats.map(id => stats[id] || 0)]);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const frame = map.get(ids[index]);
+    const available = frame.answers.filter(answer => canChoose(answer, stats));
+    if (!available.length) blocked.add(frame.id);
+    const rest = ids.slice(index + 1);
+    for (const answer of available.reverse()) {
+      const next = { ...stats };
+      applyChanges(next, answer.changes.filter(change => relevant.has(change.statId)));
+      pending.push({ ids: [...answer.frames, ...rest], stats: next });
+    }
+  }
+  return blocked;
 }
 
 // Each occurrence has a path from the main sequence, so shared frames and nested choices keep their context.
@@ -204,14 +242,14 @@ export function buildRoute(document, catalog, selectedPath = null, choices = new
     route.push({ path, frame, backgroundId, portrait, stats: { ...stats }, epigraph });
     if (epigraph || frame.type !== "ChooseOptions" || frame.answers.length === 0) continue;
     const key = pathKey(path);
-    const preferred = forced.get(key) ?? choices.get(key);
-    const defaultIndex = frame.answers.findIndex(answer => canChoose(answer, stats));
-    const answerIndex = frame.answers[preferred] ? preferred : defaultIndex >= 0 ? defaultIndex : 0;
+    const preferred = choices.get(key);
+    const answerIndex = forced.get(key) ?? (frame.answers[preferred] && canChoose(frame.answers[preferred], stats)
+      ? preferred : frame.answers.findIndex(answer => canChoose(answer, stats)));
+    if (answerIndex < 0) break;
     const answer = frame.answers[answerIndex];
-    for (const change of answer.changes)
-      if (Object.hasOwn(stats, change.statId)) stats[change.statId] += change.amount;
+    applyChanges(stats, answer.changes.filter(change => Object.hasOwn(stats, change.statId) && Number.isInteger(change.amount)));
     ancestry.add(frame.id);
     sequences.push({ ids: answer.frames, prefix: [...path, answerIndex], index: 0, owner: frame.id });
   }
-  return route;
+  return { steps: route, finalStats: stats };
 }

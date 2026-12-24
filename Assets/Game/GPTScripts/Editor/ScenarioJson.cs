@@ -135,6 +135,7 @@ namespace Ecliptic.Authoring
             if (document.useFirstFrameAsEpigraph && frames[main[0]].type == FrameType.ChooseOptions)
                 throw new FormatException("The first frame used as an epigraph cannot contain a choice.");
             CheckCycles(frames);
+            CheckAvailableAnswers(frames, main, document);
             return (main, frames);
 
             int[] ResolveFrames(string[] ids, string context)
@@ -215,6 +216,48 @@ namespace Ecliptic.Authoring
         private static T ParseEnum<T>(string value, string context) where T : struct, Enum =>
             Enum.TryParse<T>(value, false, out var result) && Enum.GetName(typeof(T), result) == value ? result :
                 throw new FormatException($"{context}: unsupported {typeof(T).Name} '{value}'.");
+
+        private static void CheckAvailableAnswers(ChapterFrame[] frames, int[] main, ScenarioDocument document)
+        {
+            var tracked = frames.Where(frame => frame.type == FrameType.ChooseOptions)
+                .SelectMany(frame => frame.answers).SelectMany(answer => answer.requirements)
+                .Select(rule => rule.stat).Distinct().Select((stat, index) => (stat, index))
+                .ToDictionary(item => item.stat, item => item.index);
+            if (tracked.Count == 0)
+                return;
+
+            var pending = new Stack<(int[] sequence, int[] stats)>();
+            pending.Push((document.useFirstFrameAsEpigraph ? main[1..] : main, new int[tracked.Count]));
+            var visited = new HashSet<string>(StringComparer.Ordinal);
+            // Match the web editor's bounded check of distinct choice states.
+            while (visited.Count < 20_000 && pending.TryPop(out var state))
+            {
+                var index = Array.FindIndex(state.sequence, id => frames[id].type == FrameType.ChooseOptions);
+                if (index < 0 || !visited.Add(string.Join(",", state.sequence[index..]) + ":" + string.Join(",", state.stats)))
+                    continue;
+
+                var frameId = state.sequence[index];
+                var rest = state.sequence[(index + 1)..];
+                var answers = frames[frameId].answers;
+                var hasAvailableAnswer = false;
+                for (var answerIndex = answers.Length - 1; answerIndex >= 0; answerIndex--)
+                {
+                    var answer = answers[answerIndex];
+                    if (!answer.requirements.All(rule => state.stats[tracked[rule.stat]] >= rule.amount))
+                        continue;
+
+                    hasAvailableAnswer = true;
+                    var next = (int[])state.stats.Clone();
+                    foreach (var change in answer.changes)
+                        if (tracked.TryGetValue(change.stat, out var statIndex))
+                            next[statIndex] = unchecked(next[statIndex] + change.amount);
+                    pending.Push((answer.frames.Concat(rest).ToArray(), next));
+                }
+
+                if (!hasAvailableAnswer)
+                    throw new FormatException($"Frame {frameId + 1} ('{document.frames[frameId].id}'): every answer is locked on a reachable route.");
+            }
+        }
 
         private static void CheckCycles(ChapterFrame[] frames)
         {
